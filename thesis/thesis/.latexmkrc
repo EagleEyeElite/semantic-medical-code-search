@@ -6,14 +6,9 @@ $ENV{'TEXINPUTS'} = '.:' . ($ENV{'TEXINPUTS'} // '');
 
 my $thesis_final = $ENV{'THESIS_FINAL'} ? 1 : 0;
 
-if ($thesis_final) {
-    delete $ENV{'SOURCE_DATE_EPOCH'};
-    delete $ENV{'FORCE_SOURCE_DATE'};
-} else {
-    my $DRAFT_EPOCH = 1767225600;            # 2026-01-01 00:00:00 UTC
-    $ENV{'SOURCE_DATE_EPOCH'} = $DRAFT_EPOCH;
-    $ENV{'FORCE_SOURCE_DATE'} = 1;
-}
+my $SUBMISSION_EPOCH = 1796644800;           # 2026-12-07 12:00:00 UTC
+$ENV{'SOURCE_DATE_EPOCH'} = $SUBMISSION_EPOCH;
+$ENV{'FORCE_SOURCE_DATE'} = 1;
 
 $pdf_mode = 1;
 my $mode_def     = $thesis_final ? '\def\FINALSUBMISSION{}' : '';

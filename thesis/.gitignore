@@ -35,7 +35,7 @@ result-*
 .direnv/
 
 
-## Built PDFs (the committed ones are the root draft, expose.pdf and the presentation PDF)
+## Built PDFs (the committed ones are the root Abschlussarbeit.pdf, expose.pdf and the presentation PDF)
 thesis/draft_Abschlussarbeit.pdf
 thesis/Abschlussarbeit.pdf
 

@@ -3,7 +3,7 @@
 AI-based semantic search for medical codes, from the master's thesis
 **"Semantic Search for German Medical Terminology: A Zero-Shot Benchmark"**
 (Conrad Klaus, TU Berlin, MSc Computer Engineering, 2026; in cooperation with Fraunhofer
-FOKUS and gematik). The thesis: [`draft_Abschlussarbeit.pdf`](draft_Abschlussarbeit.pdf).
+FOKUS and gematik). The thesis: [`Abschlussarbeit.pdf`](Abschlussarbeit.pdf).
 
 Keyword search (BM25) fails when the searcher's words differ from the official code title:
 synonyms, everyday language, or another language ("Bluthochdruck" → `I10` *Essentielle
