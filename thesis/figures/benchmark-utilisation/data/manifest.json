@@ -1,0 +1,4576 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-11-18T16:28:03Z",
+  "execution": "search-service",
+  "benchmark": {
+    "available": true,
+    "commit": "39b157687f647362b7c143da9c4b37de7da5ff73",
+    "short": "39b15768",
+    "branch": "HEAD",
+    "committed_at": "2026-11-18T14:22:41+00:00",
+    "dirty": false,
+    "dirty_files": null,
+    "project_version": "0.2.9"
+  },
+  "environment": {
+    "python": "3.12.12",
+    "uv_lock_sha256": "a93daa55d19ee85cbe485365ee5abdc2c08a7dfca3f033ea63f712c17c6c3e3b",
+    "packages": {
+      "torch": "2.13.0+cu126",
+      "sentence-transformers": "5.6.0",
+      "beir": "2.2.0",
+      "numpy": "2.5.1"
+    }
+  },
+  "machine": {
+    "host": "gpu-node-1",
+    "platform": "Linux-5.15.0-177-generic-x86_64-with-glibc2.35",
+    "cpu_count": 72,
+    "cuda": "12.6",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce GTX 1080 Ti",
+        "total_memory_gib": 10.9
+      }
+    ],
+    "gpu_count": 1,
+    "slurm_job": "14657",
+    "slurm_nodelist": "gpu-node-1",
+    "ci_pipeline": "642907"
+  },
+  "run": {
+    "datasets": [
+      "icd10gm-de",
+      "icdo3-de",
+      "icf-de",
+      "loinc-de",
+      "loinc-de2en",
+      "loinc-en",
+      "loinc-en2de",
+      "ops-de",
+      "orpha-de",
+      "orpha-de2en",
+      "orpha-en",
+      "orpha-en2de",
+      "snomed-de",
+      "snomed-de2en",
+      "snomed-en",
+      "snomed-en2de"
+    ],
+    "models": [
+      "bm25_word",
+      "bm25_3gram_wb",
+      "biolord_bare_exact",
+      "biolord_label_exact",
+      "biolord_exact",
+      "arctic_bare_exact",
+      "arctic_bare_exact~arctic_query",
+      "arctic_label_exact",
+      "arctic_label_exact~arctic_query",
+      "arctic_exact",
+      "arctic_exact~arctic_query",
+      "e5_large_bare_exact",
+      "e5_large_bare_exact~e5_instruct",
+      "e5_large_label_exact",
+      "e5_large_label_exact~e5_instruct",
+      "e5_large_exact",
+      "e5_large_exact~e5_instruct",
+      "biolord_bare",
+      "biolord_label",
+      "biolord",
+      "arctic_bare",
+      "arctic_label",
+      "arctic",
+      "e5_large_bare",
+      "e5_large_label",
+      "e5_large"
+    ],
+    "not_measured": [],
+    "bm25": true,
+    "through_service": true,
+    "batch_size": 256,
+    "device": "cuda",
+    "cache": ".cache/embeddings",
+    "sample_queries": 5000,
+    "through_ingress": false,
+    "vector_rows": "exact",
+    "ann_control": {
+      "retrievers": [
+        "biolord_bare",
+        "biolord_label",
+        "biolord",
+        "arctic_bare",
+        "arctic_label",
+        "arctic",
+        "e5_large_bare",
+        "e5_large_label",
+        "e5_large"
+      ],
+      "datasets": [
+        "snomed-de",
+        "snomed-en",
+        "snomed-de2en",
+        "snomed-en2de",
+        "ops-de",
+        "orpha-de",
+        "loinc-en",
+        "loinc-de2en"
+      ]
+    },
+    "encode_block_size": 4096,
+    "results_file": "results/results.jsonl",
+    "leave_one_out": true,
+    "leave_one_out_never": [
+      "loinc-de2en",
+      "loinc-en2de",
+      "orpha-de2en",
+      "orpha-en2de",
+      "snomed-de2en",
+      "snomed-en2de"
+    ],
+    "dataset_languages": {
+      "snomed-en": [
+        "en"
+      ],
+      "snomed-de2en": [
+        "en"
+      ],
+      "snomed-en2de": [
+        "de"
+      ],
+      "loinc-en": [
+        "en"
+      ],
+      "loinc-de2en": [
+        "en"
+      ],
+      "loinc-en2de": [
+        "de"
+      ],
+      "orpha-en": [
+        "en"
+      ],
+      "orpha-de2en": [
+        "en"
+      ],
+      "orpha-en2de": [
+        "de"
+      ]
+    },
+    "languages_override": null,
+    "overlap_values_file": "results/overlap-values.json",
+    "rows": 430,
+    "failed_rows": 0
+  },
+  "datasets": {
+    "icd10gm-de": {
+      "name": "icd10gm-de",
+      "corpus_documents": 16905,
+      "queries": {
+        "lookup": 86888,
+        "synonym": 8993
+      },
+      "primary_split": "lookup",
+      "artifact": {
+        "schema": 1,
+        "version": "2026.11.04-fb2b29a1",
+        "name": "icd10gm-de",
+        "code_system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+        "terminology_version": "2026",
+        "corpus_documents": 16905,
+        "content_sha256": "0ba0db4a7bf67730c8411b7f035e45693ed398906ae6d2109e120683d267a37e"
+      },
+      "content_sha256": "0ba0db4a7bf67730c8411b7f035e45693ed398906ae6d2109e120683d267a37e"
+    },
+    "icdo3-de": {
+      "name": "icdo3-de",
+      "corpus_documents": 1545,
+      "queries": {
+        "lookup": 0,
+        "synonym": 1399
+      },
+      "primary_split": "synonym",
+      "artifact": {
+        "schema": 1,
+        "version": "2026.11.04-fb2b29a1",
+        "name": "icdo3-de",
+        "code_system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+        "terminology_version": "3.2",
+        "corpus_documents": 1545,
+        "content_sha256": "d0cb4c68f3fb830d78264e09847601fd5aa6b372e2606ae41575a72c3f9881f0"
+      },
+      "content_sha256": "d0cb4c68f3fb830d78264e09847601fd5aa6b372e2606ae41575a72c3f9881f0"
+    },
+    "icf-de": {
+      "name": "icf-de",
+      "corpus_documents": 1424,
+      "queries": {
+        "lookup": 0,
+        "synonym": 214
+      },
+      "primary_split": "synonym",
+      "artifact": {
+        "schema": 1,
+        "version": "2026.11.04-fb2b29a1",
+        "name": "icf-de",
+        "code_system": "http://hl7.org/fhir/sid/icf",
+        "terminology_version": "2005",
+        "corpus_documents": 1424,
+        "content_sha256": "136bbc305678973d72734686085e0d3691d128eaefc703132fe2c9bd5befe99e"
+      },
+      "content_sha256": "136bbc305678973d72734686085e0d3691d128eaefc703132fe2c9bd5befe99e"
+    },
+    "loinc-de": {
+      "name": "loinc-de",
+      "corpus_documents": 18010,
+      "queries": {
+        "lookup": 0,
+        "synonym": 18009
+      },
+      "primary_split": "synonym",
+      "artifact": {
+        "schema": 1,
+        "version": "2026.11.04-fb2b29a1",
+        "name": "loinc-de",
+        "code_system": "http://loinc.org",
+        "terminology_version": "2.82",
+        "corpus_documents": 18010,
+        "content_sha256": "2f90fda6730c9197df8ecba8307b61dc947d58fd3344d8ef6c27ae7f70db090b"
+      },
+      "content_sha256": "2f90fda6730c9197df8ecba8307b61dc947d58fd3344d8ef6c27ae7f70db090b"
+    },
+    "loinc-de2en": {
+      "name": "loinc-de2en",
+      "corpus_documents": 97314,
+      "queries": {
+        "lookup": 0,
+        "synonym": 36016
+      },
+      "primary_split": "synonym",
+      "artifact": {
+        "schema": 1,
+        "version": "2026.11.04-fb2b29a1",
+        "name": "loinc-de2en",
+        "code_system": "http://loinc.org",
+        "terminology_version": "2.82",
+        "corpus_documents": 97314,
+        "content_sha256": "712076ac6b3943088ec63a2cda569059033fd52aa22b1b6195c2766734e7f25d"
+      },
+      "content_sha256": "712076ac6b3943088ec63a2cda569059033fd52aa22b1b6195c2766734e7f25d"
+    },
+    "loinc-en": {
+      "name": "loinc-en",
+      "corpus_documents": 97314,
+      "queries": {
+        "lookup": 0,
+        "synonym": 97314
+      },
+      "primary_split": "synonym",
+      "artifact": {
+        "schema": 1,
+        "version": "2026.11.04-fb2b29a1",
+        "name": "loinc-en",
+        "code_system": "http://loinc.org",
+        "terminology_version": "2.82",
+        "corpus_documents": 97314,
+        "content_sha256": "511d849e8225f3a349fe01327d65f4f5b52af96945defd4233cb7f442db0c4f4"
+      },
+      "content_sha256": "511d849e8225f3a349fe01327d65f4f5b52af96945defd4233cb7f442db0c4f4"
+    },
+    "loinc-en2de": {
+      "name": "loinc-en2de",
+      "corpus_documents": 18010,
+      "queries": {
+        "lookup": 0,
+        "synonym": 36019
+      },
+      "primary_split": "synonym",
+      "artifact": {
+        "schema": 1,
+        "version": "2026.11.04-fb2b29a1",
+        "name": "loinc-en2de",
+        "code_system": "http://loinc.org",
+        "terminology_version": "2.82",
+        "corpus_documents": 18010,
+        "content_sha256": "a49a3f99a7752f4cd3eed37efc6f46a6c59329efa56b1e20b19ee031bd9f2aef"
+      },
+      "content_sha256": "a49a3f99a7752f4cd3eed37efc6f46a6c59329efa56b1e20b19ee031bd9f2aef"
+    },
+    "ops-de": {
+      "name": "ops-de",
+      "corpus_documents": 39195,
+      "queries": {
+        "lookup": 48298,
+        "synonym": 938
+      },
+      "primary_split": "lookup",
+      "artifact": {
+        "schema": 1,
+        "version": "2026.11.04-fb2b29a1",
+        "name": "ops-de",
+        "code_system": "http://fhir.de/CodeSystem/bfarm/ops",
+        "terminology_version": "2026",
+        "corpus_documents": 39195,
+        "content_sha256": "165fde7bcb206386781d80dd658943457eab328f07d0bccca9b7c2116a0fad4d"
+      },
+      "content_sha256": "165fde7bcb206386781d80dd658943457eab328f07d0bccca9b7c2116a0fad4d"
+    },
+    "orpha-de": {
+      "name": "orpha-de",
+      "corpus_documents": 9784,
+      "queries": {
+        "lookup": 16949,
+        "synonym": 12808
+      },
+      "primary_split": "lookup",
+      "artifact": {
+        "schema": 1,
+        "version": "2026.11.04-fb2b29a1",
+        "name": "orpha-de",
+        "code_system": "http://www.orpha.net",
+        "terminology_version": "2025",
+        "corpus_documents": 9784,
+        "content_sha256": "cfa15e03b8a62514fcba6fc5536bd0e4776f61cb1288068aa309146b795f964e"
+      },
+      "content_sha256": "cfa15e03b8a62514fcba6fc5536bd0e4776f61cb1288068aa309146b795f964e"
+    },
+    "orpha-de2en": {
+      "name": "orpha-de2en",
+      "corpus_documents": 9784,
+      "queries": {
+        "lookup": 19198,
+        "synonym": 22376
+      },
+      "primary_split": "lookup",
+      "artifact": {
+        "schema": 1,
+        "version": "2026.11.04-fb2b29a1",
+        "name": "orpha-de2en",
+        "code_system": "http://www.orpha.net",
+        "terminology_version": "2025",
+        "corpus_documents": 9784,
+        "content_sha256": "3a32116ef3761c82d53b1c7a5cf03756c1fb6f2b329214a8f76092b8302e265a"
+      },
+      "content_sha256": "3a32116ef3761c82d53b1c7a5cf03756c1fb6f2b329214a8f76092b8302e265a"
+    },
+    "orpha-en": {
+      "name": "orpha-en",
+      "corpus_documents": 9784,
+      "queries": {
+        "lookup": 0,
+        "synonym": 13701
+      },
+      "primary_split": "synonym",
+      "artifact": {
+        "schema": 1,
+        "version": "2026.11.04-fb2b29a1",
+        "name": "orpha-en",
+        "code_system": "http://www.orpha.net",
+        "terminology_version": "2025",
+        "corpus_documents": 9784,
+        "content_sha256": "ddb68d5896b9d1f5d6f9750de965317d1b2d3021f36f383e29e83b000dffaf9b"
+      },
+      "content_sha256": "ddb68d5896b9d1f5d6f9750de965317d1b2d3021f36f383e29e83b000dffaf9b"
+    },
+    "orpha-en2de": {
+      "name": "orpha-en2de",
+      "corpus_documents": 9784,
+      "queries": {
+        "lookup": 0,
+        "synonym": 23282
+      },
+      "primary_split": "synonym",
+      "artifact": {
+        "schema": 1,
+        "version": "2026.11.04-fb2b29a1",
+        "name": "orpha-en2de",
+        "code_system": "http://www.orpha.net",
+        "terminology_version": "2025",
+        "corpus_documents": 9784,
+        "content_sha256": "886f9f0b3ad7fa262db7393784c3b58c4f1e5d3608570ee2cc52879523c47e57"
+      },
+      "content_sha256": "886f9f0b3ad7fa262db7393784c3b58c4f1e5d3608570ee2cc52879523c47e57"
+    },
+    "snomed-de": {
+      "name": "snomed-de",
+      "corpus_documents": 118790,
+      "queries": {
+        "lookup": 0,
+        "synonym": 77278
+      },
+      "primary_split": "synonym",
+      "artifact": {
+        "schema": 1,
+        "version": "2026.11.04-fb2b29a1",
+        "name": "snomed-de",
+        "code_system": "http://snomed.info/sct",
+        "terminology_version": "20260515",
+        "corpus_documents": 118790,
+        "content_sha256": "275097c554e59353bdcc3b7fa9b6ffaa2e2bc667275cecf3a87333221daf2002"
+      },
+      "content_sha256": "275097c554e59353bdcc3b7fa9b6ffaa2e2bc667275cecf3a87333221daf2002"
+    },
+    "snomed-de2en": {
+      "name": "snomed-de2en",
+      "corpus_documents": 379989,
+      "queries": {
+        "lookup": 0,
+        "synonym": 180977
+      },
+      "primary_split": "synonym",
+      "artifact": {
+        "schema": 1,
+        "version": "2026.11.04-fb2b29a1",
+        "name": "snomed-de2en",
+        "code_system": "http://snomed.info/sct",
+        "terminology_version": "20260515",
+        "corpus_documents": 379989,
+        "content_sha256": "15f2e65c92e259bdece6c24cd7e5c5a60712807c0a1a57d79c2c69bea6aef402"
+      },
+      "content_sha256": "15f2e65c92e259bdece6c24cd7e5c5a60712807c0a1a57d79c2c69bea6aef402"
+    },
+    "snomed-en": {
+      "name": "snomed-en",
+      "corpus_documents": 379989,
+      "queries": {
+        "lookup": 0,
+        "synonym": 257371
+      },
+      "primary_split": "synonym",
+      "artifact": {
+        "schema": 1,
+        "version": "2026.11.04-fb2b29a1",
+        "name": "snomed-en",
+        "code_system": "http://snomed.info/sct",
+        "terminology_version": "20260515",
+        "corpus_documents": 379989,
+        "content_sha256": "e6b0a819ea162d6294284970b8aaded932c5b6a5f4fb34e5a3392317381d624e"
+      },
+      "content_sha256": "e6b0a819ea162d6294284970b8aaded932c5b6a5f4fb34e5a3392317381d624e"
+    },
+    "snomed-en2de": {
+      "name": "snomed-en2de",
+      "corpus_documents": 118790,
+      "queries": {
+        "lookup": 0,
+        "synonym": 199683
+      },
+      "primary_split": "synonym",
+      "artifact": {
+        "schema": 1,
+        "version": "2026.11.04-fb2b29a1",
+        "name": "snomed-en2de",
+        "code_system": "http://snomed.info/sct",
+        "terminology_version": "20260515",
+        "corpus_documents": 118790,
+        "content_sha256": "7588ded3de2c627c02496f1ccae253a2ec24e8b906633ced020da1ba9346e131"
+      },
+      "content_sha256": "7588ded3de2c627c02496f1ccae253a2ec24e8b906633ced020da1ba9346e131"
+    }
+  },
+  "service": {
+    "base_url": "http://127.0.0.1:40141",
+    "commit": "c23592c639f57b3adf56f559584064d8aa1c4d70",
+    "core_lib": {
+      "commit": "a7f3b7e"
+    }
+  },
+  "embed_service": {
+    "base_url": "http://127.0.0.1:41989",
+    "commit": "6301c102043e474acf699f7bc79fd62618231510",
+    "core_lib": {
+      "version": "0.2.9",
+      "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb"
+    },
+    "reranker": null,
+    "models": [
+      "FremyCompany-BioLORD-2023-M",
+      "Snowflake-snowflake-arctic-embed-l-v2.0",
+      "intfloat-multilingual-e5-large-instruct"
+    ],
+    "model_identities": {
+      "FremyCompany-BioLORD-2023-M": {
+        "name": "FremyCompany-BioLORD-2023-M",
+        "version": "1.0.1",
+        "project": "semantic-search/deployment/model-registry-manifest",
+        "package_id": 12403,
+        "sha256": "084f1746ce751ccd5214276849dcfe8ca37a34ca0f4e261297a35e64bfd8da65",
+        "source": "cache"
+      },
+      "Snowflake-snowflake-arctic-embed-l-v2.0": {
+        "name": "Snowflake-snowflake-arctic-embed-l-v2.0",
+        "version": "1.0.1",
+        "project": "semantic-search/deployment/model-registry-manifest",
+        "package_id": 12404,
+        "sha256": "ed37a46715f47554bef2f6e6482061de610b9a0e76e5ddd8e99de8e07e30495c",
+        "source": "cache"
+      },
+      "intfloat-multilingual-e5-large-instruct": {
+        "name": "intfloat-multilingual-e5-large-instruct",
+        "version": "1.0.1",
+        "project": "semantic-search/deployment/model-registry-manifest",
+        "package_id": 12405,
+        "sha256": "ae0358b92ba4b30cfac620b5badea777d89a19a026737e905d4cfe00ea60c32e",
+        "source": "cache"
+      }
+    }
+  },
+  "timing": {
+    "wall_seconds": 6773.61,
+    "phases": [
+      {
+        "phase": "icd10gm-de/lookup/[17 systems]",
+        "seconds": 159.23
+      },
+      {
+        "phase": "icd10gm-de/synonym/[17 systems]",
+        "seconds": 160.91
+      },
+      {
+        "phase": "icdo3-de/synonym/[17 systems]",
+        "seconds": 39.39
+      },
+      {
+        "phase": "icf-de/synonym/[17 systems]",
+        "seconds": 15.74
+      },
+      {
+        "phase": "loinc-de/synonym/[17 systems]",
+        "seconds": 166.8
+      },
+      {
+        "phase": "loinc-de2en/synonym/[26 systems]",
+        "seconds": 409.72
+      },
+      {
+        "phase": "loinc-en/synonym/[26 systems]",
+        "seconds": 424.1
+      },
+      {
+        "phase": "loinc-en2de/synonym/[17 systems]",
+        "seconds": 155.69
+      },
+      {
+        "phase": "ops-de/lookup/[26 systems]",
+        "seconds": 413.76
+      },
+      {
+        "phase": "ops-de/synonym/[26 systems]",
+        "seconds": 94.47
+      },
+      {
+        "phase": "orpha-de/lookup/[26 systems]",
+        "seconds": 196.6
+      },
+      {
+        "phase": "orpha-de/synonym/[26 systems]",
+        "seconds": 190.15
+      },
+      {
+        "phase": "orpha-de2en/lookup/[17 systems]",
+        "seconds": 123.48
+      },
+      {
+        "phase": "orpha-de2en/synonym/[17 systems]",
+        "seconds": 128.76
+      },
+      {
+        "phase": "orpha-en/synonym/[17 systems]",
+        "seconds": 127.94
+      },
+      {
+        "phase": "orpha-en2de/synonym/[17 systems]",
+        "seconds": 134.63
+      },
+      {
+        "phase": "snomed-de/synonym/[26 systems]",
+        "seconds": 605.17
+      },
+      {
+        "phase": "snomed-de2en/synonym/[26 systems]",
+        "seconds": 1305.41
+      },
+      {
+        "phase": "snomed-en/synonym/[26 systems]",
+        "seconds": 1311.25
+      },
+      {
+        "phase": "snomed-en2de/synonym/[26 systems]",
+        "seconds": 598.75
+      }
+    ]
+  },
+  "ann_control": {
+    "tolerance": 0.01,
+    "metrics": [
+      "ndcg@10",
+      "ndcg@100",
+      "recall@10",
+      "recall@100",
+      "mrr@10",
+      "map@10"
+    ],
+    "pairs": [
+      {
+        "dataset": "loinc-de2en",
+        "split": "synonym",
+        "ann": "arctic",
+        "exact": "arctic_exact",
+        "ann_values": {
+          "ndcg@10": 0.7954,
+          "ndcg@100": 0.8079,
+          "recall@10": 0.905,
+          "recall@100": 0.9636,
+          "mrr@10": 0.76,
+          "map@10": 0.7599
+        },
+        "exact_values": {
+          "ndcg@10": 0.7954,
+          "ndcg@100": 0.8079,
+          "recall@10": 0.905,
+          "recall@100": 0.9636,
+          "mrr@10": 0.76,
+          "map@10": 0.7599
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "loinc-de2en",
+        "split": "synonym",
+        "ann": "arctic_bare",
+        "exact": "arctic_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.8039,
+          "ndcg@100": 0.8166,
+          "recall@10": 0.9088,
+          "recall@100": 0.9674,
+          "mrr@10": 0.7698,
+          "map@10": 0.7697
+        },
+        "exact_values": {
+          "ndcg@10": 0.8039,
+          "ndcg@100": 0.8166,
+          "recall@10": 0.9088,
+          "recall@100": 0.9674,
+          "mrr@10": 0.7698,
+          "map@10": 0.7697
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "loinc-de2en",
+        "split": "synonym",
+        "ann": "arctic_label",
+        "exact": "arctic_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.801,
+          "ndcg@100": 0.8137,
+          "recall@10": 0.9074,
+          "recall@100": 0.966,
+          "mrr@10": 0.7665,
+          "map@10": 0.7665
+        },
+        "exact_values": {
+          "ndcg@10": 0.801,
+          "ndcg@100": 0.8137,
+          "recall@10": 0.9074,
+          "recall@100": 0.966,
+          "mrr@10": 0.7665,
+          "map@10": 0.7665
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "loinc-de2en",
+        "split": "synonym",
+        "ann": "biolord",
+        "exact": "biolord_exact",
+        "ann_values": {
+          "ndcg@10": 0.6198,
+          "ndcg@100": 0.6447,
+          "recall@10": 0.8551,
+          "recall@100": 0.9662,
+          "mrr@10": 0.5449,
+          "map@10": 0.5445
+        },
+        "exact_values": {
+          "ndcg@10": 0.6198,
+          "ndcg@100": 0.6447,
+          "recall@10": 0.8551,
+          "recall@100": 0.9662,
+          "mrr@10": 0.5449,
+          "map@10": 0.5445
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "loinc-de2en",
+        "split": "synonym",
+        "ann": "biolord_bare",
+        "exact": "biolord_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.8201,
+          "ndcg@100": 0.8305,
+          "recall@10": 0.9364,
+          "recall@100": 0.9836,
+          "mrr@10": 0.782,
+          "map@10": 0.782
+        },
+        "exact_values": {
+          "ndcg@10": 0.8201,
+          "ndcg@100": 0.8305,
+          "recall@10": 0.9364,
+          "recall@100": 0.9836,
+          "mrr@10": 0.782,
+          "map@10": 0.782
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "loinc-de2en",
+        "split": "synonym",
+        "ann": "biolord_label",
+        "exact": "biolord_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.8069,
+          "ndcg@100": 0.8176,
+          "recall@10": 0.9334,
+          "recall@100": 0.9826,
+          "mrr@10": 0.7656,
+          "map@10": 0.7656
+        },
+        "exact_values": {
+          "ndcg@10": 0.8069,
+          "ndcg@100": 0.8176,
+          "recall@10": 0.9334,
+          "recall@100": 0.9826,
+          "mrr@10": 0.7656,
+          "map@10": 0.7656
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "loinc-de2en",
+        "split": "synonym",
+        "ann": "e5_large",
+        "exact": "e5_large_exact",
+        "ann_values": {
+          "ndcg@10": 0.7413,
+          "ndcg@100": 0.7599,
+          "recall@10": 0.8832,
+          "recall@100": 0.9686,
+          "mrr@10": 0.6955,
+          "map@10": 0.6954
+        },
+        "exact_values": {
+          "ndcg@10": 0.7413,
+          "ndcg@100": 0.7599,
+          "recall@10": 0.8832,
+          "recall@100": 0.9686,
+          "mrr@10": 0.6955,
+          "map@10": 0.6954
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "loinc-de2en",
+        "split": "synonym",
+        "ann": "e5_large_bare",
+        "exact": "e5_large_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.701,
+          "ndcg@100": 0.7224,
+          "recall@10": 0.8475,
+          "recall@100": 0.9484,
+          "mrr@10": 0.6542,
+          "map@10": 0.6541
+        },
+        "exact_values": {
+          "ndcg@10": 0.701,
+          "ndcg@100": 0.7224,
+          "recall@10": 0.8475,
+          "recall@100": 0.9484,
+          "mrr@10": 0.6542,
+          "map@10": 0.6541
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "loinc-de2en",
+        "split": "synonym",
+        "ann": "e5_large_label",
+        "exact": "e5_large_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.6727,
+          "ndcg@100": 0.6966,
+          "recall@10": 0.8426,
+          "recall@100": 0.9524,
+          "mrr@10": 0.6182,
+          "map@10": 0.618
+        },
+        "exact_values": {
+          "ndcg@10": 0.6727,
+          "ndcg@100": 0.6966,
+          "recall@10": 0.8426,
+          "recall@100": 0.9524,
+          "mrr@10": 0.6182,
+          "map@10": 0.618
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "loinc-en",
+        "split": "synonym",
+        "ann": "arctic",
+        "exact": "arctic_exact",
+        "ann_values": {
+          "ndcg@10": 0.817,
+          "ndcg@100": 0.8285,
+          "recall@10": 0.9288,
+          "recall@100": 0.98,
+          "mrr@10": 0.7805,
+          "map@10": 0.7805
+        },
+        "exact_values": {
+          "ndcg@10": 0.817,
+          "ndcg@100": 0.8285,
+          "recall@10": 0.9288,
+          "recall@100": 0.98,
+          "mrr@10": 0.7805,
+          "map@10": 0.7805
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "loinc-en",
+        "split": "synonym",
+        "ann": "arctic_bare",
+        "exact": "arctic_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.7812,
+          "ndcg@100": 0.7969,
+          "recall@10": 0.9046,
+          "recall@100": 0.9756,
+          "mrr@10": 0.7413,
+          "map@10": 0.7413
+        },
+        "exact_values": {
+          "ndcg@10": 0.7812,
+          "ndcg@100": 0.7969,
+          "recall@10": 0.9046,
+          "recall@100": 0.9756,
+          "mrr@10": 0.7413,
+          "map@10": 0.7413
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "loinc-en",
+        "split": "synonym",
+        "ann": "arctic_label",
+        "exact": "arctic_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.788,
+          "ndcg@100": 0.8025,
+          "recall@10": 0.913,
+          "recall@100": 0.9782,
+          "mrr@10": 0.7474,
+          "map@10": 0.7474
+        },
+        "exact_values": {
+          "ndcg@10": 0.788,
+          "ndcg@100": 0.8025,
+          "recall@10": 0.913,
+          "recall@100": 0.9782,
+          "mrr@10": 0.7474,
+          "map@10": 0.7474
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "loinc-en",
+        "split": "synonym",
+        "ann": "biolord",
+        "exact": "biolord_exact",
+        "ann_values": {
+          "ndcg@10": 0.7026,
+          "ndcg@100": 0.724,
+          "recall@10": 0.8766,
+          "recall@100": 0.9738,
+          "mrr@10": 0.6467,
+          "map@10": 0.6468
+        },
+        "exact_values": {
+          "ndcg@10": 0.7026,
+          "ndcg@100": 0.724,
+          "recall@10": 0.8766,
+          "recall@100": 0.9738,
+          "mrr@10": 0.6467,
+          "map@10": 0.6468
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "loinc-en",
+        "split": "synonym",
+        "ann": "biolord_bare",
+        "exact": "biolord_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.8271,
+          "ndcg@100": 0.8365,
+          "recall@10": 0.9458,
+          "recall@100": 0.988,
+          "mrr@10": 0.7879,
+          "map@10": 0.788
+        },
+        "exact_values": {
+          "ndcg@10": 0.8271,
+          "ndcg@100": 0.8365,
+          "recall@10": 0.9458,
+          "recall@100": 0.988,
+          "mrr@10": 0.7879,
+          "map@10": 0.788
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "loinc-en",
+        "split": "synonym",
+        "ann": "biolord_label",
+        "exact": "biolord_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.8238,
+          "ndcg@100": 0.8333,
+          "recall@10": 0.9456,
+          "recall@100": 0.988,
+          "mrr@10": 0.784,
+          "map@10": 0.784
+        },
+        "exact_values": {
+          "ndcg@10": 0.8238,
+          "ndcg@100": 0.8333,
+          "recall@10": 0.9456,
+          "recall@100": 0.988,
+          "mrr@10": 0.784,
+          "map@10": 0.784
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "loinc-en",
+        "split": "synonym",
+        "ann": "e5_large",
+        "exact": "e5_large_exact",
+        "ann_values": {
+          "ndcg@10": 0.7791,
+          "ndcg@100": 0.7937,
+          "recall@10": 0.9166,
+          "recall@100": 0.9824,
+          "mrr@10": 0.7347,
+          "map@10": 0.7347
+        },
+        "exact_values": {
+          "ndcg@10": 0.7791,
+          "ndcg@100": 0.7937,
+          "recall@10": 0.9166,
+          "recall@100": 0.9824,
+          "mrr@10": 0.7347,
+          "map@10": 0.7347
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "loinc-en",
+        "split": "synonym",
+        "ann": "e5_large_bare",
+        "exact": "e5_large_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.7478,
+          "ndcg@100": 0.7677,
+          "recall@10": 0.882,
+          "recall@100": 0.9746,
+          "mrr@10": 0.7044,
+          "map@10": 0.7045
+        },
+        "exact_values": {
+          "ndcg@10": 0.7478,
+          "ndcg@100": 0.7677,
+          "recall@10": 0.882,
+          "recall@100": 0.9746,
+          "mrr@10": 0.7044,
+          "map@10": 0.7045
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "loinc-en",
+        "split": "synonym",
+        "ann": "e5_large_label",
+        "exact": "e5_large_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.7645,
+          "ndcg@100": 0.7818,
+          "recall@10": 0.9038,
+          "recall@100": 0.9818,
+          "mrr@10": 0.7196,
+          "map@10": 0.7196
+        },
+        "exact_values": {
+          "ndcg@10": 0.7645,
+          "ndcg@100": 0.7818,
+          "recall@10": 0.9038,
+          "recall@100": 0.9818,
+          "mrr@10": 0.7196,
+          "map@10": 0.7196
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "lookup",
+        "ann": "arctic",
+        "exact": "arctic_exact",
+        "ann_values": {
+          "ndcg@10": 0.8153,
+          "ndcg@100": 0.8305,
+          "recall@10": 0.924,
+          "recall@100": 0.99,
+          "mrr@10": 0.7808,
+          "map@10": 0.7808
+        },
+        "exact_values": {
+          "ndcg@10": 0.8153,
+          "ndcg@100": 0.8305,
+          "recall@10": 0.924,
+          "recall@100": 0.9902,
+          "mrr@10": 0.7808,
+          "map@10": 0.7808
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": -0.0002,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0002,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "lookup",
+        "ann": "arctic_bare",
+        "exact": "arctic_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.8204,
+          "ndcg@100": 0.8351,
+          "recall@10": 0.9222,
+          "recall@100": 0.9884,
+          "mrr@10": 0.7879,
+          "map@10": 0.7879
+        },
+        "exact_values": {
+          "ndcg@10": 0.8204,
+          "ndcg@100": 0.8351,
+          "recall@10": 0.9222,
+          "recall@100": 0.9884,
+          "mrr@10": 0.7879,
+          "map@10": 0.7879
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "lookup",
+        "ann": "arctic_label",
+        "exact": "arctic_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.8465,
+          "ndcg@100": 0.86,
+          "recall@10": 0.9298,
+          "recall@100": 0.99,
+          "mrr@10": 0.8197,
+          "map@10": 0.8197
+        },
+        "exact_values": {
+          "ndcg@10": 0.8466,
+          "ndcg@100": 0.86,
+          "recall@10": 0.93,
+          "recall@100": 0.9902,
+          "mrr@10": 0.8197,
+          "map@10": 0.8197
+        },
+        "deltas": {
+          "ndcg@10": -0.0001,
+          "ndcg@100": 0.0,
+          "recall@10": -0.0002,
+          "recall@100": -0.0002,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0002,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "lookup",
+        "ann": "biolord",
+        "exact": "biolord_exact",
+        "ann_values": {
+          "ndcg@10": 0.384,
+          "ndcg@100": 0.43,
+          "recall@10": 0.5258,
+          "recall@100": 0.7486,
+          "mrr@10": 0.3385,
+          "map@10": 0.3395
+        },
+        "exact_values": {
+          "ndcg@10": 0.3845,
+          "ndcg@100": 0.4305,
+          "recall@10": 0.5264,
+          "recall@100": 0.749,
+          "mrr@10": 0.3389,
+          "map@10": 0.34
+        },
+        "deltas": {
+          "ndcg@10": -0.0005,
+          "ndcg@100": -0.0005,
+          "recall@10": -0.0006,
+          "recall@100": -0.0004,
+          "mrr@10": -0.0004,
+          "map@10": -0.0005
+        },
+        "max_abs_delta": 0.0006,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "lookup",
+        "ann": "biolord_bare",
+        "exact": "biolord_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.8166,
+          "ndcg@100": 0.8321,
+          "recall@10": 0.926,
+          "recall@100": 0.9946,
+          "mrr@10": 0.7812,
+          "map@10": 0.7814
+        },
+        "exact_values": {
+          "ndcg@10": 0.8166,
+          "ndcg@100": 0.8321,
+          "recall@10": 0.926,
+          "recall@100": 0.9946,
+          "mrr@10": 0.7812,
+          "map@10": 0.7814
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "lookup",
+        "ann": "biolord_label",
+        "exact": "biolord_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.8099,
+          "ndcg@100": 0.8255,
+          "recall@10": 0.9244,
+          "recall@100": 0.9934,
+          "mrr@10": 0.7727,
+          "map@10": 0.773
+        },
+        "exact_values": {
+          "ndcg@10": 0.8099,
+          "ndcg@100": 0.8255,
+          "recall@10": 0.9244,
+          "recall@100": 0.9934,
+          "mrr@10": 0.7727,
+          "map@10": 0.773
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "lookup",
+        "ann": "e5_large",
+        "exact": "e5_large_exact",
+        "ann_values": {
+          "ndcg@10": 0.8153,
+          "ndcg@100": 0.8287,
+          "recall@10": 0.9258,
+          "recall@100": 0.9854,
+          "mrr@10": 0.7794,
+          "map@10": 0.7794
+        },
+        "exact_values": {
+          "ndcg@10": 0.8156,
+          "ndcg@100": 0.829,
+          "recall@10": 0.9262,
+          "recall@100": 0.9858,
+          "mrr@10": 0.7798,
+          "map@10": 0.7798
+        },
+        "deltas": {
+          "ndcg@10": -0.0003,
+          "ndcg@100": -0.0003,
+          "recall@10": -0.0004,
+          "recall@100": -0.0004,
+          "mrr@10": -0.0004,
+          "map@10": -0.0004
+        },
+        "max_abs_delta": 0.0004,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "lookup",
+        "ann": "e5_large_bare",
+        "exact": "e5_large_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.6776,
+          "ndcg@100": 0.704,
+          "recall@10": 0.833,
+          "recall@100": 0.9576,
+          "mrr@10": 0.6278,
+          "map@10": 0.6278
+        },
+        "exact_values": {
+          "ndcg@10": 0.6778,
+          "ndcg@100": 0.7042,
+          "recall@10": 0.8332,
+          "recall@100": 0.9578,
+          "mrr@10": 0.628,
+          "map@10": 0.628
+        },
+        "deltas": {
+          "ndcg@10": -0.0002,
+          "ndcg@100": -0.0002,
+          "recall@10": -0.0002,
+          "recall@100": -0.0002,
+          "mrr@10": -0.0002,
+          "map@10": -0.0002
+        },
+        "max_abs_delta": 0.0002,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "lookup",
+        "ann": "e5_large_label",
+        "exact": "e5_large_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.7295,
+          "ndcg@100": 0.7516,
+          "recall@10": 0.8748,
+          "recall@100": 0.9758,
+          "mrr@10": 0.6827,
+          "map@10": 0.6827
+        },
+        "exact_values": {
+          "ndcg@10": 0.7297,
+          "ndcg@100": 0.7518,
+          "recall@10": 0.875,
+          "recall@100": 0.976,
+          "mrr@10": 0.6829,
+          "map@10": 0.6829
+        },
+        "deltas": {
+          "ndcg@10": -0.0002,
+          "ndcg@100": -0.0002,
+          "recall@10": -0.0002,
+          "recall@100": -0.0002,
+          "mrr@10": -0.0002,
+          "map@10": -0.0002
+        },
+        "max_abs_delta": 0.0002,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "synonym",
+        "ann": "arctic",
+        "exact": "arctic_exact",
+        "ann_values": {
+          "ndcg@10": 0.192,
+          "ndcg@100": 0.2321,
+          "recall@10": 0.2884,
+          "recall@100": 0.4773,
+          "mrr@10": 0.1633,
+          "map@10": 0.1598
+        },
+        "exact_values": {
+          "ndcg@10": 0.192,
+          "ndcg@100": 0.2323,
+          "recall@10": 0.2884,
+          "recall@100": 0.4783,
+          "mrr@10": 0.1633,
+          "map@10": 0.1598
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": -0.0002,
+          "recall@10": 0.0,
+          "recall@100": -0.001,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.001,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "synonym",
+        "ann": "arctic_bare",
+        "exact": "arctic_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.2009,
+          "ndcg@100": 0.2441,
+          "recall@10": 0.2992,
+          "recall@100": 0.4986,
+          "mrr@10": 0.171,
+          "map@10": 0.1693
+        },
+        "exact_values": {
+          "ndcg@10": 0.2009,
+          "ndcg@100": 0.2441,
+          "recall@10": 0.2992,
+          "recall@100": 0.4986,
+          "mrr@10": 0.171,
+          "map@10": 0.1693
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "synonym",
+        "ann": "arctic_label",
+        "exact": "arctic_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.1954,
+          "ndcg@100": 0.2378,
+          "recall@10": 0.2918,
+          "recall@100": 0.4882,
+          "mrr@10": 0.1662,
+          "map@10": 0.1637
+        },
+        "exact_values": {
+          "ndcg@10": 0.1954,
+          "ndcg@100": 0.2381,
+          "recall@10": 0.2918,
+          "recall@100": 0.4893,
+          "mrr@10": 0.1662,
+          "map@10": 0.1637
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": -0.0003,
+          "recall@10": 0.0,
+          "recall@100": -0.0011,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0011,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "synonym",
+        "ann": "biolord",
+        "exact": "biolord_exact",
+        "ann_values": {
+          "ndcg@10": 0.1571,
+          "ndcg@100": 0.2027,
+          "recall@10": 0.2443,
+          "recall@100": 0.4601,
+          "mrr@10": 0.1349,
+          "map@10": 0.1288
+        },
+        "exact_values": {
+          "ndcg@10": 0.1571,
+          "ndcg@100": 0.203,
+          "recall@10": 0.2443,
+          "recall@100": 0.4611,
+          "mrr@10": 0.1349,
+          "map@10": 0.1288
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": -0.0003,
+          "recall@10": 0.0,
+          "recall@100": -0.001,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.001,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "synonym",
+        "ann": "biolord_bare",
+        "exact": "biolord_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.2162,
+          "ndcg@100": 0.2652,
+          "recall@10": 0.3269,
+          "recall@100": 0.5521,
+          "mrr@10": 0.1851,
+          "map@10": 0.1795
+        },
+        "exact_values": {
+          "ndcg@10": 0.2162,
+          "ndcg@100": 0.2652,
+          "recall@10": 0.3269,
+          "recall@100": 0.5521,
+          "mrr@10": 0.1851,
+          "map@10": 0.1795
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "synonym",
+        "ann": "biolord_label",
+        "exact": "biolord_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.2123,
+          "ndcg@100": 0.2641,
+          "recall@10": 0.315,
+          "recall@100": 0.5555,
+          "mrr@10": 0.1824,
+          "map@10": 0.1784
+        },
+        "exact_values": {
+          "ndcg@10": 0.2123,
+          "ndcg@100": 0.2641,
+          "recall@10": 0.315,
+          "recall@100": 0.5555,
+          "mrr@10": 0.1824,
+          "map@10": 0.1784
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "synonym",
+        "ann": "e5_large",
+        "exact": "e5_large_exact",
+        "ann_values": {
+          "ndcg@10": 0.1876,
+          "ndcg@100": 0.2261,
+          "recall@10": 0.2864,
+          "recall@100": 0.4703,
+          "mrr@10": 0.1583,
+          "map@10": 0.156
+        },
+        "exact_values": {
+          "ndcg@10": 0.1876,
+          "ndcg@100": 0.2261,
+          "recall@10": 0.2864,
+          "recall@100": 0.4703,
+          "mrr@10": 0.1583,
+          "map@10": 0.156
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "synonym",
+        "ann": "e5_large_bare",
+        "exact": "e5_large_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.2037,
+          "ndcg@100": 0.2492,
+          "recall@10": 0.2901,
+          "recall@100": 0.5048,
+          "mrr@10": 0.1778,
+          "map@10": 0.175
+        },
+        "exact_values": {
+          "ndcg@10": 0.2037,
+          "ndcg@100": 0.2492,
+          "recall@10": 0.2901,
+          "recall@100": 0.5048,
+          "mrr@10": 0.1778,
+          "map@10": 0.175
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "ops-de",
+        "split": "synonym",
+        "ann": "e5_large_label",
+        "exact": "e5_large_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.1919,
+          "ndcg@100": 0.2386,
+          "recall@10": 0.2733,
+          "recall@100": 0.4986,
+          "mrr@10": 0.168,
+          "map@10": 0.165
+        },
+        "exact_values": {
+          "ndcg@10": 0.1919,
+          "ndcg@100": 0.2386,
+          "recall@10": 0.2733,
+          "recall@100": 0.4986,
+          "mrr@10": 0.168,
+          "map@10": 0.165
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "lookup",
+        "ann": "arctic",
+        "exact": "arctic_exact",
+        "ann_values": {
+          "ndcg@10": 0.6569,
+          "ndcg@100": 0.6737,
+          "recall@10": 0.7454,
+          "recall@100": 0.8254,
+          "mrr@10": 0.629,
+          "map@10": 0.629
+        },
+        "exact_values": {
+          "ndcg@10": 0.6569,
+          "ndcg@100": 0.6737,
+          "recall@10": 0.7454,
+          "recall@100": 0.8254,
+          "mrr@10": 0.629,
+          "map@10": 0.629
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "lookup",
+        "ann": "arctic_bare",
+        "exact": "arctic_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.6783,
+          "ndcg@100": 0.6926,
+          "recall@10": 0.752,
+          "recall@100": 0.82,
+          "mrr@10": 0.6547,
+          "map@10": 0.6547
+        },
+        "exact_values": {
+          "ndcg@10": 0.6783,
+          "ndcg@100": 0.6926,
+          "recall@10": 0.752,
+          "recall@100": 0.82,
+          "mrr@10": 0.6547,
+          "map@10": 0.6547
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "lookup",
+        "ann": "arctic_label",
+        "exact": "arctic_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.6683,
+          "ndcg@100": 0.6835,
+          "recall@10": 0.747,
+          "recall@100": 0.8192,
+          "mrr@10": 0.6431,
+          "map@10": 0.6431
+        },
+        "exact_values": {
+          "ndcg@10": 0.6683,
+          "ndcg@100": 0.6835,
+          "recall@10": 0.747,
+          "recall@100": 0.8192,
+          "mrr@10": 0.6431,
+          "map@10": 0.6431
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "lookup",
+        "ann": "biolord",
+        "exact": "biolord_exact",
+        "ann_values": {
+          "ndcg@10": 0.5804,
+          "ndcg@100": 0.6136,
+          "recall@10": 0.7062,
+          "recall@100": 0.8652,
+          "mrr@10": 0.5405,
+          "map@10": 0.5403
+        },
+        "exact_values": {
+          "ndcg@10": 0.5804,
+          "ndcg@100": 0.6136,
+          "recall@10": 0.7062,
+          "recall@100": 0.8652,
+          "mrr@10": 0.5405,
+          "map@10": 0.5403
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "lookup",
+        "ann": "biolord_bare",
+        "exact": "biolord_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.7071,
+          "ndcg@100": 0.7282,
+          "recall@10": 0.7976,
+          "recall@100": 0.8992,
+          "mrr@10": 0.6784,
+          "map@10": 0.6784
+        },
+        "exact_values": {
+          "ndcg@10": 0.7071,
+          "ndcg@100": 0.7282,
+          "recall@10": 0.7976,
+          "recall@100": 0.8992,
+          "mrr@10": 0.6784,
+          "map@10": 0.6784
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "lookup",
+        "ann": "biolord_label",
+        "exact": "biolord_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.6627,
+          "ndcg@100": 0.6886,
+          "recall@10": 0.7652,
+          "recall@100": 0.889,
+          "mrr@10": 0.6301,
+          "map@10": 0.6301
+        },
+        "exact_values": {
+          "ndcg@10": 0.6627,
+          "ndcg@100": 0.6886,
+          "recall@10": 0.7652,
+          "recall@100": 0.889,
+          "mrr@10": 0.6301,
+          "map@10": 0.6301
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "lookup",
+        "ann": "e5_large",
+        "exact": "e5_large_exact",
+        "ann_values": {
+          "ndcg@10": 0.6201,
+          "ndcg@100": 0.6443,
+          "recall@10": 0.7188,
+          "recall@100": 0.8352,
+          "mrr@10": 0.5885,
+          "map@10": 0.5885
+        },
+        "exact_values": {
+          "ndcg@10": 0.6201,
+          "ndcg@100": 0.6443,
+          "recall@10": 0.7188,
+          "recall@100": 0.8352,
+          "mrr@10": 0.5885,
+          "map@10": 0.5885
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "lookup",
+        "ann": "e5_large_bare",
+        "exact": "e5_large_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.6128,
+          "ndcg@100": 0.6347,
+          "recall@10": 0.7004,
+          "recall@100": 0.8042,
+          "mrr@10": 0.5847,
+          "map@10": 0.5847
+        },
+        "exact_values": {
+          "ndcg@10": 0.6128,
+          "ndcg@100": 0.6347,
+          "recall@10": 0.7004,
+          "recall@100": 0.8042,
+          "mrr@10": 0.5847,
+          "map@10": 0.5847
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "lookup",
+        "ann": "e5_large_label",
+        "exact": "e5_large_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.6308,
+          "ndcg@100": 0.6527,
+          "recall@10": 0.7208,
+          "recall@100": 0.8254,
+          "mrr@10": 0.602,
+          "map@10": 0.602
+        },
+        "exact_values": {
+          "ndcg@10": 0.6308,
+          "ndcg@100": 0.6527,
+          "recall@10": 0.7208,
+          "recall@100": 0.8254,
+          "mrr@10": 0.602,
+          "map@10": 0.602
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "synonym",
+        "ann": "arctic",
+        "exact": "arctic_exact",
+        "ann_values": {
+          "ndcg@10": 0.3863,
+          "ndcg@100": 0.4201,
+          "recall@10": 0.4844,
+          "recall@100": 0.6483,
+          "mrr@10": 0.3558,
+          "map@10": 0.3554
+        },
+        "exact_values": {
+          "ndcg@10": 0.3863,
+          "ndcg@100": 0.4201,
+          "recall@10": 0.4844,
+          "recall@100": 0.6483,
+          "mrr@10": 0.3558,
+          "map@10": 0.3554
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "synonym",
+        "ann": "arctic_bare",
+        "exact": "arctic_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.3502,
+          "ndcg@100": 0.3836,
+          "recall@10": 0.4399,
+          "recall@100": 0.6043,
+          "mrr@10": 0.3224,
+          "map@10": 0.322
+        },
+        "exact_values": {
+          "ndcg@10": 0.3502,
+          "ndcg@100": 0.3836,
+          "recall@10": 0.4399,
+          "recall@100": 0.6043,
+          "mrr@10": 0.3224,
+          "map@10": 0.322
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "synonym",
+        "ann": "arctic_label",
+        "exact": "arctic_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.3646,
+          "ndcg@100": 0.3994,
+          "recall@10": 0.4602,
+          "recall@100": 0.6303,
+          "mrr@10": 0.3352,
+          "map@10": 0.3348
+        },
+        "exact_values": {
+          "ndcg@10": 0.3646,
+          "ndcg@100": 0.3994,
+          "recall@10": 0.4602,
+          "recall@100": 0.6303,
+          "mrr@10": 0.3352,
+          "map@10": 0.3348
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "synonym",
+        "ann": "biolord",
+        "exact": "biolord_exact",
+        "ann_values": {
+          "ndcg@10": 0.3632,
+          "ndcg@100": 0.4023,
+          "recall@10": 0.4817,
+          "recall@100": 0.672,
+          "mrr@10": 0.3262,
+          "map@10": 0.3258
+        },
+        "exact_values": {
+          "ndcg@10": 0.3632,
+          "ndcg@100": 0.4023,
+          "recall@10": 0.4817,
+          "recall@100": 0.672,
+          "mrr@10": 0.3262,
+          "map@10": 0.3258
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "synonym",
+        "ann": "biolord_bare",
+        "exact": "biolord_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.4589,
+          "ndcg@100": 0.4916,
+          "recall@10": 0.5602,
+          "recall@100": 0.7163,
+          "mrr@10": 0.4274,
+          "map@10": 0.4271
+        },
+        "exact_values": {
+          "ndcg@10": 0.4589,
+          "ndcg@100": 0.4916,
+          "recall@10": 0.5602,
+          "recall@100": 0.7163,
+          "mrr@10": 0.4274,
+          "map@10": 0.4271
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "synonym",
+        "ann": "biolord_label",
+        "exact": "biolord_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.4421,
+          "ndcg@100": 0.4763,
+          "recall@10": 0.5503,
+          "recall@100": 0.7133,
+          "mrr@10": 0.4082,
+          "map@10": 0.4078
+        },
+        "exact_values": {
+          "ndcg@10": 0.4421,
+          "ndcg@100": 0.4763,
+          "recall@10": 0.5503,
+          "recall@100": 0.7133,
+          "mrr@10": 0.4082,
+          "map@10": 0.4078
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "synonym",
+        "ann": "e5_large",
+        "exact": "e5_large_exact",
+        "ann_values": {
+          "ndcg@10": 0.3668,
+          "ndcg@100": 0.4003,
+          "recall@10": 0.4704,
+          "recall@100": 0.6329,
+          "mrr@10": 0.3344,
+          "map@10": 0.3341
+        },
+        "exact_values": {
+          "ndcg@10": 0.3668,
+          "ndcg@100": 0.4003,
+          "recall@10": 0.4704,
+          "recall@100": 0.6329,
+          "mrr@10": 0.3344,
+          "map@10": 0.3341
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "synonym",
+        "ann": "e5_large_bare",
+        "exact": "e5_large_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.3057,
+          "ndcg@100": 0.3381,
+          "recall@10": 0.3862,
+          "recall@100": 0.5465,
+          "mrr@10": 0.2806,
+          "map@10": 0.2804
+        },
+        "exact_values": {
+          "ndcg@10": 0.3057,
+          "ndcg@100": 0.3381,
+          "recall@10": 0.3862,
+          "recall@100": 0.5465,
+          "mrr@10": 0.2806,
+          "map@10": 0.2804
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "orpha-de",
+        "split": "synonym",
+        "ann": "e5_large_label",
+        "exact": "e5_large_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.3029,
+          "ndcg@100": 0.337,
+          "recall@10": 0.3876,
+          "recall@100": 0.5566,
+          "mrr@10": 0.2764,
+          "map@10": 0.2762
+        },
+        "exact_values": {
+          "ndcg@10": 0.3029,
+          "ndcg@100": 0.337,
+          "recall@10": 0.3876,
+          "recall@100": 0.5566,
+          "mrr@10": 0.2764,
+          "map@10": 0.2762
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de",
+        "split": "synonym",
+        "ann": "arctic",
+        "exact": "arctic_exact",
+        "ann_values": {
+          "ndcg@10": 0.6976,
+          "ndcg@100": 0.7189,
+          "recall@10": 0.8108,
+          "recall@100": 0.9106,
+          "mrr@10": 0.661,
+          "map@10": 0.6611
+        },
+        "exact_values": {
+          "ndcg@10": 0.6976,
+          "ndcg@100": 0.7189,
+          "recall@10": 0.8108,
+          "recall@100": 0.9106,
+          "mrr@10": 0.661,
+          "map@10": 0.6611
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de",
+        "split": "synonym",
+        "ann": "arctic_bare",
+        "exact": "arctic_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.7095,
+          "ndcg@100": 0.7292,
+          "recall@10": 0.8222,
+          "recall@100": 0.9154,
+          "mrr@10": 0.6729,
+          "map@10": 0.673
+        },
+        "exact_values": {
+          "ndcg@10": 0.7095,
+          "ndcg@100": 0.7292,
+          "recall@10": 0.8222,
+          "recall@100": 0.9154,
+          "mrr@10": 0.6729,
+          "map@10": 0.673
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de",
+        "split": "synonym",
+        "ann": "arctic_label",
+        "exact": "arctic_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.7018,
+          "ndcg@100": 0.7214,
+          "recall@10": 0.8142,
+          "recall@100": 0.906,
+          "mrr@10": 0.6658,
+          "map@10": 0.6659
+        },
+        "exact_values": {
+          "ndcg@10": 0.7018,
+          "ndcg@100": 0.7214,
+          "recall@10": 0.8142,
+          "recall@100": 0.906,
+          "mrr@10": 0.6658,
+          "map@10": 0.6659
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de",
+        "split": "synonym",
+        "ann": "biolord",
+        "exact": "biolord_exact",
+        "ann_values": {
+          "ndcg@10": 0.7502,
+          "ndcg@100": 0.7655,
+          "recall@10": 0.857,
+          "recall@100": 0.9286,
+          "mrr@10": 0.7157,
+          "map@10": 0.7158
+        },
+        "exact_values": {
+          "ndcg@10": 0.7502,
+          "ndcg@100": 0.7655,
+          "recall@10": 0.857,
+          "recall@100": 0.9286,
+          "mrr@10": 0.7157,
+          "map@10": 0.7158
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de",
+        "split": "synonym",
+        "ann": "biolord_bare",
+        "exact": "biolord_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.8746,
+          "ndcg@100": 0.8827,
+          "recall@10": 0.9238,
+          "recall@100": 0.9618,
+          "mrr@10": 0.8585,
+          "map@10": 0.8586
+        },
+        "exact_values": {
+          "ndcg@10": 0.8746,
+          "ndcg@100": 0.8827,
+          "recall@10": 0.9238,
+          "recall@100": 0.9618,
+          "mrr@10": 0.8585,
+          "map@10": 0.8586
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de",
+        "split": "synonym",
+        "ann": "biolord_label",
+        "exact": "biolord_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.8546,
+          "ndcg@100": 0.8632,
+          "recall@10": 0.9166,
+          "recall@100": 0.9574,
+          "mrr@10": 0.8343,
+          "map@10": 0.8344
+        },
+        "exact_values": {
+          "ndcg@10": 0.8546,
+          "ndcg@100": 0.8632,
+          "recall@10": 0.9166,
+          "recall@100": 0.9574,
+          "mrr@10": 0.8343,
+          "map@10": 0.8344
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de",
+        "split": "synonym",
+        "ann": "e5_large",
+        "exact": "e5_large_exact",
+        "ann_values": {
+          "ndcg@10": 0.669,
+          "ndcg@100": 0.6936,
+          "recall@10": 0.7898,
+          "recall@100": 0.9036,
+          "mrr@10": 0.6302,
+          "map@10": 0.6303
+        },
+        "exact_values": {
+          "ndcg@10": 0.669,
+          "ndcg@100": 0.6936,
+          "recall@10": 0.7898,
+          "recall@100": 0.9036,
+          "mrr@10": 0.6302,
+          "map@10": 0.6303
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de",
+        "split": "synonym",
+        "ann": "e5_large_bare",
+        "exact": "e5_large_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.6893,
+          "ndcg@100": 0.7108,
+          "recall@10": 0.806,
+          "recall@100": 0.9066,
+          "mrr@10": 0.652,
+          "map@10": 0.6521
+        },
+        "exact_values": {
+          "ndcg@10": 0.6893,
+          "ndcg@100": 0.7108,
+          "recall@10": 0.806,
+          "recall@100": 0.9066,
+          "mrr@10": 0.652,
+          "map@10": 0.6521
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de",
+        "split": "synonym",
+        "ann": "e5_large_label",
+        "exact": "e5_large_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.6812,
+          "ndcg@100": 0.7023,
+          "recall@10": 0.8088,
+          "recall@100": 0.9082,
+          "mrr@10": 0.6404,
+          "map@10": 0.6405
+        },
+        "exact_values": {
+          "ndcg@10": 0.6812,
+          "ndcg@100": 0.7023,
+          "recall@10": 0.8088,
+          "recall@100": 0.9082,
+          "mrr@10": 0.6404,
+          "map@10": 0.6405
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de2en",
+        "split": "synonym",
+        "ann": "arctic",
+        "exact": "arctic_exact",
+        "ann_values": {
+          "ndcg@10": 0.7658,
+          "ndcg@100": 0.7807,
+          "recall@10": 0.8604,
+          "recall@100": 0.9323,
+          "mrr@10": 0.7352,
+          "map@10": 0.7353
+        },
+        "exact_values": {
+          "ndcg@10": 0.7661,
+          "ndcg@100": 0.7811,
+          "recall@10": 0.8608,
+          "recall@100": 0.9331,
+          "mrr@10": 0.7355,
+          "map@10": 0.7356
+        },
+        "deltas": {
+          "ndcg@10": -0.0003,
+          "ndcg@100": -0.0004,
+          "recall@10": -0.0004,
+          "recall@100": -0.0008,
+          "mrr@10": -0.0003,
+          "map@10": -0.0003
+        },
+        "max_abs_delta": 0.0008,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de2en",
+        "split": "synonym",
+        "ann": "arctic_bare",
+        "exact": "arctic_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.7666,
+          "ndcg@100": 0.7822,
+          "recall@10": 0.8623,
+          "recall@100": 0.9365,
+          "mrr@10": 0.736,
+          "map@10": 0.7358
+        },
+        "exact_values": {
+          "ndcg@10": 0.7666,
+          "ndcg@100": 0.7823,
+          "recall@10": 0.8623,
+          "recall@100": 0.9367,
+          "mrr@10": 0.736,
+          "map@10": 0.7358
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": -0.0001,
+          "recall@10": 0.0,
+          "recall@100": -0.0002,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0002,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de2en",
+        "split": "synonym",
+        "ann": "arctic_label",
+        "exact": "arctic_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.7556,
+          "ndcg@100": 0.7713,
+          "recall@10": 0.8564,
+          "recall@100": 0.9311,
+          "mrr@10": 0.7231,
+          "map@10": 0.7232
+        },
+        "exact_values": {
+          "ndcg@10": 0.7557,
+          "ndcg@100": 0.7714,
+          "recall@10": 0.8568,
+          "recall@100": 0.9315,
+          "mrr@10": 0.7232,
+          "map@10": 0.7233
+        },
+        "deltas": {
+          "ndcg@10": -0.0001,
+          "ndcg@100": -0.0001,
+          "recall@10": -0.0004,
+          "recall@100": -0.0004,
+          "mrr@10": -0.0001,
+          "map@10": -0.0001
+        },
+        "max_abs_delta": 0.0004,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de2en",
+        "split": "synonym",
+        "ann": "biolord",
+        "exact": "biolord_exact",
+        "ann_values": {
+          "ndcg@10": 0.8213,
+          "ndcg@100": 0.8315,
+          "recall@10": 0.9166,
+          "recall@100": 0.964,
+          "mrr@10": 0.79,
+          "map@10": 0.79
+        },
+        "exact_values": {
+          "ndcg@10": 0.8213,
+          "ndcg@100": 0.8315,
+          "recall@10": 0.9166,
+          "recall@100": 0.964,
+          "mrr@10": 0.79,
+          "map@10": 0.79
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de2en",
+        "split": "synonym",
+        "ann": "biolord_bare",
+        "exact": "biolord_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.9078,
+          "ndcg@100": 0.9139,
+          "recall@10": 0.949,
+          "recall@100": 0.9774,
+          "mrr@10": 0.8942,
+          "map@10": 0.8943
+        },
+        "exact_values": {
+          "ndcg@10": 0.9078,
+          "ndcg@100": 0.9139,
+          "recall@10": 0.949,
+          "recall@100": 0.9774,
+          "mrr@10": 0.8942,
+          "map@10": 0.8943
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de2en",
+        "split": "synonym",
+        "ann": "biolord_label",
+        "exact": "biolord_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.8897,
+          "ndcg@100": 0.8958,
+          "recall@10": 0.9472,
+          "recall@100": 0.976,
+          "mrr@10": 0.8705,
+          "map@10": 0.8708
+        },
+        "exact_values": {
+          "ndcg@10": 0.8897,
+          "ndcg@100": 0.8958,
+          "recall@10": 0.9472,
+          "recall@100": 0.976,
+          "mrr@10": 0.8705,
+          "map@10": 0.8708
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de2en",
+        "split": "synonym",
+        "ann": "e5_large",
+        "exact": "e5_large_exact",
+        "ann_values": {
+          "ndcg@10": 0.6755,
+          "ndcg@100": 0.6975,
+          "recall@10": 0.8168,
+          "recall@100": 0.9191,
+          "mrr@10": 0.6301,
+          "map@10": 0.6304
+        },
+        "exact_values": {
+          "ndcg@10": 0.6743,
+          "ndcg@100": 0.6965,
+          "recall@10": 0.8154,
+          "recall@100": 0.9187,
+          "mrr@10": 0.629,
+          "map@10": 0.6292
+        },
+        "deltas": {
+          "ndcg@10": 0.0012,
+          "ndcg@100": 0.001,
+          "recall@10": 0.0014,
+          "recall@100": 0.0004,
+          "mrr@10": 0.0011,
+          "map@10": 0.0012
+        },
+        "max_abs_delta": 0.0014,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de2en",
+        "split": "synonym",
+        "ann": "e5_large_bare",
+        "exact": "e5_large_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.6727,
+          "ndcg@100": 0.6971,
+          "recall@10": 0.7889,
+          "recall@100": 0.9035,
+          "mrr@10": 0.6358,
+          "map@10": 0.6357
+        },
+        "exact_values": {
+          "ndcg@10": 0.6727,
+          "ndcg@100": 0.6972,
+          "recall@10": 0.7889,
+          "recall@100": 0.9037,
+          "mrr@10": 0.6358,
+          "map@10": 0.6357
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": -0.0001,
+          "recall@10": 0.0,
+          "recall@100": -0.0002,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0002,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-de2en",
+        "split": "synonym",
+        "ann": "e5_large_label",
+        "exact": "e5_large_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.5809,
+          "ndcg@100": 0.6123,
+          "recall@10": 0.7239,
+          "recall@100": 0.8715,
+          "mrr@10": 0.5354,
+          "map@10": 0.5354
+        },
+        "exact_values": {
+          "ndcg@10": 0.5809,
+          "ndcg@100": 0.6124,
+          "recall@10": 0.7241,
+          "recall@100": 0.8713,
+          "mrr@10": 0.5354,
+          "map@10": 0.5355
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": -0.0001,
+          "recall@10": -0.0002,
+          "recall@100": 0.0002,
+          "mrr@10": 0.0,
+          "map@10": -0.0001
+        },
+        "max_abs_delta": 0.0002,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en",
+        "split": "synonym",
+        "ann": "arctic",
+        "exact": "arctic_exact",
+        "ann_values": {
+          "ndcg@10": 0.6858,
+          "ndcg@100": 0.7039,
+          "recall@10": 0.7923,
+          "recall@100": 0.8774,
+          "mrr@10": 0.6516,
+          "map@10": 0.6515
+        },
+        "exact_values": {
+          "ndcg@10": 0.6862,
+          "ndcg@100": 0.7042,
+          "recall@10": 0.7927,
+          "recall@100": 0.8778,
+          "mrr@10": 0.652,
+          "map@10": 0.6518
+        },
+        "deltas": {
+          "ndcg@10": -0.0004,
+          "ndcg@100": -0.0003,
+          "recall@10": -0.0004,
+          "recall@100": -0.0004,
+          "mrr@10": -0.0004,
+          "map@10": -0.0003
+        },
+        "max_abs_delta": 0.0004,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en",
+        "split": "synonym",
+        "ann": "arctic_bare",
+        "exact": "arctic_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.6841,
+          "ndcg@100": 0.7026,
+          "recall@10": 0.7932,
+          "recall@100": 0.8794,
+          "mrr@10": 0.6492,
+          "map@10": 0.6488
+        },
+        "exact_values": {
+          "ndcg@10": 0.6844,
+          "ndcg@100": 0.7028,
+          "recall@10": 0.7936,
+          "recall@100": 0.8798,
+          "mrr@10": 0.6495,
+          "map@10": 0.6491
+        },
+        "deltas": {
+          "ndcg@10": -0.0003,
+          "ndcg@100": -0.0002,
+          "recall@10": -0.0004,
+          "recall@100": -0.0004,
+          "mrr@10": -0.0003,
+          "map@10": -0.0003
+        },
+        "max_abs_delta": 0.0004,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en",
+        "split": "synonym",
+        "ann": "arctic_label",
+        "exact": "arctic_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.6731,
+          "ndcg@100": 0.6922,
+          "recall@10": 0.7866,
+          "recall@100": 0.8768,
+          "mrr@10": 0.6368,
+          "map@10": 0.6364
+        },
+        "exact_values": {
+          "ndcg@10": 0.6731,
+          "ndcg@100": 0.6922,
+          "recall@10": 0.7866,
+          "recall@100": 0.8768,
+          "mrr@10": 0.6368,
+          "map@10": 0.6364
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en",
+        "split": "synonym",
+        "ann": "biolord",
+        "exact": "biolord_exact",
+        "ann_values": {
+          "ndcg@10": 0.6738,
+          "ndcg@100": 0.6933,
+          "recall@10": 0.7885,
+          "recall@100": 0.8804,
+          "mrr@10": 0.6372,
+          "map@10": 0.6364
+        },
+        "exact_values": {
+          "ndcg@10": 0.6739,
+          "ndcg@100": 0.6934,
+          "recall@10": 0.7887,
+          "recall@100": 0.8806,
+          "mrr@10": 0.6373,
+          "map@10": 0.6365
+        },
+        "deltas": {
+          "ndcg@10": -0.0001,
+          "ndcg@100": -0.0001,
+          "recall@10": -0.0002,
+          "recall@100": -0.0002,
+          "mrr@10": -0.0001,
+          "map@10": -0.0001
+        },
+        "max_abs_delta": 0.0002,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en",
+        "split": "synonym",
+        "ann": "biolord_bare",
+        "exact": "biolord_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.7825,
+          "ndcg@100": 0.7955,
+          "recall@10": 0.8459,
+          "recall@100": 0.9077,
+          "mrr@10": 0.763,
+          "map@10": 0.7622
+        },
+        "exact_values": {
+          "ndcg@10": 0.7825,
+          "ndcg@100": 0.7955,
+          "recall@10": 0.8459,
+          "recall@100": 0.9077,
+          "mrr@10": 0.763,
+          "map@10": 0.7622
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en",
+        "split": "synonym",
+        "ann": "biolord_label",
+        "exact": "biolord_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.7645,
+          "ndcg@100": 0.7777,
+          "recall@10": 0.8389,
+          "recall@100": 0.9022,
+          "mrr@10": 0.7409,
+          "map@10": 0.7405
+        },
+        "exact_values": {
+          "ndcg@10": 0.7645,
+          "ndcg@100": 0.7777,
+          "recall@10": 0.8389,
+          "recall@100": 0.9022,
+          "mrr@10": 0.7409,
+          "map@10": 0.7405
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en",
+        "split": "synonym",
+        "ann": "e5_large",
+        "exact": "e5_large_exact",
+        "ann_values": {
+          "ndcg@10": 0.6841,
+          "ndcg@100": 0.7013,
+          "recall@10": 0.8025,
+          "recall@100": 0.8836,
+          "mrr@10": 0.6462,
+          "map@10": 0.6458
+        },
+        "exact_values": {
+          "ndcg@10": 0.684,
+          "ndcg@100": 0.7013,
+          "recall@10": 0.8023,
+          "recall@100": 0.8836,
+          "mrr@10": 0.6461,
+          "map@10": 0.6458
+        },
+        "deltas": {
+          "ndcg@10": 0.0001,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0002,
+          "recall@100": 0.0,
+          "mrr@10": 0.0001,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0002,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en",
+        "split": "synonym",
+        "ann": "e5_large_bare",
+        "exact": "e5_large_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.6946,
+          "ndcg@100": 0.7132,
+          "recall@10": 0.7974,
+          "recall@100": 0.8842,
+          "mrr@10": 0.662,
+          "map@10": 0.6614
+        },
+        "exact_values": {
+          "ndcg@10": 0.6946,
+          "ndcg@100": 0.7132,
+          "recall@10": 0.7974,
+          "recall@100": 0.8844,
+          "mrr@10": 0.662,
+          "map@10": 0.6614
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": -0.0002,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0002,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en",
+        "split": "synonym",
+        "ann": "e5_large_label",
+        "exact": "e5_large_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.6827,
+          "ndcg@100": 0.7013,
+          "recall@10": 0.7983,
+          "recall@100": 0.8868,
+          "mrr@10": 0.646,
+          "map@10": 0.6455
+        },
+        "exact_values": {
+          "ndcg@10": 0.6827,
+          "ndcg@100": 0.7012,
+          "recall@10": 0.7983,
+          "recall@100": 0.8866,
+          "mrr@10": 0.646,
+          "map@10": 0.6455
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0001,
+          "recall@10": 0.0,
+          "recall@100": 0.0002,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0002,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en2de",
+        "split": "synonym",
+        "ann": "arctic",
+        "exact": "arctic_exact",
+        "ann_values": {
+          "ndcg@10": 0.7235,
+          "ndcg@100": 0.7436,
+          "recall@10": 0.8098,
+          "recall@100": 0.9023,
+          "mrr@10": 0.6959,
+          "map@10": 0.6958
+        },
+        "exact_values": {
+          "ndcg@10": 0.7235,
+          "ndcg@100": 0.7436,
+          "recall@10": 0.8098,
+          "recall@100": 0.9023,
+          "mrr@10": 0.6959,
+          "map@10": 0.6958
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en2de",
+        "split": "synonym",
+        "ann": "arctic_bare",
+        "exact": "arctic_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.7291,
+          "ndcg@100": 0.747,
+          "recall@10": 0.8186,
+          "recall@100": 0.9023,
+          "mrr@10": 0.7004,
+          "map@10": 0.7004
+        },
+        "exact_values": {
+          "ndcg@10": 0.7291,
+          "ndcg@100": 0.747,
+          "recall@10": 0.8186,
+          "recall@100": 0.9023,
+          "mrr@10": 0.7004,
+          "map@10": 0.7004
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en2de",
+        "split": "synonym",
+        "ann": "arctic_label",
+        "exact": "arctic_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.7201,
+          "ndcg@100": 0.7399,
+          "recall@10": 0.8052,
+          "recall@100": 0.8976,
+          "mrr@10": 0.6931,
+          "map@10": 0.693
+        },
+        "exact_values": {
+          "ndcg@10": 0.7201,
+          "ndcg@100": 0.7399,
+          "recall@10": 0.8052,
+          "recall@100": 0.8976,
+          "mrr@10": 0.6931,
+          "map@10": 0.693
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en2de",
+        "split": "synonym",
+        "ann": "biolord",
+        "exact": "biolord_exact",
+        "ann_values": {
+          "ndcg@10": 0.7563,
+          "ndcg@100": 0.7705,
+          "recall@10": 0.8538,
+          "recall@100": 0.9213,
+          "mrr@10": 0.7248,
+          "map@10": 0.7248
+        },
+        "exact_values": {
+          "ndcg@10": 0.7563,
+          "ndcg@100": 0.7705,
+          "recall@10": 0.8538,
+          "recall@100": 0.9213,
+          "mrr@10": 0.7248,
+          "map@10": 0.7248
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en2de",
+        "split": "synonym",
+        "ann": "biolord_bare",
+        "exact": "biolord_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.8691,
+          "ndcg@100": 0.8765,
+          "recall@10": 0.9145,
+          "recall@100": 0.9492,
+          "mrr@10": 0.8545,
+          "map@10": 0.8545
+        },
+        "exact_values": {
+          "ndcg@10": 0.8691,
+          "ndcg@100": 0.8765,
+          "recall@10": 0.9145,
+          "recall@100": 0.9492,
+          "mrr@10": 0.8545,
+          "map@10": 0.8545
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en2de",
+        "split": "synonym",
+        "ann": "biolord_label",
+        "exact": "biolord_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.8537,
+          "ndcg@100": 0.862,
+          "recall@10": 0.9051,
+          "recall@100": 0.9441,
+          "mrr@10": 0.837,
+          "map@10": 0.8369
+        },
+        "exact_values": {
+          "ndcg@10": 0.8537,
+          "ndcg@100": 0.862,
+          "recall@10": 0.9051,
+          "recall@100": 0.9441,
+          "mrr@10": 0.837,
+          "map@10": 0.8369
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en2de",
+        "split": "synonym",
+        "ann": "e5_large",
+        "exact": "e5_large_exact",
+        "ann_values": {
+          "ndcg@10": 0.6889,
+          "ndcg@100": 0.7088,
+          "recall@10": 0.7965,
+          "recall@100": 0.8903,
+          "mrr@10": 0.6544,
+          "map@10": 0.6544
+        },
+        "exact_values": {
+          "ndcg@10": 0.6889,
+          "ndcg@100": 0.7088,
+          "recall@10": 0.7965,
+          "recall@100": 0.8903,
+          "mrr@10": 0.6544,
+          "map@10": 0.6544
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en2de",
+        "split": "synonym",
+        "ann": "e5_large_bare",
+        "exact": "e5_large_bare_exact",
+        "ann_values": {
+          "ndcg@10": 0.6302,
+          "ndcg@100": 0.6552,
+          "recall@10": 0.76,
+          "recall@100": 0.8763,
+          "mrr@10": 0.5889,
+          "map@10": 0.5889
+        },
+        "exact_values": {
+          "ndcg@10": 0.6302,
+          "ndcg@100": 0.6552,
+          "recall@10": 0.76,
+          "recall@100": 0.8763,
+          "mrr@10": 0.5889,
+          "map@10": 0.5889
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      },
+      {
+        "dataset": "snomed-en2de",
+        "split": "synonym",
+        "ann": "e5_large_label",
+        "exact": "e5_large_label_exact",
+        "ann_values": {
+          "ndcg@10": 0.6311,
+          "ndcg@100": 0.6551,
+          "recall@10": 0.7719,
+          "recall@100": 0.8839,
+          "mrr@10": 0.586,
+          "map@10": 0.586
+        },
+        "exact_values": {
+          "ndcg@10": 0.6311,
+          "ndcg@100": 0.6551,
+          "recall@10": 0.7719,
+          "recall@100": 0.8839,
+          "mrr@10": 0.586,
+          "map@10": 0.586
+        },
+        "deltas": {
+          "ndcg@10": 0.0,
+          "ndcg@100": 0.0,
+          "recall@10": 0.0,
+          "recall@100": 0.0,
+          "mrr@10": 0.0,
+          "map@10": 0.0
+        },
+        "max_abs_delta": 0.0,
+        "ok": true,
+        "control": true
+      }
+    ],
+    "missing": [],
+    "ok": true
+  },
+  "compatibility": {
+    "icd10gm-de": {
+      "dataset": "icd10gm-de",
+      "code_system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+      "dataset_version": "2026",
+      "index_versions": [
+        "2026"
+      ],
+      "dataset_documents": 16905,
+      "index_documents": 17177,
+      "compatible": true,
+      "problems": [],
+      "overridden": false
+    },
+    "icdo3-de": {
+      "dataset": "icdo3-de",
+      "code_system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+      "dataset_version": "3.2",
+      "index_versions": [
+        "3.2"
+      ],
+      "dataset_documents": 1545,
+      "index_documents": 1622,
+      "compatible": true,
+      "problems": [],
+      "overridden": false
+    },
+    "icf-de": {
+      "dataset": "icf-de",
+      "code_system": "http://hl7.org/fhir/sid/icf",
+      "dataset_version": "2005",
+      "index_versions": [
+        "2005"
+      ],
+      "dataset_documents": 1424,
+      "index_documents": 1495,
+      "compatible": true,
+      "problems": [],
+      "overridden": false
+    },
+    "loinc-de": {
+      "dataset": "loinc-de",
+      "code_system": "http://loinc.org",
+      "dataset_version": "2.82",
+      "index_versions": [
+        "2.82"
+      ],
+      "dataset_documents": 18010,
+      "index_documents": 18010,
+      "compatible": true,
+      "problems": [],
+      "overridden": false
+    },
+    "loinc-de2en": {
+      "dataset": "loinc-de2en",
+      "code_system": "http://loinc.org",
+      "dataset_version": "2.82",
+      "index_versions": [
+        "2.82"
+      ],
+      "dataset_documents": 97314,
+      "index_documents": 97314,
+      "compatible": true,
+      "problems": [],
+      "overridden": false
+    },
+    "loinc-en": {
+      "dataset": "loinc-en",
+      "code_system": "http://loinc.org",
+      "dataset_version": "2.82",
+      "index_versions": [
+        "2.82"
+      ],
+      "dataset_documents": 97314,
+      "index_documents": 97314,
+      "compatible": true,
+      "problems": [],
+      "overridden": false
+    },
+    "loinc-en2de": {
+      "dataset": "loinc-en2de",
+      "code_system": "http://loinc.org",
+      "dataset_version": "2.82",
+      "index_versions": [
+        "2.82"
+      ],
+      "dataset_documents": 18010,
+      "index_documents": 18010,
+      "compatible": true,
+      "problems": [],
+      "overridden": false
+    },
+    "ops-de": {
+      "dataset": "ops-de",
+      "code_system": "http://fhir.de/CodeSystem/bfarm/ops",
+      "dataset_version": "2026",
+      "index_versions": [
+        "2026"
+      ],
+      "dataset_documents": 39195,
+      "index_documents": 39270,
+      "compatible": true,
+      "problems": [],
+      "overridden": false
+    },
+    "orpha-de": {
+      "dataset": "orpha-de",
+      "code_system": "http://www.orpha.net",
+      "dataset_version": "2025",
+      "index_versions": [
+        "2025"
+      ],
+      "dataset_documents": 9784,
+      "index_documents": 11239,
+      "compatible": true,
+      "problems": [],
+      "overridden": false
+    },
+    "orpha-de2en": {
+      "dataset": "orpha-de2en",
+      "code_system": "http://www.orpha.net",
+      "dataset_version": "2025",
+      "index_versions": [
+        "2025"
+      ],
+      "dataset_documents": 9784,
+      "index_documents": 11239,
+      "compatible": true,
+      "problems": [],
+      "overridden": false
+    },
+    "orpha-en": {
+      "dataset": "orpha-en",
+      "code_system": "http://www.orpha.net",
+      "dataset_version": "2025",
+      "index_versions": [
+        "2025"
+      ],
+      "dataset_documents": 9784,
+      "index_documents": 11239,
+      "compatible": true,
+      "problems": [],
+      "overridden": false
+    },
+    "orpha-en2de": {
+      "dataset": "orpha-en2de",
+      "code_system": "http://www.orpha.net",
+      "dataset_version": "2025",
+      "index_versions": [
+        "2025"
+      ],
+      "dataset_documents": 9784,
+      "index_documents": 11239,
+      "compatible": true,
+      "problems": [],
+      "overridden": false
+    },
+    "snomed-de": {
+      "dataset": "snomed-de",
+      "code_system": "http://snomed.info/sct",
+      "dataset_version": "20260515",
+      "index_versions": [
+        "20260515"
+      ],
+      "dataset_documents": 118790,
+      "index_documents": 118790,
+      "compatible": true,
+      "problems": [],
+      "overridden": false
+    },
+    "snomed-de2en": {
+      "dataset": "snomed-de2en",
+      "code_system": "http://snomed.info/sct",
+      "dataset_version": "20260515",
+      "index_versions": [
+        "20260515"
+      ],
+      "dataset_documents": 379989,
+      "index_documents": 379989,
+      "compatible": true,
+      "problems": [],
+      "overridden": false
+    },
+    "snomed-en": {
+      "dataset": "snomed-en",
+      "code_system": "http://snomed.info/sct",
+      "dataset_version": "20260515",
+      "index_versions": [
+        "20260515"
+      ],
+      "dataset_documents": 379989,
+      "index_documents": 379989,
+      "compatible": true,
+      "problems": [],
+      "overridden": false
+    },
+    "snomed-en2de": {
+      "dataset": "snomed-en2de",
+      "code_system": "http://snomed.info/sct",
+      "dataset_version": "20260515",
+      "index_versions": [
+        "20260515"
+      ],
+      "dataset_documents": 118790,
+      "index_documents": 118790,
+      "compatible": true,
+      "problems": [],
+      "overridden": false
+    }
+  },
+  "lexical_overlap": {
+    "icd10gm-de": {
+      "state": "ok",
+      "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+      "formula_weighted": "overlap_w = sum idf(t) over A(query) ∩ A(title) / sum idf(t) over A(query), idf(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5)) -- BM25's idf, with N and df counted over the dataset's own corpus titles, per field",
+      "target_rule": "maximum over the titles of all relevant documents of the query",
+      "axes": {
+        "bm25_word": {
+          "retriever": "bm25_word",
+          "field": "text_word",
+          "analyzer": "LexicalChainAnalyzer(WORD)",
+          "fingerprint": "89b90fec8d157d60f70aaa2f49ecc4c0db7c64f8e599be7002039e4bf2738cad"
+        },
+        "bm25_3gram_wb": {
+          "retriever": "bm25_3gram_wb",
+          "field": "text_gram3_wb",
+          "analyzer": "LexicalChainAnalyzer(GRAM3_WB)",
+          "fingerprint": "5f2d456e8292f64e18485dd39cbba585699307d4fd9f69e22f82de2f853bc55a"
+        }
+      },
+      "core_lib": {
+        "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb",
+        "version": "0.2.9",
+        "lucene_version": "10.2.2",
+        "java_version": "21.0.12.1",
+        "resources_sha256": null
+      },
+      "analyze_cli_commit": "f1cd671506105383c87eaefb9024abad4b137426",
+      "file": {
+        "name": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb.jsonl",
+        "sha256": "ecf792af07f9d70a08041b77befa22c25c355b0ecd7981dd3a709ee26aace248"
+      },
+      "dataset_content_sha256": "0ba0db4a7bf67730c8411b7f035e45693ed398906ae6d2109e120683d267a37e"
+    },
+    "icdo3-de": {
+      "state": "ok",
+      "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+      "formula_weighted": "overlap_w = sum idf(t) over A(query) ∩ A(title) / sum idf(t) over A(query), idf(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5)) -- BM25's idf, with N and df counted over the dataset's own corpus titles, per field",
+      "target_rule": "maximum over the titles of all relevant documents of the query",
+      "axes": {
+        "bm25_word": {
+          "retriever": "bm25_word",
+          "field": "text_word",
+          "analyzer": "LexicalChainAnalyzer(WORD)",
+          "fingerprint": "89b90fec8d157d60f70aaa2f49ecc4c0db7c64f8e599be7002039e4bf2738cad"
+        },
+        "bm25_3gram_wb": {
+          "retriever": "bm25_3gram_wb",
+          "field": "text_gram3_wb",
+          "analyzer": "LexicalChainAnalyzer(GRAM3_WB)",
+          "fingerprint": "5f2d456e8292f64e18485dd39cbba585699307d4fd9f69e22f82de2f853bc55a"
+        }
+      },
+      "core_lib": {
+        "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb",
+        "version": "0.2.9",
+        "lucene_version": "10.2.2",
+        "java_version": "21.0.12.1",
+        "resources_sha256": null
+      },
+      "analyze_cli_commit": "f1cd671506105383c87eaefb9024abad4b137426",
+      "file": {
+        "name": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb.jsonl",
+        "sha256": "20923156de6a584b5899b1b1c7e8bc0adb7be92763f4c48a02fa2da253511da9"
+      },
+      "dataset_content_sha256": "d0cb4c68f3fb830d78264e09847601fd5aa6b372e2606ae41575a72c3f9881f0"
+    },
+    "icf-de": {
+      "state": "ok",
+      "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+      "formula_weighted": "overlap_w = sum idf(t) over A(query) ∩ A(title) / sum idf(t) over A(query), idf(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5)) -- BM25's idf, with N and df counted over the dataset's own corpus titles, per field",
+      "target_rule": "maximum over the titles of all relevant documents of the query",
+      "axes": {
+        "bm25_word": {
+          "retriever": "bm25_word",
+          "field": "text_word",
+          "analyzer": "LexicalChainAnalyzer(WORD)",
+          "fingerprint": "89b90fec8d157d60f70aaa2f49ecc4c0db7c64f8e599be7002039e4bf2738cad"
+        },
+        "bm25_3gram_wb": {
+          "retriever": "bm25_3gram_wb",
+          "field": "text_gram3_wb",
+          "analyzer": "LexicalChainAnalyzer(GRAM3_WB)",
+          "fingerprint": "5f2d456e8292f64e18485dd39cbba585699307d4fd9f69e22f82de2f853bc55a"
+        }
+      },
+      "core_lib": {
+        "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb",
+        "version": "0.2.9",
+        "lucene_version": "10.2.2",
+        "java_version": "21.0.12.1",
+        "resources_sha256": null
+      },
+      "analyze_cli_commit": "f1cd671506105383c87eaefb9024abad4b137426",
+      "file": {
+        "name": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb.jsonl",
+        "sha256": "a5ec2446513c3b93e04879c2b952d223f1e85e19d2daf0a7b11f640422ee882f"
+      },
+      "dataset_content_sha256": "136bbc305678973d72734686085e0d3691d128eaefc703132fe2c9bd5befe99e"
+    },
+    "loinc-de": {
+      "state": "ok",
+      "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+      "formula_weighted": "overlap_w = sum idf(t) over A(query) ∩ A(title) / sum idf(t) over A(query), idf(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5)) -- BM25's idf, with N and df counted over the dataset's own corpus titles, per field",
+      "target_rule": "maximum over the titles of all relevant documents of the query",
+      "axes": {
+        "bm25_word": {
+          "retriever": "bm25_word",
+          "field": "text_word",
+          "analyzer": "LexicalChainAnalyzer(WORD)",
+          "fingerprint": "89b90fec8d157d60f70aaa2f49ecc4c0db7c64f8e599be7002039e4bf2738cad"
+        },
+        "bm25_3gram_wb": {
+          "retriever": "bm25_3gram_wb",
+          "field": "text_gram3_wb",
+          "analyzer": "LexicalChainAnalyzer(GRAM3_WB)",
+          "fingerprint": "5f2d456e8292f64e18485dd39cbba585699307d4fd9f69e22f82de2f853bc55a"
+        }
+      },
+      "core_lib": {
+        "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb",
+        "version": "0.2.9",
+        "lucene_version": "10.2.2",
+        "java_version": "21.0.12.1",
+        "resources_sha256": null
+      },
+      "analyze_cli_commit": "f1cd671506105383c87eaefb9024abad4b137426",
+      "file": {
+        "name": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb.jsonl",
+        "sha256": "6198aa08099a6f5e7bb6098b0ddaf5c1a2db4e8f44d53246d9f78565d9350c56"
+      },
+      "dataset_content_sha256": "2f90fda6730c9197df8ecba8307b61dc947d58fd3344d8ef6c27ae7f70db090b"
+    },
+    "loinc-de2en": {
+      "state": "ok",
+      "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+      "formula_weighted": "overlap_w = sum idf(t) over A(query) ∩ A(title) / sum idf(t) over A(query), idf(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5)) -- BM25's idf, with N and df counted over the dataset's own corpus titles, per field",
+      "target_rule": "maximum over the titles of all relevant documents of the query",
+      "axes": {
+        "bm25_word": {
+          "retriever": "bm25_word",
+          "field": "text_word",
+          "analyzer": "LexicalChainAnalyzer(WORD)",
+          "fingerprint": "89b90fec8d157d60f70aaa2f49ecc4c0db7c64f8e599be7002039e4bf2738cad"
+        },
+        "bm25_3gram_wb": {
+          "retriever": "bm25_3gram_wb",
+          "field": "text_gram3_wb",
+          "analyzer": "LexicalChainAnalyzer(GRAM3_WB)",
+          "fingerprint": "5f2d456e8292f64e18485dd39cbba585699307d4fd9f69e22f82de2f853bc55a"
+        }
+      },
+      "core_lib": {
+        "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb",
+        "version": "0.2.9",
+        "lucene_version": "10.2.2",
+        "java_version": "21.0.12.1",
+        "resources_sha256": null
+      },
+      "analyze_cli_commit": "f1cd671506105383c87eaefb9024abad4b137426",
+      "file": {
+        "name": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb.jsonl",
+        "sha256": "4a4beb30cc9239c47b2dc671a294584737f2221c076d7b9003582356403ad2fa"
+      },
+      "dataset_content_sha256": "712076ac6b3943088ec63a2cda569059033fd52aa22b1b6195c2766734e7f25d"
+    },
+    "loinc-en": {
+      "state": "ok",
+      "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+      "formula_weighted": "overlap_w = sum idf(t) over A(query) ∩ A(title) / sum idf(t) over A(query), idf(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5)) -- BM25's idf, with N and df counted over the dataset's own corpus titles, per field",
+      "target_rule": "maximum over the titles of all relevant documents of the query",
+      "axes": {
+        "bm25_word": {
+          "retriever": "bm25_word",
+          "field": "text_word",
+          "analyzer": "LexicalChainAnalyzer(WORD)",
+          "fingerprint": "89b90fec8d157d60f70aaa2f49ecc4c0db7c64f8e599be7002039e4bf2738cad"
+        },
+        "bm25_3gram_wb": {
+          "retriever": "bm25_3gram_wb",
+          "field": "text_gram3_wb",
+          "analyzer": "LexicalChainAnalyzer(GRAM3_WB)",
+          "fingerprint": "5f2d456e8292f64e18485dd39cbba585699307d4fd9f69e22f82de2f853bc55a"
+        }
+      },
+      "core_lib": {
+        "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb",
+        "version": "0.2.9",
+        "lucene_version": "10.2.2",
+        "java_version": "21.0.12.1",
+        "resources_sha256": null
+      },
+      "analyze_cli_commit": "f1cd671506105383c87eaefb9024abad4b137426",
+      "file": {
+        "name": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb.jsonl",
+        "sha256": "5802970aa81b19edb9187793fa6f77b012feb658bab4a47967ac845c43ebf708"
+      },
+      "dataset_content_sha256": "511d849e8225f3a349fe01327d65f4f5b52af96945defd4233cb7f442db0c4f4"
+    },
+    "loinc-en2de": {
+      "state": "ok",
+      "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+      "formula_weighted": "overlap_w = sum idf(t) over A(query) ∩ A(title) / sum idf(t) over A(query), idf(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5)) -- BM25's idf, with N and df counted over the dataset's own corpus titles, per field",
+      "target_rule": "maximum over the titles of all relevant documents of the query",
+      "axes": {
+        "bm25_word": {
+          "retriever": "bm25_word",
+          "field": "text_word",
+          "analyzer": "LexicalChainAnalyzer(WORD)",
+          "fingerprint": "89b90fec8d157d60f70aaa2f49ecc4c0db7c64f8e599be7002039e4bf2738cad"
+        },
+        "bm25_3gram_wb": {
+          "retriever": "bm25_3gram_wb",
+          "field": "text_gram3_wb",
+          "analyzer": "LexicalChainAnalyzer(GRAM3_WB)",
+          "fingerprint": "5f2d456e8292f64e18485dd39cbba585699307d4fd9f69e22f82de2f853bc55a"
+        }
+      },
+      "core_lib": {
+        "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb",
+        "version": "0.2.9",
+        "lucene_version": "10.2.2",
+        "java_version": "21.0.12.1",
+        "resources_sha256": null
+      },
+      "analyze_cli_commit": "f1cd671506105383c87eaefb9024abad4b137426",
+      "file": {
+        "name": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb.jsonl",
+        "sha256": "43fd5caeee52c855750ffeffe4e9acedc551da62cfb5a392c58781183d9f7d12"
+      },
+      "dataset_content_sha256": "a49a3f99a7752f4cd3eed37efc6f46a6c59329efa56b1e20b19ee031bd9f2aef"
+    },
+    "ops-de": {
+      "state": "ok",
+      "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+      "formula_weighted": "overlap_w = sum idf(t) over A(query) ∩ A(title) / sum idf(t) over A(query), idf(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5)) -- BM25's idf, with N and df counted over the dataset's own corpus titles, per field",
+      "target_rule": "maximum over the titles of all relevant documents of the query",
+      "axes": {
+        "bm25_word": {
+          "retriever": "bm25_word",
+          "field": "text_word",
+          "analyzer": "LexicalChainAnalyzer(WORD)",
+          "fingerprint": "89b90fec8d157d60f70aaa2f49ecc4c0db7c64f8e599be7002039e4bf2738cad"
+        },
+        "bm25_3gram_wb": {
+          "retriever": "bm25_3gram_wb",
+          "field": "text_gram3_wb",
+          "analyzer": "LexicalChainAnalyzer(GRAM3_WB)",
+          "fingerprint": "5f2d456e8292f64e18485dd39cbba585699307d4fd9f69e22f82de2f853bc55a"
+        }
+      },
+      "core_lib": {
+        "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb",
+        "version": "0.2.9",
+        "lucene_version": "10.2.2",
+        "java_version": "21.0.12.1",
+        "resources_sha256": null
+      },
+      "analyze_cli_commit": "f1cd671506105383c87eaefb9024abad4b137426",
+      "file": {
+        "name": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb.jsonl",
+        "sha256": "8667cc128e1acee954986f45cc4fd94f3fba88843499967f1ebd71c3c23f9416"
+      },
+      "dataset_content_sha256": "165fde7bcb206386781d80dd658943457eab328f07d0bccca9b7c2116a0fad4d"
+    },
+    "orpha-de": {
+      "state": "ok",
+      "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+      "formula_weighted": "overlap_w = sum idf(t) over A(query) ∩ A(title) / sum idf(t) over A(query), idf(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5)) -- BM25's idf, with N and df counted over the dataset's own corpus titles, per field",
+      "target_rule": "maximum over the titles of all relevant documents of the query",
+      "axes": {
+        "bm25_word": {
+          "retriever": "bm25_word",
+          "field": "text_word",
+          "analyzer": "LexicalChainAnalyzer(WORD)",
+          "fingerprint": "89b90fec8d157d60f70aaa2f49ecc4c0db7c64f8e599be7002039e4bf2738cad"
+        },
+        "bm25_3gram_wb": {
+          "retriever": "bm25_3gram_wb",
+          "field": "text_gram3_wb",
+          "analyzer": "LexicalChainAnalyzer(GRAM3_WB)",
+          "fingerprint": "5f2d456e8292f64e18485dd39cbba585699307d4fd9f69e22f82de2f853bc55a"
+        }
+      },
+      "core_lib": {
+        "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb",
+        "version": "0.2.9",
+        "lucene_version": "10.2.2",
+        "java_version": "21.0.12.1",
+        "resources_sha256": null
+      },
+      "analyze_cli_commit": "f1cd671506105383c87eaefb9024abad4b137426",
+      "file": {
+        "name": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb.jsonl",
+        "sha256": "58ec59ebf68e8e38f30c1a4c3084b0579e5a33920d3aeeab92047941bd21b0c1"
+      },
+      "dataset_content_sha256": "cfa15e03b8a62514fcba6fc5536bd0e4776f61cb1288068aa309146b795f964e"
+    },
+    "orpha-de2en": {
+      "state": "ok",
+      "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+      "formula_weighted": "overlap_w = sum idf(t) over A(query) ∩ A(title) / sum idf(t) over A(query), idf(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5)) -- BM25's idf, with N and df counted over the dataset's own corpus titles, per field",
+      "target_rule": "maximum over the titles of all relevant documents of the query",
+      "axes": {
+        "bm25_word": {
+          "retriever": "bm25_word",
+          "field": "text_word",
+          "analyzer": "LexicalChainAnalyzer(WORD)",
+          "fingerprint": "89b90fec8d157d60f70aaa2f49ecc4c0db7c64f8e599be7002039e4bf2738cad"
+        },
+        "bm25_3gram_wb": {
+          "retriever": "bm25_3gram_wb",
+          "field": "text_gram3_wb",
+          "analyzer": "LexicalChainAnalyzer(GRAM3_WB)",
+          "fingerprint": "5f2d456e8292f64e18485dd39cbba585699307d4fd9f69e22f82de2f853bc55a"
+        }
+      },
+      "core_lib": {
+        "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb",
+        "version": "0.2.9",
+        "lucene_version": "10.2.2",
+        "java_version": "21.0.12.1",
+        "resources_sha256": null
+      },
+      "analyze_cli_commit": "f1cd671506105383c87eaefb9024abad4b137426",
+      "file": {
+        "name": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb.jsonl",
+        "sha256": "1d4af6ab7d7d7bd13cff18679d0e90791776a35a26dc5022aa3208a7fc292757"
+      },
+      "dataset_content_sha256": "3a32116ef3761c82d53b1c7a5cf03756c1fb6f2b329214a8f76092b8302e265a"
+    },
+    "orpha-en": {
+      "state": "ok",
+      "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+      "formula_weighted": "overlap_w = sum idf(t) over A(query) ∩ A(title) / sum idf(t) over A(query), idf(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5)) -- BM25's idf, with N and df counted over the dataset's own corpus titles, per field",
+      "target_rule": "maximum over the titles of all relevant documents of the query",
+      "axes": {
+        "bm25_word": {
+          "retriever": "bm25_word",
+          "field": "text_word",
+          "analyzer": "LexicalChainAnalyzer(WORD)",
+          "fingerprint": "89b90fec8d157d60f70aaa2f49ecc4c0db7c64f8e599be7002039e4bf2738cad"
+        },
+        "bm25_3gram_wb": {
+          "retriever": "bm25_3gram_wb",
+          "field": "text_gram3_wb",
+          "analyzer": "LexicalChainAnalyzer(GRAM3_WB)",
+          "fingerprint": "5f2d456e8292f64e18485dd39cbba585699307d4fd9f69e22f82de2f853bc55a"
+        }
+      },
+      "core_lib": {
+        "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb",
+        "version": "0.2.9",
+        "lucene_version": "10.2.2",
+        "java_version": "21.0.12.1",
+        "resources_sha256": null
+      },
+      "analyze_cli_commit": "f1cd671506105383c87eaefb9024abad4b137426",
+      "file": {
+        "name": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb.jsonl",
+        "sha256": "e617962c6cb4deaad5fdbd339999d5d5197cbbfed404f72b6dbee8096bd184f4"
+      },
+      "dataset_content_sha256": "ddb68d5896b9d1f5d6f9750de965317d1b2d3021f36f383e29e83b000dffaf9b"
+    },
+    "orpha-en2de": {
+      "state": "ok",
+      "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+      "formula_weighted": "overlap_w = sum idf(t) over A(query) ∩ A(title) / sum idf(t) over A(query), idf(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5)) -- BM25's idf, with N and df counted over the dataset's own corpus titles, per field",
+      "target_rule": "maximum over the titles of all relevant documents of the query",
+      "axes": {
+        "bm25_word": {
+          "retriever": "bm25_word",
+          "field": "text_word",
+          "analyzer": "LexicalChainAnalyzer(WORD)",
+          "fingerprint": "89b90fec8d157d60f70aaa2f49ecc4c0db7c64f8e599be7002039e4bf2738cad"
+        },
+        "bm25_3gram_wb": {
+          "retriever": "bm25_3gram_wb",
+          "field": "text_gram3_wb",
+          "analyzer": "LexicalChainAnalyzer(GRAM3_WB)",
+          "fingerprint": "5f2d456e8292f64e18485dd39cbba585699307d4fd9f69e22f82de2f853bc55a"
+        }
+      },
+      "core_lib": {
+        "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb",
+        "version": "0.2.9",
+        "lucene_version": "10.2.2",
+        "java_version": "21.0.12.1",
+        "resources_sha256": null
+      },
+      "analyze_cli_commit": "f1cd671506105383c87eaefb9024abad4b137426",
+      "file": {
+        "name": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb.jsonl",
+        "sha256": "bec54ab8f0ae7795ca6a6ceac6ab74be136cf14976779f5ca73e92b250f28eb0"
+      },
+      "dataset_content_sha256": "886f9f0b3ad7fa262db7393784c3b58c4f1e5d3608570ee2cc52879523c47e57"
+    },
+    "snomed-de": {
+      "state": "ok",
+      "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+      "formula_weighted": "overlap_w = sum idf(t) over A(query) ∩ A(title) / sum idf(t) over A(query), idf(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5)) -- BM25's idf, with N and df counted over the dataset's own corpus titles, per field",
+      "target_rule": "maximum over the titles of all relevant documents of the query",
+      "axes": {
+        "bm25_word": {
+          "retriever": "bm25_word",
+          "field": "text_word",
+          "analyzer": "LexicalChainAnalyzer(WORD)",
+          "fingerprint": "89b90fec8d157d60f70aaa2f49ecc4c0db7c64f8e599be7002039e4bf2738cad"
+        },
+        "bm25_3gram_wb": {
+          "retriever": "bm25_3gram_wb",
+          "field": "text_gram3_wb",
+          "analyzer": "LexicalChainAnalyzer(GRAM3_WB)",
+          "fingerprint": "5f2d456e8292f64e18485dd39cbba585699307d4fd9f69e22f82de2f853bc55a"
+        }
+      },
+      "core_lib": {
+        "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb",
+        "version": "0.2.9",
+        "lucene_version": "10.2.2",
+        "java_version": "21.0.12.1",
+        "resources_sha256": null
+      },
+      "analyze_cli_commit": "f1cd671506105383c87eaefb9024abad4b137426",
+      "file": {
+        "name": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb.jsonl",
+        "sha256": "b23f9958877ce88faa35bb804d07ec2b82145b67d9c5e68bf4b3dadb801f5756"
+      },
+      "dataset_content_sha256": "275097c554e59353bdcc3b7fa9b6ffaa2e2bc667275cecf3a87333221daf2002"
+    },
+    "snomed-de2en": {
+      "state": "ok",
+      "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+      "formula_weighted": "overlap_w = sum idf(t) over A(query) ∩ A(title) / sum idf(t) over A(query), idf(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5)) -- BM25's idf, with N and df counted over the dataset's own corpus titles, per field",
+      "target_rule": "maximum over the titles of all relevant documents of the query",
+      "axes": {
+        "bm25_word": {
+          "retriever": "bm25_word",
+          "field": "text_word",
+          "analyzer": "LexicalChainAnalyzer(WORD)",
+          "fingerprint": "89b90fec8d157d60f70aaa2f49ecc4c0db7c64f8e599be7002039e4bf2738cad"
+        },
+        "bm25_3gram_wb": {
+          "retriever": "bm25_3gram_wb",
+          "field": "text_gram3_wb",
+          "analyzer": "LexicalChainAnalyzer(GRAM3_WB)",
+          "fingerprint": "5f2d456e8292f64e18485dd39cbba585699307d4fd9f69e22f82de2f853bc55a"
+        }
+      },
+      "core_lib": {
+        "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb",
+        "version": "0.2.9",
+        "lucene_version": "10.2.2",
+        "java_version": "21.0.12.1",
+        "resources_sha256": null
+      },
+      "analyze_cli_commit": "f1cd671506105383c87eaefb9024abad4b137426",
+      "file": {
+        "name": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb.jsonl",
+        "sha256": "ec4fc3364b64fe681b19ce70f2ec0000b0a54b58621ee006cb9d56c0567051b0"
+      },
+      "dataset_content_sha256": "15f2e65c92e259bdece6c24cd7e5c5a60712807c0a1a57d79c2c69bea6aef402"
+    },
+    "snomed-en": {
+      "state": "ok",
+      "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+      "formula_weighted": "overlap_w = sum idf(t) over A(query) ∩ A(title) / sum idf(t) over A(query), idf(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5)) -- BM25's idf, with N and df counted over the dataset's own corpus titles, per field",
+      "target_rule": "maximum over the titles of all relevant documents of the query",
+      "axes": {
+        "bm25_word": {
+          "retriever": "bm25_word",
+          "field": "text_word",
+          "analyzer": "LexicalChainAnalyzer(WORD)",
+          "fingerprint": "89b90fec8d157d60f70aaa2f49ecc4c0db7c64f8e599be7002039e4bf2738cad"
+        },
+        "bm25_3gram_wb": {
+          "retriever": "bm25_3gram_wb",
+          "field": "text_gram3_wb",
+          "analyzer": "LexicalChainAnalyzer(GRAM3_WB)",
+          "fingerprint": "5f2d456e8292f64e18485dd39cbba585699307d4fd9f69e22f82de2f853bc55a"
+        }
+      },
+      "core_lib": {
+        "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb",
+        "version": "0.2.9",
+        "lucene_version": "10.2.2",
+        "java_version": "21.0.12.1",
+        "resources_sha256": null
+      },
+      "analyze_cli_commit": "f1cd671506105383c87eaefb9024abad4b137426",
+      "file": {
+        "name": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb.jsonl",
+        "sha256": "9c75c69e718595aba46396d277f4bfbc4254880b2c520fdc8b396d92ae717e31"
+      },
+      "dataset_content_sha256": "e6b0a819ea162d6294284970b8aaded932c5b6a5f4fb34e5a3392317381d624e"
+    },
+    "snomed-en2de": {
+      "state": "ok",
+      "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+      "formula_weighted": "overlap_w = sum idf(t) over A(query) ∩ A(title) / sum idf(t) over A(query), idf(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5)) -- BM25's idf, with N and df counted over the dataset's own corpus titles, per field",
+      "target_rule": "maximum over the titles of all relevant documents of the query",
+      "axes": {
+        "bm25_word": {
+          "retriever": "bm25_word",
+          "field": "text_word",
+          "analyzer": "LexicalChainAnalyzer(WORD)",
+          "fingerprint": "89b90fec8d157d60f70aaa2f49ecc4c0db7c64f8e599be7002039e4bf2738cad"
+        },
+        "bm25_3gram_wb": {
+          "retriever": "bm25_3gram_wb",
+          "field": "text_gram3_wb",
+          "analyzer": "LexicalChainAnalyzer(GRAM3_WB)",
+          "fingerprint": "5f2d456e8292f64e18485dd39cbba585699307d4fd9f69e22f82de2f853bc55a"
+        }
+      },
+      "core_lib": {
+        "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb",
+        "version": "0.2.9",
+        "lucene_version": "10.2.2",
+        "java_version": "21.0.12.1",
+        "resources_sha256": null
+      },
+      "analyze_cli_commit": "f1cd671506105383c87eaefb9024abad4b137426",
+      "file": {
+        "name": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb.jsonl",
+        "sha256": "cff06f26d1dc4cae381b70860e31c82a72f6776e6b5da2a22a7e4ef2e03f30c6"
+      },
+      "dataset_content_sha256": "7588ded3de2c627c02496f1ccae253a2ec24e8b906633ced020da1ba9346e131"
+    }
+  },
+  "index": {
+    "build_timestamp": "2026-11-10T15:50:32Z",
+    "builder": {
+      "version": "0.2.9",
+      "commit": "89f8bd36e3d28fc988a3632877087dd8ba52559d"
+    },
+    "core_lib": {
+      "version": "0.2.9",
+      "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb"
+    },
+    "version": "dbbaef96",
+    "systems": [
+      {
+        "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+        "version": "2026"
+      },
+      {
+        "system": "http://fhir.de/CodeSystem/bfarm/ops",
+        "version": "2026"
+      },
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10",
+        "version": "2019"
+      },
+      {
+        "system": "http://hl7.org/fhir/sid/icf",
+        "version": "2005"
+      },
+      {
+        "system": "http://loinc.org",
+        "version": "2.82"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "version": "20260515"
+      },
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/icd-o-3",
+        "version": "3.2"
+      },
+      {
+        "system": "http://www.orpha.net",
+        "version": "2025"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10gm-agehigh",
+        "version": "2026"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10gm-agelow",
+        "version": "2026"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10gm-agereject",
+        "version": "2026"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10gm-content",
+        "version": "2026"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10gm-ebmlabor",
+        "version": "2026"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10gm-exotic",
+        "version": "2026"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10gm-infectious",
+        "version": "2026"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10gm-para295",
+        "version": "2026"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10gm-para301",
+        "version": "2026"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10gm-sexcode",
+        "version": "2026"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10gm-sexreject",
+        "version": "2026"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10who-agehigh",
+        "version": "2019"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10who-agelow",
+        "version": "2019"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10who-agereject",
+        "version": "2019"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10who-exotic",
+        "version": "2019"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10who-morbl",
+        "version": "2019"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10who-mortl1",
+        "version": "2019"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10who-mortl2",
+        "version": "2019"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10who-mortl3",
+        "version": "2019"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10who-mortl4",
+        "version": "2019"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10who-sexcode",
+        "version": "2019"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10who-sexreject",
+        "version": "2019"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icd10who-uc",
+        "version": "2019"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icf-q-anatomische-lokalisation",
+        "version": "2005"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icf-q-art-oder-veraenderung-in-der-entsprechenden-koerperstruktur",
+        "version": "2005"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icf-q-ausmass-der-schaedigung",
+        "version": "2005"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icf-q-ausmass-der-schaedigung-s",
+        "version": "2005"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icf-q-barrieren",
+        "version": "2005"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icf-q-foerderfaktoren",
+        "version": "2005"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/icf-q-leistungsfaehigkeit-und-leistung",
+        "version": "2005"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/ops-einmalk",
+        "version": "2026"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/ops-p17b-d",
+        "version": "2026"
+      },
+      {
+        "system": "https://terminologien.bfarm.de/fhir/CodeSystem/ops-zusatzk",
+        "version": "2026"
+      }
+    ],
+    "terminologies": {
+      "bfarm.terminologien.icd10gm": {
+        "version": "2026.0.0",
+        "rows": 18181,
+        "csv_sha256": "866bc9816bf4c550eb0f8c56ff8b6b5b031c68dab7fe0b434d6d5e698a6cee5d",
+        "input_sha256": "f4f25cd3b68e75413c100270bba8104032f5edbcfeeb36a78c8f86e452b28c0e"
+      },
+      "bfarm.terminologien.icd10who": {
+        "version": "2019.0.0",
+        "rows": 14194,
+        "csv_sha256": "5a64abefe32c585a9c8c704b5d49b8dee50aed3e29fda62d15887043d50c694e",
+        "input_sha256": "6295ef104f8207aced376b1eb605567a4f700b703cc58fa3cd74c07945132a70"
+      },
+      "bfarm.terminologien.icdo3": {
+        "version": "2019.0.0",
+        "rows": 1622,
+        "csv_sha256": "c49b343e9a5d317d089274c88f88044b7ed992b230ba831eeb82a22508c20f2a",
+        "input_sha256": "affabf2c7760b89965cf3e5d02de50ba1084512139830d1d2a4e57958a47175b"
+      },
+      "bfarm.terminologien.icf": {
+        "version": "2005.0.0",
+        "rows": 1550,
+        "csv_sha256": "94283f84eef09033f551e20fee2352bc9b4b4146a49da7cd2e3e012d3ace2720",
+        "input_sha256": "5c830d7ed35355876bfe04d9d87dadcf9dd98e849e00b33db4efb43b43cc55ea"
+      },
+      "bfarm.terminologien.ops": {
+        "version": "2026.0.0",
+        "rows": 39278,
+        "csv_sha256": "418514b23e7336e80a5f945e87ea3bf98d672b9114e652335d14a63d9b162a76",
+        "input_sha256": "01801cc5cb10d957047c7bf5f29659bccc418c3793bd5dbb422b167dca6a86e3"
+      },
+      "bfarm.terminologien.orphacodes": {
+        "version": "2025.0.0",
+        "rows": 11239,
+        "csv_sha256": "beb3500b86e1de3a625108ad76c50789b434daa8206c7155ff3e301f9cfea91f",
+        "input_sha256": "b9ee873dedc2e168e8c89a47cd76c9a265ca4bd1900f1b029d1604a8d625ebd3"
+      },
+      "loinc-de": {
+        "version": "2.82",
+        "rows": 18010,
+        "csv_sha256": "9d63c750a5832eeacbeaf95343bd1314c0486d762f8c620855133eea377e3887",
+        "input_sha256": "9d63c750a5832eeacbeaf95343bd1314c0486d762f8c620855133eea377e3887"
+      },
+      "loinc-en": {
+        "version": "2.82",
+        "rows": 97314,
+        "csv_sha256": "b09c863848c3760efcbb9befeb66bb271278e0a80df4d88332972047a87e47d0",
+        "input_sha256": "b09c863848c3760efcbb9befeb66bb271278e0a80df4d88332972047a87e47d0"
+      },
+      "orphacodes-en": {
+        "version": "2025",
+        "rows": 11239,
+        "csv_sha256": "f5840a5a23020d590fa58a029c06a59d2b184c31b171741d6341a3a6fa58ffd2",
+        "input_sha256": "f5840a5a23020d590fa58a029c06a59d2b184c31b171741d6341a3a6fa58ffd2"
+      },
+      "snomed-ct-de": {
+        "version": "20260515",
+        "rows": 118790,
+        "csv_sha256": "78ab822fe5906c700249958363810a7b2cec04fc2c8326228947855be4f50198",
+        "input_sha256": "d4ae7fe87624551d352306d6b7c6a94ddb2c0186803427bf89d8186c7ab83278"
+      },
+      "snomed-ct-en": {
+        "version": "20260515",
+        "rows": 379989,
+        "csv_sha256": "7954cfe75cd54fd297350998c786a356ec406c6d6023dfe200a9b46b2018e055",
+        "input_sha256": "f5b737a66db865ac2e4fc447a006c54d705a576d84ec657943f471595daa485c"
+      }
+    },
+    "snapshots_sha256": "16ffee4d0a829a398e0502d20ef3de23b723d264bf3a1cdfb3093c700472f2f2"
+  }
+}

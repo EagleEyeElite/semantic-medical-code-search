@@ -1,0 +1,68 @@
+#!/bin/bash
+# latexmk wrapper that runs the build inside the project's Nix flake dev shell.
+#
+# Why this exists:
+#   When IntelliJ/TeXiFy is launched from the macOS GUI (Dock/Spotlight), its PATH
+#   does NOT include the Nix profile. The build then falls back to system MacTeX
+#   and — fatally — cannot find the JRE that bib2gls (the abbreviations list) needs
+#   ("Unable to locate a Java Runtime"). Pointing TeXiFy's "Compiler path" at this
+#   script makes every build run through the pinned Nix toolchain (TeX Live + biber
+#   + bib2gls + JRE), no matter how the IDE was started — so no direnv IDE plugin is
+#   required.
+#
+# One-time IDE setup:
+#   Run/Debug Configurations → (the LaTeX config) → Compiler path →
+#     <repo>/bin/latexmk-nix
+#   (Settings → Languages & Frameworks → TeXiFy also has a default LatexMk path.)
+#
+# CLI use is unchanged: from a Nix-loaded shell just run `latexmk` directly.
+set -euo pipefail
+
+# Make `direnv` and `nix` resolvable even under a bare GUI PATH (Dock/Spotlight
+# launches don't inherit the Nix profile). These are the standard Nix locations on
+# this machine; harmless if a path does not exist.
+export PATH="/etc/profiles/per-user/${USER:-$(id -un)}/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:${PATH:-/usr/bin:/bin}"
+
+# Silence direnv's own stderr chatter so it does not clutter the IDE build console.
+export DIRENV_LOG_FORMAT=""
+
+# Repo root holds .envrc (`use flake`) and flake.nix; this script lives in <root>/bin.
+REPO_ROOT="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+
+# Load the flake dev shell for the repo (nix-direnv cache → fast) and run latexmk in the
+# main file's folder (TeXiFy already starts it there), so relative paths like
+# `-output-directory=out` resolve as usual.
+# Run in the main file's folder: latexmk reads only the .latexmkrc of the folder it is
+# started in (out/ directory, engine, search path), so `bin/latexmk-nix thesis/thesis.tex`
+# from the repo root would otherwise build without it and leave thesis.aux/.log there.
+args=()
+for arg in "$@"; do
+    case "$arg" in
+        */*.tex) cd -- "$(dirname -- "$arg")"; args+=("$(basename -- "$arg")") ;;
+        *) args+=("$arg") ;;
+    esac
+done
+set -- ${args[@]+"${args[@]}"}
+
+direnv exec "$REPO_ROOT" latexmk "$@"
+
+# Show the PDF in Skim after a successful build. TeXiFy's own viewer step does a
+# forward search from the editor's caret and does nothing when the build was not
+# started from an editor (e.g. through the IDE's MCP server), so the wrapper opens
+# it itself: Skim's displayline opens the PDF, or reloads it in place when it is
+# already open. Set LATEXMK_NO_VIEWER=1 to skip (CI, scripted builds).
+if [ "$(uname)" = "Darwin" ] && [ -z "${LATEXMK_NO_VIEWER:-}" ]; then
+    displayline="/Applications/Skim.app/Contents/SharedSupport/displayline"
+    main=""; outdir="out"
+    for arg in "$@"; do
+        case "$arg" in
+            -output-directory=*|-outdir=*) outdir="${arg#*=}" ;;
+            *.tex) main="$arg" ;;
+        esac
+    done
+    if [ -x "$displayline" ] && [ -n "$main" ]; then
+        base="$(basename "$main" .tex)"
+        pdf="$outdir/$base.pdf"
+        [ -f "$pdf" ] && "$displayline" -r 1 "$pdf" "$main" || true
+    fi
+fi

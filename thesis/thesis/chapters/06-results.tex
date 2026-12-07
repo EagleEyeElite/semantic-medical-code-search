@@ -1,0 +1,392 @@
+
+\chapter{Results and Discussion}
+\label{ch:results}
+
+The produced benchmark is used to show the highlights and weaknesses of both the lexical and dense \gls{ir} approaches.
+This chapter is structured, to discuss each stated requirement and research question from \chapref{ch:requirements}.
+\cref{sec:zeroshot-results}, focuses on the first research question: how do the three introduced models for dense \gls{ir} compare to each other and against the lexical \gls{bm25} \gls{ir} baseline?
+After that, \cref{sec:lexical-overlap}, discusses the second research question: how well does the dense \gls{ir} approach close the semantic and language gap of the lexical \gls{ir} approach?
+The last research question: can one model of the dense \gls{ir} approach be used for all coding systems, is discussed in \cref{sec:per-coding-system}.
+\cref{sec:cost-latency} examines whether the non-functional requirements are also met.
+Some example queries of the deployed search system are shown in \cref{sec:live-system-examples}, to highlight some of the strengths and weaknesses.
+Last but not least, \cref{sec:discussion}, discusses the system as a whole.
+
+\section{Comparison of the Models and BM25}
+\label{sec:zeroshot-results}
+
+This thesis ran the benchmark across all dataset splits.
+The results are shown in \cref{fig:model-comparison}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{model-comparison}
+\caption[Zero-shot Recall@100 and nDCG@10 of the five retrievers]{Zero-shot Recall@100 (left) and nDCG@10 (right) of the five retrievers on all 20 measured splits}
+\label{fig:model-comparison}
+\end{figure}
+
+For each dataset split both the Recall@100 metric and the \gls{ndcg}@10 are shown.
+Each lexical and dense approach is lined up into a line, showing each retriever from weakest to strongest.
+
+The recall metric is chosen, as it is a hit or miss metric.
+If the different approaches, are just the first step within a bigger pipeline, the recall metric shows, how well, the related documents are found.
+A related document returned at position 99 scores the same as one at position 1.
+This metric shows, if the retriever is able to discover the related documents at all.
+
+The \gls{ndcg}@10 also takes the position into account.
+Found documents, that are related but at a lower returned position, score less than higher returned positions.
+This metric indicates, how useful the retriever is to a user.
+For this reason, all \gls{ndcg}@10 are generally lower than the Recall@100 metrics.
+\gls{ndcg}@10 is also the default metric for \gls{beir} and therefore easier to compare with other \gls{beir} benchmarks.
+
+Another apparent observation is, that word \gls{bm25} is always worse than the 3-gram \gls{bm25}, however that gap shrinks on English vocabulary.
+This is expected, and supports the decision for the 3-gram \gls{bm25}, made in \cref{sec:corpus-stats}.
+Also worth pointing out, while \gls{bm25} generally scores worse for most dataset splits, for some datasets e.g.\ \gls{ops} de, lookup on the 3-gram metric, \gls{bm25} even outperforms the dense retrieval approach.
+This observation, will be looked at in more detail, in \cref{subsec:overlap-prediction}.
+
+For the dense retrievers, \gls{e5instruct} and \gls{arctic} seem to have almost the same performance for most datasets.
+\gls{arctic} seems to perform better on most datasets, but on some \gls{e5instruct} seems to outperform \gls{arctic}.
+
+Last, but certainly not least, \gls{biolord} outperforms the other retrievers in almost every dataset split.
+\gls{biolord} has the best Recall@100 on 17 of 20 splits.
+A model trained in one specific domain (in this case the medical domain with \gls{biolord}), clearly outperforms the other selected general retrieval models.
+This is interesting as other literature~\autocite{alickovic2026rag, klotzman2024embedding}, found that general models are able to beat domain specific models.
+As discussed in \cref{subsec:models-under-comparison} \gls{biolord} had indeed some training exposure to some of the dataset splits.
+However, this does still not explain its lead on documents, that have no documented training exposure.
+For example \gls{biolord} has a \gls{ndcg}@10 lead over the other models in, \gls{icd10gm} lookup of +.167 and in \gls{icdo3} of +.175.
+That is even larger, than on datasets with documented exposure like SNOMED-de with a lead of +.149.
+\gls{biolord} does seem to have generalised the medical domain knowledge, and seems to not only have memorised its training set.
+
+Not all dataset splits, perform the same.
+Some dataset splits seem to perform generally better than others.
+Some dataset splits, such as \gls{loinc} de, synonym, even show some numbers, that seem a bit odd on the first glance.
+Those biases and other factors are discussed further in \cref{sec:per-coding-system}.
+
+Other research questions related to the semantic gap or language gap are discussed in more detail in the next section.
+
+\section{Semantic and Language Gap}
+\label{sec:lexical-overlap}
+
+The last section showed a general overview of the performance of the different retrievers.
+This section, takes a closer look, to point out some strengths and weaknesses on some of those dataset splits.
+The computed lexical overlap (\cref{fig:overlap-distribution}), from \cref{sec:corpus-stats} is used to take a closer look at the reported metrics.
+The subsection (\cref{subsec:semantic-gap}) first attends to the semantic gap, therefore, where a user might use everyday language to search for concepts without knowing the actual technical words.
+The subsection (\cref{subsec:language-gap}), checks if that same behaviour also still works across different languages and also compares, which of those two is easier or harder for lexical search.
+The last subsection, discusses potential pitfalls, and takes a closer look at dataset splits themselves.
+
+\subsection{Semantic Gap}
+\label{subsec:semantic-gap}
+
+The previous \cref{fig:model-comparison} compared all datasets, and just took the average metrics from each dataset split.
+This chart already shows, that the dense search approach, is able to find more relevant documents, than the lexical approach.
+However, to look at the semantic gap closer, this subsection looks at a few selected datasets closer.
+
+In \cref{sec:corpus-stats}, this thesis looked at the datasets, to approximate, how large the lexical overlap between the query and the document is, that is expected to be found by the query.
+In \cref{sec:corpus-stats} this thesis predicted, that dataset splits, that have a generally high overlap, will perform better on the lexical search, than dataset splits with a low lexical overlap.
+
+The next figure (\cref{fig:hits-by-overlap}), plots the benchmark results, from 2 different dataset splits, in relation to their lexical overlap.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{hits-by-overlap}
+\caption[Hits@10 by lexical overlap]{Hits@10 of the five retrievers against the lexical overlap of the query with the title of its concept (padded character 3-grams weighted by \gls{idf}, as in \cref{fig:overlap-distribution})}
+\label{fig:hits-by-overlap}
+\end{figure}
+
+Each plot, has its distribution plotted below.
+For example, for the dataset split: \gls{icd10gm} de, lookup, almost no queries have an overlap of above 75\%.\footnote{The overlap is the share of the \gls{idf}-weighted 3-grams of the query that also appear in the title of its concept, as defined in \cref{sec:corpus-stats}.}
+The dataset split \gls{snomedct} de, synonym on the other hand, has way more queries, with a larger overlap.
+In \cref{fig:model-comparison}, this is reflected, since \gls{snomedct} de has better scores than the \gls{icd10gm} de, lookup.
+
+This thesis speculates, that the distribution of the lexical overlap, could explain the performance difference across different dataset splits.
+A dataset split, that has a high lexical overlap, is expected to naturally perform better.
+
+The 2 plots, show the 5 different search retrievers.
+The lexical overlap, is computed, by how many terms of the query match also the document.
+On the bins with a lexical overlap of =0\% it is therefore impossible for \gls{bm25} to find the relevant document, and a score of 0 is expected.
+On the other hand, the bin with a lexical overlap of exactly =100\% is expected to perform well.
+The bins in between, show that \gls{bm25} is able to perform way better, which is also expected, since all datasets are based on the German language, which uses many compound words, as explained in \cref{sec:corpus-stats}.
+
+The semantic gap, can be best seen, where the lexical overlap is low.
+For the dataset split \gls{icd10gm} de, lookup, from 0 to 25 percent lexical overlap, \gls{bm25} has much trouble to find relevant documents.
+All dense retrievers are able to close the semantic gap way better.
+Like in the previous section, \gls{e5instruct} and \gls{arctic} perform about the same, and \gls{biolord} is able to handle the semantic gap way better.
+\gls{biolord} is expected to have been exposed to the \gls{snomedct} data, but the \gls{icd10gm} de dataset split is not expected to be in the training data.
+\gls{biolord} does also perform a bit worse on the \gls{icd10gm} de, lookup dataset, but still holds relatively well in comparison to \gls{e5instruct} and \gls{arctic}, suggesting, that \gls{biolord} is able to close that gap reliably.
+
+In the graph, where the lexical overlap is high, \gls{bm25} performs well, and is even hard for some of the dense search approaches to beat (like \textcite{ngo2022semantic} has shown).
+However, the dense approach stays competitive even in those areas and \gls{biolord}, is often still able to perform the best.
+
+The combinations, which reveal interesting findings about the dense and lexical search, are shown with more context in the next subsections.
+
+\cref{fig:hits-by-overlap-all} shows the Hits@10 by lexical overlap for all datasets, such that they can be compared against \cref{fig:model-comparison} and \cref{fig:overlap-distribution}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{hits-by-overlap-all}
+    \caption[Hits@10 by lexical overlap, all splits]{Hits@10 against the lexical overlap as in \cref{fig:hits-by-overlap}, for all 20 measured splits}
+    \label{fig:hits-by-overlap-all}
+\end{figure}
+
+\subsection{Language Gap}
+\label{subsec:language-gap}
+
+This subsection discusses, how well the language gap can be closed.
+\cref{fig:hits-by-overlap-crosslingual}, shows two selected dataset splits, showing both the direction from English to German, and also from German to English.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{hits-by-overlap-crosslingual}
+\caption[Hits@10 by lexical overlap, cross-lingual splits]{Hits@10 against the lexical overlap, for two dataset splits}
+\label{fig:hits-by-overlap-crosslingual}
+\end{figure}
+
+English and German share many Latin terms (e.g.\ ``Epidermolysis bullosa'' is written the same in both languages), and the 3-gram \gls{bm25} in this case, still finds a broad distribution of the terms across both dataset splits.
+However, it is rapidly apparent, that the word \gls{bm25} retriever, struggles visibly more, than in the dataset splits, that do not cross the language border.
+This is expected, as even the technical words, slightly differ between German and English.
+German spells and forms the same medical terms slightly differently.
+For example, ``Myopathie, distale'' and ``Distal myopathy'' share no whole word, but 69\,\% of their 3-grams.
+
+The 3-gram \gls{bm25} performs surprisingly well in the Orphanet de$\rightarrow$en, synonym dataset.
+Looking closer at the dataset split, this can be explained, as about 43\,\% of all query-document pairs, are just the literal translation from the German to the English technical word.
+This near-literal translation is still very close, such that the 3-gram \gls{bm25} performs well on those.
+In the Orphanet dataset split, the English and the German name often share the same terms, such as Latin or Greek roots, eponyms or gene names (e.g.\ ``Cholangiokarzinom, perihiläres'' $\rightarrow$ ``Perihilar cholangiocarcinoma'', or ``Adams-Oliver-Syndrom'' $\rightarrow$ ``Adams-Oliver syndrome'').
+The German \gls{snomedct} translation replaces them more often with German words (e.g.\ ``trachea'' $\rightarrow$ ``Luftröhre'').
+
+The dense retrievers, are all able to compete well with the \gls{bm25} baseline.
+The gap is especially prominent in the \gls{snomedct} dataset split, as the dense retrievers are able to match well, even where \gls{bm25} struggles to find relevant documents.
+\gls{biolord} performs especially well on the \gls{snomedct} set.
+As noted earlier (\cref{subsec:models-under-comparison}), \gls{biolord} had been trained on \gls{snomedct} translation pairs, probably overlapping with this dataset.
+The especially good performance, could be explained through its training exposure.
+However, \gls{biolord} does seem to have generalised its medical knowledge, as it also performs stronger than the other retrievers on the Orphanet de$\rightarrow$en, synonym split.
+\gls{biolord} has no documented training exposure on this dataset example.
+It still finds 28\,\% of the queries without any lexical overlap in the top 10, compared to 19\,\% for \gls{e5instruct} and 28\,\% for \gls{arctic}.
+
+Generally speaking, the \gls{snomedct} dataset split still shows, that the dense retrievers, are able to close the language gap well.
+It is also surprising, that the dense retrievers, all compete well with the lexical approach, even when the query-document pair has a high lexical overlap, and therefore naturally favours the lexical search.
+The general trend, that \gls{arctic} beats \gls{e5instruct} still holds on the language gap as well.
+
+For query-document pairs, that are not a literal translation of the title, both the dense and the 3-gram retrievers are able to cross the language gap with almost no cost.
+Only the word \gls{bm25} retriever drops clearly.
+
+\subsection{Lexical Overlap as a Predictor}
+\label{subsec:overlap-prediction}
+
+The dataset splits \gls{ops} de, lookup and \gls{loinc} de, synonym (\cref{fig:hits-by-overlap-ops-loinc}) are not distributed as evenly as the others, which is why, they are looked at closer.
+\gls{loinc} oddly enough, has very high scores in the metrics, and its distribution, is oddly only between roughly 25--75\,\%.
+The \gls{ops} dataset split on the other end, has a tendency for high overlap, with very few low-overlap query-document pairs, suggesting that the \gls{ops} dataset is just in general an easier dataset.
+However, the retrievers do not score as well, as the x-axis would suggest.
+Those datasets, show, that each dataset, seems to have its own bias.
+The datasets, are therefore not combined into one large dataset.
+This subsection takes a closer look at those two.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{hits-by-overlap-ops-loinc}
+    \caption[Hits@10 by lexical overlap, OPS and LOINC]{Hits@10 against the lexical overlap as in \cref{fig:hits-by-overlap}, for the \gls{ops} lookup and the \gls{loinc} synonym split}
+    \label{fig:hits-by-overlap-ops-loinc}
+\end{figure}
+
+First of all, the chosen x-axis is a simple approximation, to guess how easy it is for the lexical search, to find relevant documents.
+As described in \cref{sec:corpus-stats}, it is on purpose not done in a way, that the \gls{bm25} score is taken directly, as this would introduce a circular dependency, making the comparison of the lexical vs the dense approach weak.
+While this simple approximation does work well for many datasets, it does not always show everything.
+
+When looking closer at the \gls{loinc} dataset split, it is apparent, that the query-document pairs, largely share one common structure.
+For example, the query ``Fibrinogen Nachweis oder Schwellenwert Zeitpunkt Thrombozytenarmes Plasma Ordinal'' belongs to the title ``Fibrinogen [Nachweis] in thrombozytenarmem Plasma''.
+Because of that padding via that common structure, the lexical overlap (the IDF-weighted share of the query's 3-grams, that also occur in the title) is only medium, since the padding words occur in almost no title and therefore carry a high \gls{idf}.
+\gls{bm25} is still able to find the relevant documents, because those padding words do not raise any competing document either, while the title's own words still match.
+``Zeitpunkt'', for instance, occurs in 96.5\,\% of the \gls{loinc} queries, but never in their title.
+Interestingly though, this behaviour greatly favours the lexical approach, however the dense approach, is able to handle those events just as well, or even slightly better.
+This indicates, that the dense search, is able to focus on the relevant data, even though much noise is in the query.
+This is particularly interesting, as this suggests, that noisy queries, would still work for the dense approach.
+
+The \gls{ops} de, lookup dataset split has many query-document pairs, with a high lexical overlap.
+This suggests, that this dataset split would likely be very easy for all retrievers.
+However, surprisingly, the retrievers perform not as well, as the high lexical overlap would suggest.
+A closer look into the dataset, reveals the answer.
+Many of the query-document pairs, have many sibling documents, that are also closely related.
+Those sibling documents often differ in one detail (e.g.\ ``Drei Stents'' vs ``Vier Stents'').
+The 3-gram \gls{bm25} finds 94\,\% of the queries in the top 10, but only 78\,\% at rank 1.
+This does hurt the nDCG@10 metric, and the retrievers score worse.
+This dataset, however, is the only dataset split, where the 3-gram \gls{bm25} outperforms the dense retrieval approach.
+\gls{arctic} performs best of the dense models here (.853 \gls{ndcg}@10, compared to .827 for \gls{e5instruct} and .817 for \gls{biolord}), but for queries, that rely on one small detail, dense seems to struggle more than the lexical approach.
+The dense approach, always needs to embed the whole meaning of the document and the query into one vector.
+This causes, by architecture, a compression (as described in \cref{subsec:spectrum}).
+Details like a three vs a four could be lost at this step.
+This compression, could explain the underperformance of the dense search approach in this \gls{ops} de, lookup dataset split.
+
+\section{One Model across Coding Systems}
+\label{sec:per-coding-system}
+
+The end user, that for example enters a free text query to search for relevant concepts, might or might not filter for a specific coding system.
+It is therefore interesting to examine, whether the search results, get worse, when (unlike in the benchmark examples), no coding system is explicitly filtered for.
+
+The strongest concern for example, is that a coding system could be biased by the embedding model, such that concepts of one coding system, always outmatch concepts from another coding system.
+For \gls{biolord} for example, a concern would be, that the concepts from \gls{snomedct} are more likely to match than from e.g.\ \gls{icd10gm}, because the model saw \gls{snomedct} during training, but did not see the German \gls{icd10gm} during training.
+As discussed in the previous sections however (\cref{sec:lexical-overlap}), the observed bias, was often explainable due to the data within the dataset itself, and how it is structured per dataset.
+Furthermore, the \gls{biolord} model, which probably has some training bias, is still able to generalise across other datasets, it was not trained on.
+\gls{biolord} is also the best model on the coding systems, it has not seen during training, e.g.\ \gls{icd10gm} lookup with .534 nDCG@10, compared to .367 for \gls{e5instruct}.
+
+\gls{biolord} is the best model for 15 of 20 dataset splits (\cref{fig:model-comparison}), and only lags behind for datasets, where the dataset itself is structurally different, than the other datasets (\gls{ops} lookup because of its sibling codes, \gls{loinc} because of its padding, \gls{icf} because it only has 214 queries, and \gls{ops} synonym, where \gls{e5instruct} is ahead by only .004 and every retriever scores low).
+\gls{biolord} is chosen as the candidate, that can search across all terminologies.
+One concern remaining, is that often, the same or almost the same concept appears across multiple different datasets.
+The benchmark however is not built to accept those almost same concepts as hits.
+When the benchmark, would be run across all datasets, it is likely the case, that due to that, the metrics get worse, but that would not necessarily reflect a worse user experience.
+The next figure (\cref{fig:shared-search}) compares two datasets, where this drop is expected to be the largest.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{shared-search}
+\caption[Filtered vs shared search over ICD-10-GM and SNOMED CT]{Hits@10 of each retriever on the \gls{icd10gm} lookup (left) and the \gls{snomedct} synonym split (right), filtered (hollow) and coding systems (filled)}
+\label{fig:shared-search}
+\end{figure}
+
+The benchmark is shown again for the dataset splits \gls{icd10gm} lookup (left) and \gls{snomedct} synonym (on the right).
+The dots with a hole, present the same setup as in \cref{fig:model-comparison} (although it uses Hits@10).
+The filled dots, show the benchmark results, when the benchmark is run on one dataset split, but both coding systems are searched.
+The \gls{snomedct} dataset is about 7 times bigger than the \gls{icd10gm} dataset (118,790 vs 16,905 concepts, \cref{tab:datasets}).
+When the \gls{snomedct} dataset is evaluated, the added \gls{icd10gm} concepts, do not really affect the performance of the retrievers.
+However, for the \gls{icd10gm} dataset, the benchmark reports significantly worse results.
+All three dense retrievers, get worse by a similar share of their Hits@10 (33\,\% for \gls{biolord}, compared to 38\,\% for \gls{arctic} and 26\,\% for \gls{e5instruct}).
+\gls{e5instruct} loses the smallest share, however its documents also contain the name of their coding system (\cref{sec:input-rendering}), which might help it to keep both systems apart.
+The \gls{bm25} baselines, which have no training at all, drop by a similar share (38--41\,\%).
+This suggests, that \gls{biolord} does not favour the \gls{snomedct} dataset disproportionately.
+The measured drop, is most likely to be explained, by \gls{snomedct} concepts, that are actually close and related to the query, but are discarded by the benchmark.
+A user entering free text, does get concepts that are related, but concepts that are more likely to be from the \gls{snomedct} set.
+
+This thesis concludes, that one model is enough for all coding systems.
+When the user searches for one concept, from one terminology though, it is still advised to use filters.
+The differences in the performance of the models come most likely from the datasets themselves (such as their structure), not from the systems needing different models.
+
+\section{Non-Functional Requirements}
+\label{sec:cost-latency}
+
+\chapref{ch:methodology} and \cref{sec:zeroshot-results} through \cref{sec:per-coding-system} focused on building towards and answering the research questions as well as the functional requirements, and the non-functional requirements that hold by construction, such as the ability to self-host, to exchange the model, or to expand the corpus.
+The non-functional requirement regarding reproducibility was also discussed in \chapref{ch:methodology} (\cref{sec:implementation}).
+This section focuses on the remaining non-functional requirements (\cref{subsec:nonfunctional-requirements}) that depend on measurements such as latency.
+
+The following table (\cref{tab:query-latency}) shows the latency measurements of the deployed production system.
+
+\begin{table}[H]
+\centering
+\setlength{\extrarowheight}{2pt}
+\caption[Query latency]{Query latency of each retriever on the live system, as medians over 150 warm queries filtered to \gls{snomedct}, with the 90th percentile in brackets}
+\label{tab:query-latency}
+\input{assets/tables/query-latency}
+\end{table}
+
+The numbers report the median latency over 150 queries.
+The numbers in brackets report the 90th percentile, as a near worst-case scenario.
+The tested set, dense search, with the biggest dataset filtered for the \gls{ann} approach, is still below 200\,ms at worst.
+This meets the requirement of at most a few hundred milliseconds well.
+
+When no \gls{gpu} is available, the embedding models can also be run on the CPU as an alternative.
+The next table (\cref{tab:cpu-latency}) shows the speed penalty of switching over to a CPU.
+
+\begin{table}[H]
+\centering
+\setlength{\extrarowheight}{2pt}
+\caption[Query embedding on CPU and GPU]{Time to embed one query on the \gls{gpu} and on a single CPU thread, as medians of the model alone, without the network hop and the search of \cref{tab:query-latency}}
+\label{tab:cpu-latency}
+\input{assets/tables/cpu-latency}
+\end{table}
+
+The \gls{biolord} model has the fewest weights and is therefore the smallest.
+The time penalty is therefore the smallest for \gls{biolord}, which also does not require any prefix for the embedding.
+Both \gls{e5instruct} and \gls{arctic} have roughly the same weight count and are roughly the same size, but the time penalty is worse for \gls{e5instruct}, as its instruction prefix ``Instruct: Given a German or English medical term, retrieve terminology concepts\dots\textbackslash nQuery:'' adds more tokens than the ``query:'' prefix of \gls{arctic}.
+
+The CPU-only variant is measurably slower, but still within the limit of one second for the search.
+However, for building the index itself, or running the benchmark (\cref{subsec:execution-paths}), this time penalty would multiply the time needed.
+
+The full Lucene index with all terminologies is 23\,GiB on disk, as it stores every dense model in three variants (bare, templated and label), next to the fields of the two \gls{bm25} retrievers.
+Dropping a few retrievers, would reduce that significantly.
+The sublinear search, and the ability to host all three models on one \gls{gpu}, allows the system, to still require relatively few resources, when scaled up and when under load.
+By construction, the sublinear \gls{ann} search also ensures, that a doubled corpus does not double the search time (\cref{sec:search-system}).
+
+Overall, the deployed system meets the non-functional requirements (\cref{subsec:nonfunctional-requirements}).
+The search still stays below one second even without a \gls{gpu}.
+
+\section{Example Queries on the Live System}
+\label{sec:live-system-examples}
+
+This section looks closer at two queries on the deployed system.
+It does not measure the system, but rather gives a qualitative impression of the search quality.
+
+The QR code in \cref{fig:live-system-qr-rounded} can be used to log in to the deployed search system.
+\begin{figure}[H]
+\centering
+\href{https://qr.conrad-klaus.de/xxxxxxxxxxxxxxxxxxxxxx}{\includegraphics[width=35mm]{qr-code-rounded}}
+\captionsetup{justification=centering}
+\caption[Link to the live demonstrator]{QR code with address (\href{https://qr.conrad-klaus.de/xxxxxxxxxxxxxxxxxxxxxx}{\mbox{\nolinkurl{https://qr.conrad-klaus.de/}}\allowbreak\mbox{\nolinkurl{xxxxxxxxxxxxxxxxxxxxxx}}}) of the live demonstrator of the search system}
+\label{fig:live-system-qr-rounded}
+\end{figure}
+
+The live demonstrator is behind a login gate for security reasons.
+The QR code gives the reader access to the live demonstrator.
+
+As described in \chapref{ch:methodology} (\cref{sec:signals}), the \gls{beir} benchmark is not used to evaluate the search quality for hard negatives.
+\cref{tab:live-star} shows the search results for a hard negative query example: ``Grauer Star'' vs ``Grüner Star''.
+On the surface, both seem to be nearly identical, but are two different diseases with different treatments.
+
+\begin{table}[H]
+\centering
+\setlength{\extrarowheight}{2pt}
+\caption[Live example: a batch of two queries]{A batch of the two queries ``Grauer Star'' and ``Grüner Star'' on the live system, compared on \glsxtrshort{biolord}; the path below, appended to the address of the live system, opens the same comparison}
+\label{tab:live-star}
+\input{assets/tables/live-star}
+\end{table}
+
+\cref{tab:live-star} shows the search results for the \gls{biolord} retriever.
+The \gls{biolord} model, gets both right at rank 1: H26.9 Katarakt and H40.9 Glaukom.
+However, for ``Grüner Star'', the cataract H26.9 already shows up at rank 4, indicating that even the \gls{biolord} model, could struggle with the hard negatives.
+The other retrievers (\gls{e5instruct}, \gls{arctic} and the lexical retrievers) do not return the correct code within the top 10 at all.
+This indicates the strength of domain knowledge in \gls{biolord} again.
+
+The second example in \cref{tab:live-bruch} is about ambiguity.
+The word ``Bruch'' can mean two things: either a fracture in a bone, or a hernia, where tissue or an organ pushes through a weak spot in the surrounding muscle wall, such as in the groin.
+This is closely related to the ``bank'' example from \chapref{ch:introduction} and \chapref{ch:background} (\cref{subsec:transformer}).
+
+\begin{table}[H]
+\centering
+\setlength{\extrarowheight}{2pt}
+\caption[Live example: one query, three retrievers]{The query ``Bruch in der Leistengegend'' on the live system, compared across three retrievers; the path below, appended to the address of the live system, opens the same comparison}
+\label{tab:live-bruch}
+\input{assets/tables/live-bruch}
+\end{table}
+
+For the given query, the correct concept is ``Hernia inguinalis'', which shares no lexical overlap with the query, and is therefore a semantic-gap case.
+\gls{bm25} returns no related codes at all.
+This is expected, because there is no lexical overlap.
+\gls{arctic} does close the gap better, but interprets ``Bruch'' as an injury (a torn cruciate ligament at rank 1, then fractures of a lumbar vertebra), which in this context is still wrong.
+The \gls{biolord} retriever, is the only one, that is able to close the semantic gap correctly, and returns the hernia: K40 at rank 1, then K41 and K40.4.
+This indicates, that medical knowledge resolves the context where general retrieval cannot.
+
+These examples are rather hand-picked examples, to highlight the strengths and weaknesses of the shown retrievers.
+In summary, close concepts that differ by one word stay hard, appear very hard for the general retrievers, and are only solved correctly by the dense retriever with the medical domain knowledge.
+
+\section{Discussion}
+\label{sec:discussion}
+
+This section sums up the overall results of this thesis.
+Overall, the \gls{biolord} model with its medical domain knowledge, performs exceptionally well across all investigated cases, such as the semantic and language gap, but performs also on par or better in comparison to the other dense and lexical retrievers on most dataset splits (15 of 20).
+Domain knowledge clearly beats generic dense retrievers.
+This is surprising, as the domain knowledge model, is smaller and uses fewer embedding dimensions.
+Although not measured, this thesis suspects, that the generic dense retrievers, put all medically related concepts, into one corner of the high-dimensional embedding space.
+The domain-specific model, is likely, to spread the concepts across a wider field in its high-dimensional embedding space.
+This could explain, how the \gls{biolord} model is able to close the semantic gap, even for more challenging tests.
+One trained model, is capable of searching across multiple languages and across multiple terminologies, without any further adjustments needed.
+The dense approach, clearly beats the lexical approach in this regard, as the lexical approach requires some adjustments for each language.
+
+This thesis did not evaluate all weaknesses fully regarding the dense approach.
+The presented search system only puts the title of the concept into the Lucene index.
+Neither the dense nor the lexical approach gets any signals to find the concept by querying the code directly.
+If the codes of the concepts were made searchable, naturally, the lexical approach would beat the dense approach, when a direct code such as ``I20.0'' is searched for.
+
+This benchmark is used, to compare the different retrievers, and to indicate the perceived performance for real users.
+The perceived performance, might however change, as queries from real users, are highly likely to be biased in some form, and would need to be evaluated separately.
+The binary relevance score counts near misses, such as the \gls{snomedct} equivalents in \cref{sec:per-coding-system}, as full misses.
+
+\gls{biolord} shows, that training on medical terminology greatly helps to boost performance, and helps in cases where the generic models fail.
+As training on medical data in general already helps, fine-tuning on this benchmark is likely to help further.
+This benchmark is built and set up, to be able to be used as a training dataset.
+Furthermore, real user queries, and the concepts, that have been chosen by the users, could further be used as training pairs in the future.
+

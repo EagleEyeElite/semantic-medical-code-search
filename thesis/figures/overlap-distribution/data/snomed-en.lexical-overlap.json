@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "created_at": "2026-11-04T10:46:42Z",
+  "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+  "formula_weighted": "overlap_w = sum idf(t) over A(query) ∩ A(title) / sum idf(t) over A(query), idf(t) = ln(1 + (N - df(t) + 0.5) / (df(t) + 0.5)) -- BM25's idf, with N and df counted over the dataset's own corpus titles, per field",
+  "target_rule": "maximum over the titles of all relevant documents of the query",
+  "axes": {
+    "bm25_word": {
+      "retriever": "bm25_word",
+      "field": "text_word",
+      "analyzer": "LexicalChainAnalyzer(WORD)",
+      "fingerprint": "89b90fec8d157d60f70aaa2f49ecc4c0db7c64f8e599be7002039e4bf2738cad"
+    },
+    "bm25_3gram_wb": {
+      "retriever": "bm25_3gram_wb",
+      "field": "text_gram3_wb",
+      "analyzer": "LexicalChainAnalyzer(GRAM3_WB)",
+      "fingerprint": "5f2d456e8292f64e18485dd39cbba585699307d4fd9f69e22f82de2f853bc55a"
+    }
+  },
+  "core_lib": {
+    "commit": "ace26cc9e4fd3233827fa9d16006a1234ff95faa",
+    "version": "0.2.9",
+    "lucene_version": "10.2.2",
+    "java_version": "21.0.9",
+    "resources_sha256": null
+  },
+  "analyze_cli_commit": "f1cd671506105383c87eaefb9024abad4b137426",
+  "dataset": {
+    "name": "snomed-en",
+    "version": "2026.11.02-0136eacb",
+    "content_sha256": "e6b0a819ea162d6294284970b8aaded932c5b6a5f4fb34e5a3392317381d624e"
+  },
+  "file": {
+    "name": "ace26cc9e4fd3233827fa9d16006a1234ff95faa.jsonl",
+    "sha256": "9c75c69e718595aba46396d277f4bfbc4254880b2c520fdc8b396d92ae717e31"
+  },
+  "queries": 257371,
+  "query_without_tokens": {
+    "bm25_word": 1,
+    "bm25_3gram_wb": 1
+  },
+  "hist": {
+    "bm25_word": {
+      "synonym": {
+        "0.0 (no lexical overlap)": 31673,
+        "(0,0.5)": 32125,
+        "[0.5,1)": 161237,
+        "1.0 (full overlap)": 32336
+      }
+    },
+    "bm25_word_w": {
+      "synonym": {
+        "0.0 (no lexical overlap)": 31673,
+        "(0,0.5)": 65030,
+        "[0.5,1)": 128332,
+        "1.0 (full overlap)": 32336
+      }
+    },
+    "bm25_3gram_wb": {
+      "synonym": {
+        "0.0 (no lexical overlap)": 13469,
+        "(0,0.5)": 42758,
+        "[0.5,1)": 168525,
+        "1.0 (full overlap)": 32619
+      }
+    },
+    "bm25_3gram_wb_w": {
+      "synonym": {
+        "0.0 (no lexical overlap)": 13469,
+        "(0,0.5)": 48050,
+        "[0.5,1)": 163233,
+        "1.0 (full overlap)": 32619
+      }
+    }
+  }
+}

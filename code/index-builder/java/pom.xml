@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>de.conradklaus.semanticsearch</groupId>
+    <artifactId>default-java-setup</artifactId>
+    <version>0.2.9</version>
+    <name>default-java-setup</name>
+
+    <properties>
+        <java.version>21</java.version>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <hapi.fhir.version>8.2.0</hapi.fhir.version>
+        <logback.version>1.5.18</logback.version>
+    </properties>
+
+    <!-- ONE ICU4J FOR THE WHOLE BUILDER JVM. This module's fat jar starts the JVM and
+         the indexer is loaded beside it through a child classloader, so any class both
+         carry comes from HERE. HAPI FHIR brings icu4j 72.1; lucene-analysis-icu 10.2.2
+         ships normalisation data (utr30.nrm) that only icu4j 77.1 can read, and with
+         72.1 winning, ICUFoldingFilter (the language-neutral lexical fields in core-lib
+         0.2.6) failed at class init: "ICU data file error: Header authentication
+         failed ... data format 4e726d32, format version 5.0.0.0". Keep this equal to
+         the icu4j that lucene-analysis-icu (indexer/pom.xml) resolves. -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.ibm.icu</groupId>
+                <artifactId>icu4j</artifactId>
+                <version>77.1</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <!-- HAPI FHIR -->
+        <dependency>
+            <groupId>ca.uhn.hapi.fhir</groupId>
+            <artifactId>hapi-fhir-structures-r4</artifactId>
+            <version>${hapi.fhir.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>ca.uhn.hapi.fhir</groupId>
+            <artifactId>hapi-fhir-client</artifactId>
+            <version>${hapi.fhir.version}</version>
+        </dependency>
+
+        <!-- Builder-internal CSV interchange model (ConceptRepresentation etc.).
+             Single source of truth; the enforcer rule below fails the build if the
+             classes are ever copied back into this module. -->
+        <dependency>
+            <groupId>de.conradklaus.semanticsearch</groupId>
+            <artifactId>index-builder-shared-model</artifactId>
+            <version>0.2.9</version>
+        </dependency>
+
+        <!-- CSV file handling -->
+        <dependency>
+            <groupId>com.opencsv</groupId>
+            <artifactId>opencsv</artifactId>
+            <version>5.11.1</version>
+        </dependency>
+
+        <!-- Profile Loader Schemas -->
+
+        <!-- Progress Bar -->
+        <dependency>
+            <groupId>me.tongfei</groupId>
+            <artifactId>progressbar</artifactId>
+            <version>0.10.1</version>
+        </dependency>
+
+        <!-- Lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.38</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Logging -->
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>${logback.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Enforce Java version -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>3.5.0</version>
+                <executions>
+                    <execution>
+                        <id>enforce-java</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>[21,22)</version>
+                                </requireJavaVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Maven Compiler Plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>3.5.0</version>
+                <executions>
+                    <execution>
+                        <id>no-duplicated-shared-model</id>
+                        <goals><goal>enforce</goal></goals>
+                        <configuration>
+                            <rules>
+                                <requireFilesDontExist>
+                                    <files>
+                                        <file>${project.basedir}/src/main/java/de/conradklaus/semanticsearch/model/loaddata/ConceptRepresentation.java</file>
+                                        <file>${project.basedir}/src/main/java/de/conradklaus/semanticsearch/model/loaddata/LoggingCsvExceptionHandler.java</file>
+                                    </files>
+                                    <message>These classes are defined ONCE in the shared-model module. A local copy silently shadows it (parent-first classloading) and past copies died of NoSuchMethodError -- extend shared-model instead.</message>
+                                </requireFilesDontExist>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.0</version>
+                <configuration>
+                    <source>21</source>
+                    <target>21</target>
+                    <release>21</release>
+                </configuration>
+            </plugin>
+
+            <!-- Run application with: mvn compile exec:java -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <configuration>
+                    <mainClass>de.conradklaus.semanticsearch.converter.packages.common.AnyFromPackage</mainClass>
+                </configuration>
+            </plugin>
+
+            <!-- Fat JAR: bundles all dependencies so no Maven local repo is needed at runtime -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <skip>${skipShade}</skip>
+                            <outputFile>${project.build.directory}/java.jar</outputFile>
+                            <createDependencyReducedPom>false</createDependencyReducedPom>
+                            <filters>
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>de.conradklaus.semanticsearch.converter.packages.common.AnyFromPackage</mainClass>
+                                </transformer>
+                                <!-- Merge META-INF/services for Lucene codecs, HAPI FHIR providers, etc. -->
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                            </transformers>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

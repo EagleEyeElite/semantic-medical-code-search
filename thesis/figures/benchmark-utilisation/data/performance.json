@@ -1,0 +1,223 @@
+{
+  "available": true,
+  "schema": 1,
+  "machine": {
+    "host": "gpu-node-1",
+    "slurm_job": "14657",
+    "cpus_allocated": 64,
+    "gpus_allocated": 1,
+    "gpu_names": null
+  },
+  "wall_seconds": 6983.0,
+  "phases": [
+    {
+      "phase": "icd10gm-de/lookup/[17 systems]",
+      "seconds": 159.2,
+      "mean_cpu_cores": 35.78,
+      "mean_gpu_percent": 45.1,
+      "peak_rss_gib": 40.33,
+      "peak_io_mb_per_s": 0.5
+    },
+    {
+      "phase": "icd10gm-de/synonym/[17 systems]",
+      "seconds": 160.9,
+      "mean_cpu_cores": 31.66,
+      "mean_gpu_percent": 57.0,
+      "peak_rss_gib": 41.36,
+      "peak_io_mb_per_s": 0.5
+    },
+    {
+      "phase": "icdo3-de/synonym/[17 systems]",
+      "seconds": 39.4,
+      "mean_cpu_cores": 24.67,
+      "mean_gpu_percent": 61.8,
+      "peak_rss_gib": 48.09,
+      "peak_io_mb_per_s": 0.8
+    },
+    {
+      "phase": "icf-de/synonym/[17 systems]",
+      "seconds": 15.7,
+      "mean_cpu_cores": 8.61,
+      "mean_gpu_percent": 74.1,
+      "peak_rss_gib": 47.64,
+      "peak_io_mb_per_s": 0.3
+    },
+    {
+      "phase": "loinc-de/synonym/[17 systems]",
+      "seconds": 166.8,
+      "mean_cpu_cores": 27.8,
+      "mean_gpu_percent": 69.9,
+      "peak_rss_gib": 47.51,
+      "peak_io_mb_per_s": 0.5
+    },
+    {
+      "phase": "loinc-de2en/synonym/[26 systems]",
+      "seconds": 409.7,
+      "mean_cpu_cores": 57.12,
+      "mean_gpu_percent": 27.1,
+      "peak_rss_gib": 49.01,
+      "peak_io_mb_per_s": 0.5
+    },
+    {
+      "phase": "loinc-en/synonym/[26 systems]",
+      "seconds": 424.1,
+      "mean_cpu_cores": 57.34,
+      "mean_gpu_percent": 23.2,
+      "peak_rss_gib": 49.52,
+      "peak_io_mb_per_s": 0.5
+    },
+    {
+      "phase": "loinc-en2de/synonym/[17 systems]",
+      "seconds": 155.7,
+      "mean_cpu_cores": 28.59,
+      "mean_gpu_percent": 62.1,
+      "peak_rss_gib": 49.58,
+      "peak_io_mb_per_s": 0.5
+    },
+    {
+      "phase": "ops-de/lookup/[26 systems]",
+      "seconds": 413.8,
+      "mean_cpu_cores": 48.65,
+      "mean_gpu_percent": 25.0,
+      "peak_rss_gib": 49.77,
+      "peak_io_mb_per_s": 0.5
+    },
+    {
+      "phase": "ops-de/synonym/[26 systems]",
+      "seconds": 94.5,
+      "mean_cpu_cores": 45.4,
+      "mean_gpu_percent": 24.2,
+      "peak_rss_gib": 49.79,
+      "peak_io_mb_per_s": 0.5
+    },
+    {
+      "phase": "orpha-de/lookup/[26 systems]",
+      "seconds": 196.6,
+      "mean_cpu_cores": 32.61,
+      "mean_gpu_percent": 40.2,
+      "peak_rss_gib": 49.57,
+      "peak_io_mb_per_s": 0.5
+    },
+    {
+      "phase": "orpha-de/synonym/[26 systems]",
+      "seconds": 190.2,
+      "mean_cpu_cores": 34.29,
+      "mean_gpu_percent": 41.5,
+      "peak_rss_gib": 49.59,
+      "peak_io_mb_per_s": 0.5
+    },
+    {
+      "phase": "orpha-de2en/lookup/[17 systems]",
+      "seconds": 123.5,
+      "mean_cpu_cores": 27.31,
+      "mean_gpu_percent": 65.5,
+      "peak_rss_gib": 49.53,
+      "peak_io_mb_per_s": 0.9
+    },
+    {
+      "phase": "orpha-de2en/synonym/[17 systems]",
+      "seconds": 128.8,
+      "mean_cpu_cores": 26.65,
+      "mean_gpu_percent": 65.3,
+      "peak_rss_gib": 49.43,
+      "peak_io_mb_per_s": 0.5
+    },
+    {
+      "phase": "orpha-en/synonym/[17 systems]",
+      "seconds": 127.9,
+      "mean_cpu_cores": 26.5,
+      "mean_gpu_percent": 57.8,
+      "peak_rss_gib": 49.3,
+      "peak_io_mb_per_s": 0.5
+    },
+    {
+      "phase": "orpha-en2de/synonym/[17 systems]",
+      "seconds": 134.6,
+      "mean_cpu_cores": 30.06,
+      "mean_gpu_percent": 55.0,
+      "peak_rss_gib": 49.31,
+      "peak_io_mb_per_s": 0.5
+    },
+    {
+      "phase": "snomed-de/synonym/[26 systems]",
+      "seconds": 605.2,
+      "mean_cpu_cores": 59.13,
+      "mean_gpu_percent": 11.8,
+      "peak_rss_gib": 49.76,
+      "peak_io_mb_per_s": 0.8
+    },
+    {
+      "phase": "snomed-de2en/synonym/[26 systems]",
+      "seconds": 1305.4,
+      "mean_cpu_cores": 61.58,
+      "mean_gpu_percent": 5.2,
+      "peak_rss_gib": 50.29,
+      "peak_io_mb_per_s": 0.5
+    },
+    {
+      "phase": "snomed-en/synonym/[26 systems]",
+      "seconds": 1311.3,
+      "mean_cpu_cores": 61.53,
+      "mean_gpu_percent": 5.5,
+      "peak_rss_gib": 50.35,
+      "peak_io_mb_per_s": 0.5
+    },
+    {
+      "phase": "snomed-en2de/synonym/[26 systems]",
+      "seconds": 598.8,
+      "mean_cpu_cores": 59.15,
+      "mean_gpu_percent": 11.6,
+      "peak_rss_gib": 50.4,
+      "peak_io_mb_per_s": 0.5
+    }
+  ],
+  "unattributed_seconds": 221.0,
+  "totals": {
+    "mean_cpu_cores": 51.76,
+    "mean_gpu_percent": 22.4,
+    "peak_rss_gib": 50.53,
+    "peak_io_mb_per_s": 1157.8
+  },
+  "delivered": {
+    "gpu_seconds": 1567.5,
+    "gpu_seconds_allocated": 6983.0,
+    "gpu_percent_of_allocation": 22.4,
+    "core_seconds": 361432.4,
+    "core_seconds_allocated": 446909.3,
+    "core_percent_of_allocation": 80.9
+  },
+  "top_cpu_consumers": [
+    {
+      "command": "java",
+      "core_seconds": 353392.6
+    },
+    {
+      "command": "python",
+      "core_seconds": 5019.7
+    },
+    {
+      "command": "python3",
+      "core_seconds": 2423.5
+    },
+    {
+      "command": "nvidia-smi",
+      "core_seconds": 582.5
+    },
+    {
+      "command": "pytest",
+      "core_seconds": 10.9
+    },
+    {
+      "command": "slurmstepd",
+      "core_seconds": 0.5
+    },
+    {
+      "command": "uv",
+      "core_seconds": 0.1
+    },
+    {
+      "command": "starter-suid",
+      "core_seconds": 0.0
+    }
+  ]
+}

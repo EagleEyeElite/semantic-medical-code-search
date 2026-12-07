@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  FAITHFUL SAMPLE of an Orphanet German nomenclature pack (not real Orphanet data).
+  Structure mirrors the official ORPHAnomenclature_de.xml:
+    <JDBOR> <DisorderList> <Disorder>
+      <OrphaCode>         the ORPHA code            -> corpus document id
+      <Name lang="de">    official German label     -> corpus document title
+      <Totalstatus>       Active | Aktiv | Inaktiv: ...   (retired ones are dropped)
+      <SynonymList>       German synonyms           -> `inclusion` split queries
+      <DisorderType>      Krankheit | Kategorie | ...     -> Concept.kind
+  Covers the three cases the loader has to get right: both spellings of the active
+  status, a retired concept, a grouping node, and a disorder with no SynonymList.
+  Used only to test the tfc bridge mapping; the real pack drops in unchanged.
+-->
+<JDBOR ExtractionDate="2025-06-24 08:04:35" version="1.3.42 / 4.1.8 [2025-03-03]" copyright="Orphanet (c) 2025">
+  <Availability>
+    <Licence>
+      <FullName lang="en">Creative Commons Attribution 4.0 International</FullName>
+      <ShortIdentifier>CC-BY-4.0</ShortIdentifier>
+    </Licence>
+  </Availability>
+  <DisorderList count="5">
+    <Disorder id="2">
+      <OrphaCode>58</OrphaCode>
+      <ExpertLink lang="de">http://www.orpha.net/consor/cgi-bin/OC_Exp.php?lng=de&amp;Expert=58</ExpertLink>
+      <Name lang="de">Alexander-Krankheit</Name>
+      <FlagValue>1</FlagValue>
+      <Totalstatus lang="de">Active</Totalstatus>
+      <SynonymList count="2">
+        <Synonym lang="de">Alexander-Syndrom</Synonym>
+        <Synonym lang="de">AxD</Synonym>
+      </SynonymList>
+      <DisorderType id="21394">
+        <Name lang="de">Krankheit</Name>
+      </DisorderType>
+      <ClassificationLevel id="36547">
+        <Name lang="de">Störung</Name>
+      </ClassificationLevel>
+      <DisorderDisorderAssociationList count="0"/>
+      <SummaryInformationList count="0"/>
+      <AggregationLevelSection>
+        <AggregationLevelList count="0"/>
+      </AggregationLevelSection>
+    </Disorder>
+    <Disorder id="3">
+      <OrphaCode>100</OrphaCode>
+      <Name lang="de">Ataxia-Teleangiectasia</Name>
+      <FlagValue>1</FlagValue>
+      <Totalstatus lang="de">Aktiv</Totalstatus>
+      <SynonymList count="1">
+        <Synonym lang="de">Louis-Bar-Syndrom</Synonym>
+      </SynonymList>
+      <DisorderType id="21394">
+        <Name lang="de">Krankheit</Name>
+      </DisorderType>
+      <ClassificationLevel id="36547">
+        <Name lang="de">Störung</Name>
+      </ClassificationLevel>
+      <DisorderDisorderAssociationList count="0"/>
+      <SummaryInformationList count="0"/>
+      <AggregationLevelSection>
+        <AggregationLevelList count="0"/>
+      </AggregationLevelSection>
+    </Disorder>
+    <Disorder id="4">
+      <OrphaCode>173</OrphaCode>
+      <Name lang="de">Cholera</Name>
+      <FlagValue>1</FlagValue>
+      <Totalstatus lang="de">Inaktiv: Nicht selten in Europa</Totalstatus>
+      <SynonymList count="1">
+        <Synonym lang="de">Cholera asiatica</Synonym>
+      </SynonymList>
+      <DisorderType id="21394">
+        <Name lang="de">Krankheit</Name>
+      </DisorderType>
+      <ClassificationLevel id="36547">
+        <Name lang="de">Störung</Name>
+      </ClassificationLevel>
+      <DisorderDisorderAssociationList count="0"/>
+      <SummaryInformationList count="0"/>
+      <AggregationLevelSection>
+        <AggregationLevelList count="0"/>
+      </AggregationLevelSection>
+    </Disorder>
+    <Disorder id="5">
+      <OrphaCode>68366</OrphaCode>
+      <Name lang="de">Seltene genetische Augenkrankheit</Name>
+      <FlagValue>1</FlagValue>
+      <Totalstatus lang="de">Active</Totalstatus>
+      <DisorderType id="36547">
+        <Name lang="de">Kategorie</Name>
+      </DisorderType>
+      <ClassificationLevel id="36540">
+        <Name lang="de">Gruppe von Störungen</Name>
+      </ClassificationLevel>
+      <DisorderDisorderAssociationList count="0"/>
+      <SummaryInformationList count="0"/>
+      <AggregationLevelSection>
+        <AggregationLevelList count="0"/>
+      </AggregationLevelSection>
+    </Disorder>
+    <Disorder id="6">
+      <OrphaCode>3168</OrphaCode>
+      <Name lang="de">Sillence-Syndrom</Name>
+      <FlagValue>1</FlagValue>
+      <Totalstatus lang="de">Inaktiv: veraltet</Totalstatus>
+      <SynonymList count="1">
+        <Synonym lang="de">Sillence-Krankheit</Synonym>
+      </SynonymList>
+      <DisorderType id="21394">
+        <Name lang="de">Krankheit</Name>
+      </DisorderType>
+      <ClassificationLevel id="36547">
+        <Name lang="de">Störung</Name>
+      </ClassificationLevel>
+      <DisorderDisorderAssociationList count="0"/>
+      <SummaryInformationList count="0"/>
+      <AggregationLevelSection>
+        <AggregationLevelList count="0"/>
+      </AggregationLevelSection>
+    </Disorder>
+  </DisorderList>
+</JDBOR>

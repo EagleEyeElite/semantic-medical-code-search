@@ -1,0 +1,1228 @@
+{
+ "index": {
+  "core_lib": {
+   "version": "0.2.9",
+   "commit": "a7f3b7ecd3cabcd433e64ee33cc08c517dddd4bb"
+  },
+  "builder": {
+   "version": "0.2.9",
+   "commit": "89f8bd36e3d28fc988a3632877087dd8ba52559d"
+  },
+  "build_timestamp": "2026-11-10T15:50:32Z"
+ },
+ "german_documents": {
+  "ICD-10-GM": 17177,
+  "SNOMED CT": 118790
+ },
+ "splits": {
+  "icd10gm-de/lookup": {
+   "sanity": {
+    "bm25_word": {
+     "same_query_ids": true,
+     "ranks_differ": 0,
+     "ndcg@10": 0.1602,
+     "ndcg@10_local": 0.1603,
+     "recall@100": 0.3494,
+     "recall@100_local": 0.3494
+    },
+    "bm25_3gram_wb": {
+     "same_query_ids": true,
+     "ranks_differ": 0,
+     "ndcg@10": 0.2721,
+     "ndcg@10_local": 0.2721,
+     "recall@100": 0.5956,
+     "recall@100_local": 0.5956
+    },
+    "e5_large_bare_exact": {
+     "same_query_ids": true,
+     "ranks_differ": 0,
+     "ndcg@10": 0.3179,
+     "ndcg@10_local": 0.3179,
+     "recall@100": 0.7012,
+     "recall@100_local": 0.7012
+    },
+    "arctic_bare_exact": {
+     "same_query_ids": true,
+     "ranks_differ": 0,
+     "ndcg@10": 0.3351,
+     "ndcg@10_local": 0.3351,
+     "recall@100": 0.705,
+     "recall@100_local": 0.705
+    },
+    "biolord_bare_exact": {
+     "same_query_ids": true,
+     "ranks_differ": 0,
+     "ndcg@10": 0.5337,
+     "ndcg@10_local": 0.5337,
+     "recall@100": 0.9082,
+     "recall@100_local": 0.9082
+    }
+   },
+   "own_system": "ICD-10-GM",
+   "queries": 5000,
+   "table": {
+    "bm25_word": {
+     "ndcg@10": {
+      "filtered": 0.16024834557479922,
+      "shared": 0.0938688297688773,
+      "delta": [
+       -0.06637951580592191,
+       -0.07142524864632671,
+       -0.06135633539228439
+      ]
+     },
+     "recall@10": {
+      "filtered": 0.2304,
+      "shared": 0.1462,
+      "delta": [
+       -0.0842,
+       -0.0926,
+       -0.0766
+      ]
+     },
+     "recall@100": {
+      "filtered": 0.3494,
+      "shared": 0.265,
+      "delta": [
+       -0.0844,
+       -0.09220500000000001,
+       -0.0768
+      ]
+     },
+     "hits@10": {
+      "filtered": 0.2294,
+      "shared": 0.1352,
+      "delta": [
+       -0.0942,
+       -0.1026,
+       -0.0854
+      ]
+     },
+     "intrusion@10": 0.64578,
+     "rank_shift": {
+      "in_filtered_top10": 1147,
+      "dropped_out_of_top10": 472,
+      "share_dropped": 0.4115082824760244,
+      "median_rank_change": 4,
+      "mean_rank_change": 15.183958151700088
+     }
+    },
+    "bm25_3gram_wb": {
+     "ndcg@10": {
+      "filtered": 0.2720897956766827,
+      "shared": 0.15336551251820058,
+      "delta": [
+       -0.11872428315848207,
+       -0.12511440353759096,
+       -0.11247064098733202
+      ]
+     },
+     "recall@10": {
+      "filtered": 0.3852,
+      "shared": 0.242,
+      "delta": [
+       -0.1432,
+       -0.1534,
+       -0.1338
+      ]
+     },
+     "recall@100": {
+      "filtered": 0.5956,
+      "shared": 0.4312,
+      "delta": [
+       -0.1644,
+       -0.17480500000000002,
+       -0.154
+      ]
+     },
+     "hits@10": {
+      "filtered": 0.3848,
+      "shared": 0.24,
+      "delta": [
+       -0.1448,
+       -0.1548,
+       -0.1354
+      ]
+     },
+     "intrusion@10": 0.76026,
+     "rank_shift": {
+      "in_filtered_top10": 1924,
+      "dropped_out_of_top10": 724,
+      "share_dropped": 0.3762993762993763,
+      "median_rank_change": 4.0,
+      "mean_rank_change": 15.20997920997921
+     }
+    },
+    "e5_large_bare_exact": {
+     "ndcg@10": {
+      "filtered": 0.3179111261242273,
+      "shared": 0.15007961383437365,
+      "delta": [
+       -0.16783151228985363,
+       -0.17444990665493776,
+       -0.16092966974163572
+      ]
+     },
+     "recall@10": {
+      "filtered": 0.4566,
+      "shared": 0.2492,
+      "delta": [
+       -0.2074,
+       -0.218205,
+       -0.196795
+      ]
+     },
+     "recall@100": {
+      "filtered": 0.7012,
+      "shared": 0.4898,
+      "delta": [
+       -0.2114,
+       -0.222605,
+       -0.2006
+      ]
+     },
+     "hits@10": {
+      "filtered": 0.4564,
+      "shared": 0.2492,
+      "delta": [
+       -0.2072,
+       -0.218,
+       -0.196395
+      ]
+     },
+     "intrusion@10": 0.83334,
+     "rank_shift": {
+      "in_filtered_top10": 2282,
+      "dropped_out_of_top10": 1036,
+      "share_dropped": 0.4539877300613497,
+      "median_rank_change": 6.0,
+      "mean_rank_change": 17.573619631901842
+     }
+    },
+    "arctic_bare_exact": {
+     "ndcg@10": {
+      "filtered": 0.3351052930184778,
+      "shared": 0.17307847593357614,
+      "delta": [
+       -0.1620268170849017,
+       -0.16828220145620862,
+       -0.15529224736863703
+      ]
+     },
+     "recall@10": {
+      "filtered": 0.4776,
+      "shared": 0.2894,
+      "delta": [
+       -0.1882,
+       -0.1988,
+       -0.1772
+      ]
+     },
+     "recall@100": {
+      "filtered": 0.705,
+      "shared": 0.51,
+      "delta": [
+       -0.195,
+       -0.205005,
+       -0.18379
+      ]
+     },
+     "hits@10": {
+      "filtered": 0.4778,
+      "shared": 0.289,
+      "delta": [
+       -0.1888,
+       -0.199405,
+       -0.178
+      ]
+     },
+     "intrusion@10": 0.8103,
+     "rank_shift": {
+      "in_filtered_top10": 2389,
+      "dropped_out_of_top10": 944,
+      "share_dropped": 0.3951444118878192,
+      "median_rank_change": 4,
+      "mean_rank_change": 15.571787358727502
+     }
+    },
+    "biolord_bare_exact": {
+     "ndcg@10": {
+      "filtered": 0.5336607459452687,
+      "shared": 0.28198380651465504,
+      "delta": [
+       -0.25167693943061364,
+       -0.25874818596466487,
+       -0.2446102214362019
+      ]
+     },
+     "recall@10": {
+      "filtered": 0.7174,
+      "shared": 0.4818,
+      "delta": [
+       -0.2356,
+       -0.247005,
+       -0.224195
+      ]
+     },
+     "recall@100": {
+      "filtered": 0.9082,
+      "shared": 0.7744,
+      "delta": [
+       -0.1338,
+       -0.1432,
+       -0.12479
+      ]
+     },
+     "hits@10": {
+      "filtered": 0.717,
+      "shared": 0.481,
+      "delta": [
+       -0.236,
+       -0.2474,
+       -0.2244
+      ]
+     },
+     "intrusion@10": 0.76422,
+     "rank_shift": {
+      "in_filtered_top10": 3585,
+      "dropped_out_of_top10": 1180,
+      "share_dropped": 0.3291492329149233,
+      "median_rank_change": 3,
+      "mean_rank_change": 10.916596931659694
+     }
+    }
+   },
+   "biolord_minus_control": {
+    "arctic_bare_exact": {
+     "ndcg@10": [
+      -0.08965012234571196,
+      -0.09781838368294712,
+      -0.08191300531233633
+     ],
+     "recall@10": [
+      -0.0474,
+      -0.0634,
+      -0.032195
+     ],
+     "recall@100": [
+      0.0612,
+      0.047,
+      0.07501499999999998
+     ],
+     "hits@10": [
+      -0.0472,
+      -0.063005,
+      -0.031795000000000004
+     ]
+    },
+    "e5_large_bare_exact": {
+     "ndcg@10": [
+      -0.08384542714076001,
+      -0.09186971002195808,
+      -0.07549913496794391
+     ],
+     "recall@10": [
+      -0.0282,
+      -0.043205,
+      -0.013195000000000004
+     ],
+     "recall@100": [
+      0.0776,
+      0.0642,
+      0.0916
+     ],
+     "hits@10": [
+      -0.0288,
+      -0.0442,
+      -0.0138
+     ]
+    },
+    "bm25_3gram_wb": {
+     "ndcg@10": [
+      -0.13295265627213157,
+      -0.14112413091740847,
+      -0.12506223700492297
+     ],
+     "recall@10": [
+      -0.0924,
+      -0.1066,
+      -0.0786
+     ],
+     "recall@100": [
+      0.0306,
+      0.017385,
+      0.044205
+     ],
+     "hits@10": [
+      -0.0912,
+      -0.1062,
+      -0.0772
+     ]
+    }
+   }
+  },
+  "snomed-de/synonym": {
+   "sanity": {
+    "bm25_word": {
+     "same_query_ids": true,
+     "ranks_differ": 0,
+     "ndcg@10": 0.4085,
+     "ndcg@10_local": 0.4085,
+     "recall@100": 0.6854,
+     "recall@100_local": 0.6854
+    },
+    "bm25_3gram_wb": {
+     "same_query_ids": true,
+     "ranks_differ": 0,
+     "ndcg@10": 0.5638,
+     "ndcg@10_local": 0.5638,
+     "recall@100": 0.8348,
+     "recall@100_local": 0.8348
+    },
+    "e5_large_bare_exact": {
+     "same_query_ids": true,
+     "ranks_differ": 0,
+     "ndcg@10": 0.6893,
+     "ndcg@10_local": 0.6893,
+     "recall@100": 0.9066,
+     "recall@100_local": 0.9066
+    },
+    "arctic_bare_exact": {
+     "same_query_ids": true,
+     "ranks_differ": 0,
+     "ndcg@10": 0.7094,
+     "ndcg@10_local": 0.7095,
+     "recall@100": 0.9154,
+     "recall@100_local": 0.9154
+    },
+    "biolord_bare_exact": {
+     "same_query_ids": true,
+     "ranks_differ": 0,
+     "ndcg@10": 0.8746,
+     "ndcg@10_local": 0.8746,
+     "recall@100": 0.9618,
+     "recall@100_local": 0.9618
+    }
+   },
+   "own_system": "SNOMED CT",
+   "queries": 5000,
+   "table": {
+    "bm25_word": {
+     "ndcg@10": {
+      "filtered": 0.4085114338910391,
+      "shared": 0.3968297480118088,
+      "delta": [
+       -0.011681685879230274,
+       -0.013353512705768147,
+       -0.010070154453710132
+      ]
+     },
+     "recall@10": {
+      "filtered": 0.5362,
+      "shared": 0.5234,
+      "delta": [
+       -0.0128,
+       -0.016,
+       -0.0096
+      ]
+     },
+     "recall@100": {
+      "filtered": 0.6854,
+      "shared": 0.6808,
+      "delta": [
+       -0.0046,
+       -0.0066,
+       -0.0028
+      ]
+     },
+     "hits@10": {
+      "filtered": 0.533,
+      "shared": 0.5256,
+      "delta": [
+       -0.0074,
+       -0.010005,
+       -0.005
+      ]
+     },
+     "intrusion@10": 0.07058,
+     "rank_shift": {
+      "in_filtered_top10": 2665,
+      "dropped_out_of_top10": 39,
+      "share_dropped": 0.014634146341463415,
+      "median_rank_change": 0,
+      "mean_rank_change": 0.22363977485928704
+     }
+    },
+    "bm25_3gram_wb": {
+     "ndcg@10": {
+      "filtered": 0.5638408662075511,
+      "shared": 0.5453550536266665,
+      "delta": [
+       -0.018485812580884692,
+       -0.020884323996997377,
+       -0.01628447774824017
+      ]
+     },
+     "recall@10": {
+      "filtered": 0.6972,
+      "shared": 0.6806,
+      "delta": [
+       -0.0166,
+       -0.0204,
+       -0.0132
+      ]
+     },
+     "recall@100": {
+      "filtered": 0.8348,
+      "shared": 0.8244,
+      "delta": [
+       -0.0104,
+       -0.0132,
+       -0.0074
+      ]
+     },
+     "hits@10": {
+      "filtered": 0.6982,
+      "shared": 0.6822,
+      "delta": [
+       -0.016,
+       -0.0198,
+       -0.0126
+      ]
+     },
+     "intrusion@10": 0.12032000000000001,
+     "rank_shift": {
+      "in_filtered_top10": 3491,
+      "dropped_out_of_top10": 80,
+      "share_dropped": 0.022916069894013177,
+      "median_rank_change": 0,
+      "mean_rank_change": 0.47035233457462045
+     }
+    },
+    "e5_large_bare_exact": {
+     "ndcg@10": {
+      "filtered": 0.6893199347860252,
+      "shared": 0.6746385160964775,
+      "delta": [
+       -0.014681418689547485,
+       -0.016560211883084864,
+       -0.012686740106680779
+      ]
+     },
+     "recall@10": {
+      "filtered": 0.806,
+      "shared": 0.8004,
+      "delta": [
+       -0.0056,
+       -0.0078,
+       -0.0036
+      ]
+     },
+     "recall@100": {
+      "filtered": 0.9066,
+      "shared": 0.9038,
+      "delta": [
+       -0.0028,
+       -0.0044,
+       -0.0014
+      ]
+     },
+     "hits@10": {
+      "filtered": 0.806,
+      "shared": 0.8004,
+      "delta": [
+       -0.0056,
+       -0.0078,
+       -0.0036
+      ]
+     },
+     "intrusion@10": 0.0833,
+     "rank_shift": {
+      "in_filtered_top10": 4030,
+      "dropped_out_of_top10": 28,
+      "share_dropped": 0.006947890818858561,
+      "median_rank_change": 0.0,
+      "mean_rank_change": 0.12531017369727046
+     }
+    },
+    "arctic_bare_exact": {
+     "ndcg@10": {
+      "filtered": 0.7094481615383774,
+      "shared": 0.6925620098811208,
+      "delta": [
+       -0.01688615165725656,
+       -0.018901105930958655,
+       -0.014848036623202448
+      ]
+     },
+     "recall@10": {
+      "filtered": 0.8222,
+      "shared": 0.815,
+      "delta": [
+       -0.0072,
+       -0.0096,
+       -0.005
+      ]
+     },
+     "recall@100": {
+      "filtered": 0.9154,
+      "shared": 0.911,
+      "delta": [
+       -0.0044,
+       -0.0064,
+       -0.0026
+      ]
+     },
+     "hits@10": {
+      "filtered": 0.8222,
+      "shared": 0.8152,
+      "delta": [
+       -0.007,
+       -0.0094,
+       -0.0048
+      ]
+     },
+     "intrusion@10": 0.09572,
+     "rank_shift": {
+      "in_filtered_top10": 4111,
+      "dropped_out_of_top10": 35,
+      "share_dropped": 0.008513743614692289,
+      "median_rank_change": 0,
+      "mean_rank_change": 0.15689613232790076
+     }
+    },
+    "biolord_bare_exact": {
+     "ndcg@10": {
+      "filtered": 0.8745952476285885,
+      "shared": 0.8545408957603428,
+      "delta": [
+       -0.020054351868245997,
+       -0.02237435954944401,
+       -0.01789021412832175
+      ]
+     },
+     "recall@10": {
+      "filtered": 0.9238,
+      "shared": 0.9198,
+      "delta": [
+       -0.004,
+       -0.005605,
+       -0.0024
+      ]
+     },
+     "recall@100": {
+      "filtered": 0.9618,
+      "shared": 0.9602,
+      "delta": [
+       -0.0016,
+       -0.0026049999999999997,
+       -0.0006
+      ]
+     },
+     "hits@10": {
+      "filtered": 0.9238,
+      "shared": 0.9198,
+      "delta": [
+       -0.004,
+       -0.005605,
+       -0.0024
+      ]
+     },
+     "intrusion@10": 0.13676,
+     "rank_shift": {
+      "in_filtered_top10": 4619,
+      "dropped_out_of_top10": 20,
+      "share_dropped": 0.004329941545789132,
+      "median_rank_change": 0,
+      "mean_rank_change": 0.11171249188135961
+     }
+    }
+   },
+   "biolord_minus_control": {
+    "arctic_bare_exact": {
+     "ndcg@10": [
+      -0.003168200210989442,
+      -0.005263360166066799,
+      -0.0008937418330011101
+     ],
+     "recall@10": [
+      0.0032,
+      0.0004,
+      0.006004999999999996
+     ],
+     "recall@100": [
+      0.0028,
+      0.0008,
+      0.005
+     ],
+     "hits@10": [
+      0.003,
+      0.0002,
+      0.0058
+     ]
+    },
+    "e5_large_bare_exact": {
+     "ndcg@10": [
+      -0.005372933178698514,
+      -0.007354843012192264,
+      -0.0033416070209344073
+     ],
+     "recall@10": [
+      0.0016,
+      -0.001,
+      0.0044
+     ],
+     "recall@100": [
+      0.0012,
+      -0.0006,
+      0.0032
+     ],
+     "hits@10": [
+      0.0016,
+      -0.001,
+      0.0044
+     ]
+    },
+    "bm25_3gram_wb": {
+     "ndcg@10": [
+      -0.0015685392873613078,
+      -0.004234497298805672,
+      0.0010396929238856835
+     ],
+     "recall@10": [
+      0.0126,
+      0.0088,
+      0.0166
+     ],
+     "recall@100": [
+      0.0088,
+      0.0058,
+      0.011804999999999996
+     ],
+     "hits@10": [
+      0.012,
+      0.0082,
+      0.016
+     ]
+    }
+   }
+  }
+ },
+ "examples": {
+  "examples": [
+   {
+    "qid": "loo-000242",
+    "query": "Abhängigkeit von Dextromethorphan",
+    "gold": [
+     [
+      "F11.2",
+      "Psychische und Verhaltensstörungen durch Opioide: Abhängigkeitssyndrom"
+     ]
+    ],
+    "filtered_rank": 1,
+    "shared_rank": 13,
+    "shared_top10": [
+     [
+      "231478008",
+      "SNOMED CT",
+      "Methadon-Abhängigkeit"
+     ],
+     [
+      "231477003",
+      "SNOMED CT",
+      "Heroinabhängigkeit"
+     ],
+     [
+      "51339003",
+      "SNOMED CT",
+      "Polysubstanz-Abhängigkeit"
+     ],
+     [
+      "75544000",
+      "SNOMED CT",
+      "Opioid-Abhängigkeit"
+     ],
+     [
+      "426873000",
+      "SNOMED CT",
+      "Methamphetamin-Abhängigkeit"
+     ],
+     [
+      "773486001",
+      "SNOMED CT",
+      "Allergie gegen Dextromethorphan"
+     ],
+     [
+      "292608004",
+      "SNOMED CT",
+      "Unerwünschte Wirkung von Dextromethorphan"
+     ],
+     [
+      "231474005",
+      "SNOMED CT",
+      "Diazepam-Abhängigkeit"
+     ],
+     [
+      "275471001",
+      "SNOMED CT",
+      "Psychostimulanzien-Abhängigkeit"
+     ],
+     [
+      "81991000",
+      "SNOMED CT",
+      "Vergiftung durch Dextromethorphan"
+     ]
+    ]
+   },
+   {
+    "qid": "loo-000361",
+    "query": "Abklärung bei Verdacht auf Misshandlung",
+    "gold": [
+     [
+      "Z04.5",
+      "Untersuchung und Beobachtung nach durch eine Person zugefügter Verletzung"
+     ]
+    ],
+    "filtered_rank": 3,
+    "shared_rank": 26,
+    "shared_top10": [
+     [
+      "710045002",
+      "SNOMED CT",
+      "Screening auf Misshandlung oder Missbrauch"
+     ],
+     [
+      "406190002",
+      "SNOMED CT",
+      "Detail von Missbrauch oder Misshandlung"
+     ],
+     [
+      "224340002",
+      "SNOMED CT",
+      "Verurteilt wegen strafbarer Handlungen"
+     ],
+     [
+      "Z03.2",
+      "ICD-10-GM",
+      "Beobachtung bei Verdacht auf psychische Krankheiten oder Verhaltensstörungen"
+     ],
+     [
+      "713136002",
+      "SNOMED CT",
+      "Assessment des Risikos für Gewalt"
+     ],
+     [
+      "162596006",
+      "SNOMED CT",
+      "Möglicherweise Missbrauchsopfer"
+     ],
+     [
+      "710998001",
+      "SNOMED CT",
+      "Monitoring von Kindesmissbrauch und -misshandlung"
+     ],
+     [
+      "428211000124100",
+      "SNOMED CT",
+      "Assessment des Substanzgebrauchs"
+     ],
+     [
+      "713132000",
+      "SNOMED CT",
+      "Assessment des Drogengebrauchs"
+     ],
+     [
+      "171403008",
+      "SNOMED CT",
+      "Untersuchung wegen angeblicher Vergewaltigung"
+     ]
+    ]
+   },
+   {
+    "qid": "loo-000445",
+    "query": "Abnorme intrakardiale elektrophysiologische Untersuchung",
+    "gold": [
+     [
+      "R94.3",
+      "Abnorme Ergebnisse von kardiovaskulären Funktionsprüfungen"
+     ]
+    ],
+    "filtered_rank": 1,
+    "shared_rank": 15,
+    "shared_top10": [
+     [
+      "102594003",
+      "SNOMED CT",
+      "EKG abnorm"
+     ],
+     [
+      "169241000",
+      "SNOMED CT",
+      "Echokardiographie abnorm"
+     ],
+     [
+      "412747004",
+      "SNOMED CT",
+      "Radionuklid-Herzuntersuchung abnorm"
+     ],
+     [
+      "165076002",
+      "SNOMED CT",
+      "Herzfunktionstest abnorm"
+     ],
+     [
+      "164852001",
+      "SNOMED CT",
+      "Ambulantes EKG abnorm"
+     ],
+     [
+      "735205007",
+      "SNOMED CT",
+      "Kardiotokogramm abnorm"
+     ],
+     [
+      "251136001",
+      "SNOMED CT",
+      "Grenzwertig auffälliges EKG"
+     ],
+     [
+      "698252002",
+      "SNOMED CT",
+      "Unspezifische intraventrikuläre Leitungsverzögerung"
+     ],
+     [
+      "36358004",
+      "SNOMED CT",
+      "Abnorme Erregungsleitung des Herzens"
+     ],
+     [
+      "271921002",
+      "SNOMED CT",
+      "EKG-Befund"
+     ]
+    ]
+   },
+   {
+    "qid": "loo-000675",
+    "query": "Abnormes Vektorkardiogramm [VKG]",
+    "gold": [
+     [
+      "R94.3",
+      "Abnorme Ergebnisse von kardiovaskulären Funktionsprüfungen"
+     ]
+    ],
+    "filtered_rank": 1,
+    "shared_rank": 21,
+    "shared_top10": [
+     [
+      "442774008",
+      "SNOMED CT",
+      "Vektorkardiogramm abnorm"
+     ],
+     [
+      "168935008",
+      "SNOMED CT",
+      "Angiokardiographie abnorm"
+     ],
+     [
+      "169241000",
+      "SNOMED CT",
+      "Echokardiographie abnorm"
+     ],
+     [
+      "102594003",
+      "SNOMED CT",
+      "EKG abnorm"
+     ],
+     [
+      "164852001",
+      "SNOMED CT",
+      "Ambulantes EKG abnorm"
+     ],
+     [
+      "441707002",
+      "SNOMED CT",
+      "Ballistokardiogramm abnorm"
+     ],
+     [
+      "735205007",
+      "SNOMED CT",
+      "Kardiotokogramm abnorm"
+     ],
+     [
+      "442767003",
+      "SNOMED CT",
+      "Phonokardiogramm abnorm"
+     ],
+     [
+      "412747004",
+      "SNOMED CT",
+      "Radionuklid-Herzuntersuchung abnorm"
+     ],
+     [
+      "251136001",
+      "SNOMED CT",
+      "Grenzwertig auffälliges EKG"
+     ]
+    ]
+   },
+   {
+    "qid": "loo-000904",
+    "query": "Abszess des Vas deferens",
+    "gold": [
+     [
+      "N49.1",
+      "Entzündliche Krankheiten des Funiculus spermaticus, der Tunica vaginalis testis und des Ductus deferens"
+     ]
+    ],
+    "filtered_rank": 2,
+    "shared_rank": 16,
+    "shared_top10": [
+     [
+      "42855005",
+      "SNOMED CT",
+      "Samenblasenabszess"
+     ],
+     [
+      "18957000",
+      "SNOMED CT",
+      "Samenstrangabszess"
+     ],
+     [
+      "33724004",
+      "SNOMED CT",
+      "Abszess der Tunica vaginalis"
+     ],
+     [
+      "15110001",
+      "SNOMED CT",
+      "Phlegmone des Vas deferens"
+     ],
+     [
+      "39729001",
+      "SNOMED CT",
+      "Nebenhodenabszess"
+     ],
+     [
+      "72550000",
+      "SNOMED CT",
+      "Epididymitis mit Abszess"
+     ],
+     [
+      "274112000",
+      "SNOMED CT",
+      "Männlicher Genitalabszess"
+     ],
+     [
+      "111414008",
+      "SNOMED CT",
+      "Phlegmone der Samenblase"
+     ],
+     [
+      "737175001",
+      "SNOMED CT",
+      "Entzündung des Vas deferens"
+     ],
+     [
+      "27141002",
+      "SNOMED CT",
+      "Epididymoorchitis mit Abszess"
+     ]
+    ]
+   },
+   {
+    "qid": "loo-000925",
+    "query": "Abusus von Nasentropfen",
+    "gold": [
+     [
+      "F55.8",
+      "Schädlicher Gebrauch von nichtabhängigkeitserzeugenden Substanzen: Sonstige Substanzen"
+     ]
+    ],
+    "filtered_rank": 3,
+    "shared_rank": 26,
+    "shared_top10": [
+     [
+      "228379002",
+      "SNOMED CT",
+      "Raucht Drogen mit einer Pfeife"
+     ],
+     [
+      "21558008",
+      "SNOMED CT",
+      "Geblähte Nasenlöcher"
+     ],
+     [
+      "95239003",
+      "SNOMED CT",
+      "Rhinitis medicamentosa"
+     ],
+     [
+      "228493008",
+      "SNOMED CT",
+      "Ex-Snuff-Benutzer"
+     ],
+     [
+      "232209000",
+      "SNOMED CT",
+      "Nasenobstruktion"
+     ],
+     [
+      "F55",
+      "ICD-10-GM",
+      "Schädlicher Gebrauch von nichtabhängigkeitserzeugenden Substanzen"
+     ],
+     [
+      "228377000",
+      "SNOMED CT",
+      "Raucht Drogen"
+     ],
+     [
+      "283604006",
+      "SNOMED CT",
+      "Nadelstichverletzung der Nase"
+     ],
+     [
+      "70340006",
+      "SNOMED CT",
+      "Schädlicher Gebrauch von flüchtigen Inhalationsmitteln"
+     ],
+     [
+      "827090008",
+      "SNOMED CT",
+      "Übelriechender Ausfluss aus der Nase"
+     ]
+    ]
+   },
+   {
+    "qid": "loo-001182",
+    "query": "Adenokarzinom des Collum uteri",
+    "gold": [
+     [
+      "C53.9",
+      "Bösartige Neubildung: Cervix uteri, nicht näher bezeichnet"
+     ]
+    ],
+    "filtered_rank": 3,
+    "shared_rank": 21,
+    "shared_top10": [
+     [
+      "254887002",
+      "SNOMED CT",
+      "Adenokarzinom der Cervix uteri"
+     ],
+     [
+      "764847000",
+      "SNOMED CT",
+      "Adenosarkom der Cervix uteri"
+     ],
+     [
+      "123842006",
+      "SNOMED CT",
+      "Endozervixadenokarzinom"
+     ],
+     [
+      "208041000119100",
+      "SNOMED CT",
+      "Primäres Endozervixadenokarzinom"
+     ],
+     [
+      "254890008",
+      "SNOMED CT",
+      "Adenocarcinoma in situ der Cervix uteri"
+     ],
+     [
+      "1254689008",
+      "SNOMED CT",
+      "Metastatisches adenoidzystisches Karzinom der Cervix uteri"
+     ],
+     [
+      "447760009",
+      "SNOMED CT",
+      "Adenocarcinoma in situ der Endozervix"
+     ],
+     [
+      "763064007",
+      "SNOMED CT",
+      "Adenoides zystisches Karzinom der Cervix uteri"
+     ],
+     [
+      "93779009",
+      "SNOMED CT",
+      "Primäre bösartige Neubildung der Endozervix"
+     ],
+     [
+      "285432005",
+      "SNOMED CT",
+      "Zervixkarzinom"
+     ]
+    ]
+   },
+   {
+    "qid": "loo-001207",
+    "query": "Adenokarzinom des Unterbauches",
+    "gold": [
+     [
+      "C76.2",
+      "Bösartige Neubildung ungenau bezeichneter Lokalisationen: Abdomen"
+     ]
+    ],
+    "filtered_rank": 1,
+    "shared_rank": 14,
+    "shared_top10": [
+     [
+      "423746001",
+      "SNOMED CT",
+      "Beckenadenokarzinom"
+     ],
+     [
+      "188366002",
+      "SNOMED CT",
+      "Bösartige Neubildung des Abdomens"
+     ],
+     [
+      "304545002",
+      "SNOMED CT",
+      "Ileumadenokarzinom"
+     ],
+     [
+      "447886005",
+      "SNOMED CT",
+      "Adenokarzinom des Anorektums"
+     ],
+     [
+      "724536000",
+      "SNOMED CT",
+      "Primäres Adenokarzinom des Ileums"
+     ],
+     [
+      "424440001",
+      "SNOMED CT",
+      "Adenokarzinom des Dünndarms"
+     ],
+     [
+      "255110003",
+      "SNOMED CT",
+      "Harnblasenadenokarzinom"
+     ],
+     [
+      "836274002",
+      "SNOMED CT",
+      "Karzinomatose des Peritoneums"
+     ],
+     [
+      "408647009",
+      "SNOMED CT",
+      "Adenokarzinom des Magens"
+     ],
+     [
+      "309245001",
+      "SNOMED CT",
+      "Uterusadenokarzinom"
+     ]
+    ]
+   }
+  ],
+  "count": 445
+ }
+}

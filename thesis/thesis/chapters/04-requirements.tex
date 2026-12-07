@@ -1,0 +1,129 @@
+
+\chapter{Requirements and Research Questions}
+\label{ch:requirements}
+
+This thesis is not purely theoretical, but instead investigates open scientific questions inside an environment where a new search system is developed alongside it.
+The developed search system is connected to the ``Zentraler Terminologieserver'', the central terminology server of the German health system, which \gls{bfarm} operates together with gematik.\footnote{\url{https://terminologien.bfarm.de} (accessed 19~October~2026).}
+The central terminology server is the reference source for the coding systems, value sets and mappings in Germany.\footnote{\gls{bfarm} describes the server as a ``verlässliche Referenzquelle'' (\emph{Single Source of Truth}) for coded data, see \url{https://www.bfarm.de/DE/Kodiersysteme/Services/Terminologieserver/Terminologieserver-Gesundheitswesen/_artikel.html} (accessed 19~October~2026).}
+The found outcomes of this thesis therefore directly improve the search results for every user of the server.
+The architecture of the newly built search system and the scientific questions are developed hand in hand, and both are bound by technical constraints and the available infrastructure.
+Those constraints determine which systems, solutions and approaches are viable options.
+The results of this thesis are therefore not only theoretical: they can be measured on a real system, and they are used to directly improve the quality of its search results.
+Making those search results measurable in the first place is itself a hard problem, and a large part of this thesis is dedicated to it.
+
+\section{Requirements and Constraints}
+\label{sec:requirements}
+
+The overall search system is developed in collaboration with \gls{fokus} and gematik, Germany's national digital health agency, and its requirements were agreed with experts from both.
+This section describes the requirements for the search system, such that later architectural decisions are grounded.
+
+\subsection{Functional Requirements}
+\label{subsec:functional-requirements}
+
+The search system should be able to support different use cases.
+Users of the terminology server may look up concepts to code a clinical case.
+The search system can also be leveraged to map different value sets of different terminologies.
+For example the search query should be able to be a free-text input, where the searched concept can be described loosely in everyday words or by their related synonyms.
+No technical expertise should be needed to find the correct concept.
+For such a query, the system should return a ranked list of candidate concepts, and not only a single answer, as the order of those candidates is what is later measured.
+Furthermore, the system should be able to generalize across languages.
+The search query should be therefore able to hold English words, that still return the correct concepts in the German language.
+
+\subsection{Non-Functional Requirements}
+\label{subsec:nonfunctional-requirements}
+
+A given search should be able to finish as fast as possible, such that it does not interrupt the workflow.
+For example, while a clinician enters free-text documentation, suitable codes could be suggested in the background, and those suggestions are only useful if they appear while the user is still typing or shortly afterwards.
+The results should be returned, ideally within a couple of hundred milliseconds and at most within a second, such that the flow of thought of a user stays uninterrupted.
+The search latency should not be closely bound to the corpus size itself.
+A doubled corpus size must not result in a doubled search latency.
+Furthermore, the index must stay small enough to serve on the available infrastructure and the serving stack should be simple enough to run and maintain.
+The system needs to be reproducible and must be deployable on a \gls{gpu}-scarce infrastructure, where a CPU-only fallback should still be viable.
+The costs of running the system should also stay manageable under load, given the hardware infrastructure that is available.
+The system must also stay independent of any third-party provider, therefore hosted inference providers are not chosen here, and every model has to be able to run on the own infrastructure.
+Also, the search corpus should be easy to expand.
+Furthermore, the embedding model itself should be easy to exchange, such that future models that fit into the same hardware constraints can be plugged in without changing the architecture, and only the index has to be rebuilt.
+Last but not least, the proposed architecture, should be expandable, such that all advantages within the general approaches of the retrieval spectrum (\cref{fig:retrieval-spectrum}) can be included later into this architecture as well.
+
+\section{Scoping the Retrieval Approach}
+\label{sec:scoping}
+
+The architecture of the search system needs to support both crossing the semantic gap, as this example shows: ``Bluthochdruck'' $\rightarrow$ I10 ``Essentielle (primäre) Hypertonie'', and also the language gap, such as a German or English query against an official, often Latin, term: ``back pain'' $\rightarrow$ ``Rückenschmerzen'', M54.
+The architecture should support that intrinsically, such that further languages and further phrasings do not have to be added by hand, one by one.
+Both the classical lexical search (e.g.\ \gls{bm25}) and the sparse approach (e.g.\ \gls{splade}) are ruled out by this requirement.
+The sparse approach for example expands inside the lexical vocabulary, and can therefore reach synonyms, but it stays bound to that vocabulary and cannot cross the language gap.
+
+The re-ranking approach is the most capable approach, but does not satisfy the latency requirement, as its search latency scales linearly with the corpus size itself.
+
+This leaves both the dense and the late-interaction approaches as viable candidates.
+The late-interaction approach in comparison to the dense approach increases the index size by roughly the average number of tokens per document.
+It also needs a more complex serving stack, and is still less common in production systems than the single-vector dense approach.
+In return, the late-interaction approach diminishes the information loss that the dense approach suffers, when a whole document is compressed into one single embedding vector.
+The concepts of this thesis are titles of only a few words, and the queries are short as well, so only little detail is lost in that compression step here anyway.
+This thesis chooses therefore the dense approach as the lightest approach that satisfies all requirements.
+
+To keep this thesis focused, the dense approach is evaluated in isolation.
+The chosen search architecture is not expected to surpass the classical lexical approach on every kind of query right away, but rather investigate the advantages of a new \gls{ir} approach.
+The recall metric is the most interesting one for this architecture, as this determines the quality of possible searches that any later stage could still achieve.
+Any misses from the dense approach cannot be recovered from afterward.
+
+\section{The Resulting Search System Architecture}
+\label{sec:search-system}
+
+A prebuilt and ordered index allows a system in the first place, to be able to search the whole corpus in a time faster than $O(n)$ in comparison to the corpus size.
+For the dense approach, this means precomputing all embeddings of the concepts and sorting those vectors, such that they can be searched in $O(\log n)$ time via an \gls{ann} search.
+This induced split is pictured in \cref{fig:system-architecture-portrait}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.62\textheight,keepaspectratio]{system-architecture-portrait}
+\caption[The search system architecture]{The search system architecture: the offline
+index build~(1) and the online query path~(2a--2d)}
+\label{fig:system-architecture-portrait}
+\end{figure}
+
+At build time, the whole corpus is preprocessed and built into the Lucene index during the offline index build step~(1).
+After the services are deployed, a user can query the search system~(2a--2d).
+Since \glspl{gpu} are relatively scarce and expensive, the services are split up into microservices, that reflect which parts of the search system need \gls{gpu}-accelerated computing.
+Searching the Lucene index itself is CPU-bound, and is therefore deployed without a \gls{gpu}.
+Each query needs to be embedded during the search process to compare it against the precomputed Lucene index.
+This is done via the gpu-service.
+Those microservices are deployed in fundamentally different fashions, and are linked through infrastructure specifically written to host services that require \gls{gpu}-accelerated computing in an on-demand fashion.
+Since the offline Lucene index build and the online search query embedding need to be computed in the same way, a shared core library is used, to guarantee that.
+Furthermore, special care is taken to track and compare the versions of the artifacts that are expected in the deployment.
+A reranking stage is also part of the architecture, but it is deliberately not evaluated in this thesis.
+
+\section{Hardware and Feasible Model Sizes}
+\label{sec:model-sizes}
+
+At \gls{fokus}, this thesis work, can leverage the compute power of 16 NVIDIA GTX~1080~Ti \glspl{gpu}.\footnote{Larger \glspl{gpu} are available at the institute, but they are not usable for the deployment of this system, nor are they available for an automated, test-driven approach such as a CI/CD pipeline.}
+Each of which has 11\,GiB of VRAM.
+This limits the choices of the available models.
+
+The model E5-Mistral~\autocite{wang2024e5mistral} for example uses a decoder-based architecture and has 7B parameters, an order of magnitude more than the encoder-based models used here.
+For the same reason of its size, Qwen3-Embedding-8B is excluded as well.
+Unquantized (FP16), this model needs 14\,GiB of available VRAM to run, which simply does not fit.\footnote{Quantization does not resolve this either: an INT8 version of the weights would fit numerically, but the common quantised-inference tooling requires a compute capability of at least 7.0, while the GTX~1080~Ti reports 6.1.}
+The presented search system cannot be deployed with \glspl{gpu} that fulfil those requirements.
+
+The selected models are encoder-based and all fit into a range of 0.3B to 0.6B parameters,\footnote{The encoder models compared in this thesis hold roughly 0.28B (BioLORD-2023-M~\autocite{remy2024biolord}), 0.56B (multilingual-e5-large-instruct~\autocite{wang2024e5multilingual}) and 0.57B (Arctic Embed L v2.0~\autocite{merrick2024arctic}) parameters; see \cref{subsec:models-under-comparison}.} which are all easily runnable by the \glspl{gpu} above.
+The actual bound is therefore not a certain parameter range, but the 11\,GiB of VRAM per \gls{gpu}.
+This thesis assumes that strong embedding models will continue to be released within this bound, such that newer models can be swapped into the existing system (\cref{subsec:nonfunctional-requirements}).
+The concrete models and the reasoning behind their selection are described in \chapref{ch:methodology}.
+
+\section{Research Questions}
+\label{sec:research-questions}
+
+Given those limitations, this thesis evaluates the quality of the search results via dense \gls{ir} vs the Lucene \gls{bm25} baseline.
+Specifically, this thesis examines if the general claims of semantic search hold for the specialized medical domain as well.
+
+\begin{enumerate}
+    \item How do three state-of-the-art retrieval models compare against each other, and how do they compare against the \gls{bm25} baseline?
+          Three different training philosophies are compared directly: \gls{arctic} (general strong retrieval capability), \gls{biolord} (medical knowledge), \glsxtrshort{e5instruct} (instruction-tuned retrieval).
+          The comparison focuses mostly on the recall, as it bounds what a later stage could still achieve.
+    \item How well does dense retrieval bridge the semantic gap (synonyms / everyday language vs official term) and the language gap (a query in English vs the official German term)?
+          Where does it fail?
+    \item Is a single model able to serve unified search across different coding systems (e.g.\ \gls{icd10gm}, \gls{ops}, \gls{snomedct}), or do the results vary significantly by system?
+
+\end{enumerate}
+
+The benchmark that makes those questions measurable is built in \chapref{ch:methodology}, and the questions themselves are discussed in \chapref{ch:results}.

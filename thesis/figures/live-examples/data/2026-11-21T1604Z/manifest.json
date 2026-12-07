@@ -1,0 +1,23 @@
+{
+ "taken": "2026-11-21T16:04:18Z",
+ "state": {
+  "namespace": "prod",
+  "index": "dbbaef96",
+  "documents": 711406,
+  "languages": {
+   "de": 222864,
+   "en": 488542
+  },
+  "build_timestamp": "2026-11-10T15:50:32Z",
+  "builder": "89f8bd36",
+  "core_lib": "a7f3b7ec",
+  "search_service": "c23592c6",
+  "frontend": "b7664569",
+  "build_id": "b7664569-89f8bd36",
+  "v": "10ynm7"
+ },
+ "sha256": {
+  "examples.json": "2ccf50c9d58623981c27450adfbc493b6c2aafd6b3254eeb89162e025f267c5e"
+ },
+ "v_expands_to": "b7664569-89f8bd36|2026-11-10T15:50:32Z"
+}

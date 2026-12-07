@@ -1,0 +1,48 @@
+{
+  "corpus": 1545,
+  "primary_split": "synonym",
+  "queries": {
+    "lookup": 0,
+    "synonym": 1399
+  },
+  "rel_per_query": {
+    "lookup": 0.0,
+    "synonym": 1.0
+  },
+  "exact_title_dropped": {
+    "lookup": 0,
+    "synonym": 0
+  },
+  "ancestor_mapped": {
+    "lookup": 0,
+    "synonym": 0
+  },
+  "dropped_no_target": {
+    "lookup": 0,
+    "synonym": 0
+  },
+  "overlap_hist": {
+    "lookup": {},
+    "synonym": {
+      "0.0 (no lexical overlap)": 609,
+      "[0.5,1)": 378,
+      "(0,0.5)": 402,
+      "1.0 (full overlap)": 10
+    }
+  },
+  "codes_covered": {
+    "lookup": 0,
+    "synonym": 442
+  },
+  "shared_query_strings": 0,
+  "terminology_version": "3.2",
+  "terminology_version_evidence": {
+    "method": "every corpus code and title matched the published release",
+    "package": "bfarm.terminologien.icdo3/2019.0.0",
+    "code_system": "https://terminologien.bfarm.de/fhir/CodeSystem/icdo-translation",
+    "release_version": "3.2",
+    "concepts_in_release": 1622,
+    "corpus_documents": 1545,
+    "normalisation": "NFC, non-breaking spaces folded, whitespace runs collapsed"
+  }
+}

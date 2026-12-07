@@ -1,0 +1,53 @@
+{
+  "corpus": 39195,
+  "primary_split": "lookup",
+  "queries": {
+    "lookup": 48298,
+    "synonym": 938
+  },
+  "rel_per_query": {
+    "lookup": 1.0,
+    "synonym": 1.485
+  },
+  "exact_title_dropped": {
+    "lookup": 241,
+    "synonym": 0
+  },
+  "ancestor_mapped": {
+    "lookup": 0,
+    "synonym": 0
+  },
+  "dropped_no_target": {
+    "lookup": 0,
+    "synonym": 0
+  },
+  "overlap_hist": {
+    "lookup": {
+      "[0.5,1)": 38107,
+      "1.0 (full overlap)": 4412,
+      "(0,0.5)": 5013,
+      "0.0 (no lexical overlap)": 766
+    },
+    "synonym": {
+      "(0,0.5)": 290,
+      "0.0 (no lexical overlap)": 467,
+      "[0.5,1)": 179,
+      "1.0 (full overlap)": 2
+    }
+  },
+  "codes_covered": {
+    "lookup": 28875,
+    "synonym": 1209
+  },
+  "shared_query_strings": 88,
+  "terminology_version": "2026",
+  "terminology_version_evidence": {
+    "method": "every corpus code and title matched the published release",
+    "package": "bfarm.terminologien.ops/2026.0.0",
+    "code_system": "http://fhir.de/CodeSystem/bfarm/ops",
+    "release_version": "2026",
+    "concepts_in_release": 39270,
+    "corpus_documents": 39195,
+    "normalisation": "NFC, non-breaking spaces folded, whitespace runs collapsed"
+  }
+}

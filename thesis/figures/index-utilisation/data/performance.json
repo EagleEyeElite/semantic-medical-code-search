@@ -1,0 +1,223 @@
+{
+  "available": true,
+  "schema": 1,
+  "machine": {
+    "host": "gpu-node-1",
+    "slurm_job": "14421",
+    "cpus_allocated": 64,
+    "gpus_allocated": 8,
+    "gpu_names": null
+  },
+  "wall_seconds": 6606.4,
+  "phases": [
+    {
+      "phase": "java: FHIR packages -> CSV",
+      "seconds": 17.9,
+      "mean_cpu_cores": 3.56,
+      "mean_gpu_percent": 0.0,
+      "peak_rss_gib": 4.14,
+      "peak_io_mb_per_s": 76.4
+    },
+    {
+      "phase": "install terminology snapshot",
+      "seconds": 7.4,
+      "mean_cpu_cores": 1.27,
+      "mean_gpu_percent": 0.0,
+      "peak_rss_gib": 4.52,
+      "peak_io_mb_per_s": 32.4
+    },
+    {
+      "phase": "read java CSVs",
+      "seconds": 2.8,
+      "mean_cpu_cores": 1.42,
+      "mean_gpu_percent": 0.0,
+      "peak_rss_gib": 4.96,
+      "peak_io_mb_per_s": 41.3
+    },
+    {
+      "phase": "render templated",
+      "seconds": 16.3,
+      "mean_cpu_cores": 1.25,
+      "mean_gpu_percent": 0.0,
+      "peak_rss_gib": 3.56,
+      "peak_io_mb_per_s": 0.0
+    },
+    {
+      "phase": "render label",
+      "seconds": 14.6,
+      "mean_cpu_cores": 1.21,
+      "mean_gpu_percent": 0.0,
+      "peak_rss_gib": 3.65,
+      "peak_io_mb_per_s": 0.0
+    },
+    {
+      "phase": "embed: FremyCompany-BioLORD-2023-M",
+      "seconds": 664.4,
+      "mean_cpu_cores": 11.46,
+      "mean_gpu_percent": 47.3,
+      "peak_rss_gib": 20.14,
+      "peak_io_mb_per_s": 0.2
+    },
+    {
+      "phase": "embed FremyCompany-BioLORD-2023-M/templated",
+      "seconds": 270.1,
+      "mean_cpu_cores": 11.42,
+      "mean_gpu_percent": 57.8,
+      "peak_rss_gib": 14.83,
+      "peak_io_mb_per_s": 0.0
+    },
+    {
+      "phase": "embed FremyCompany-BioLORD-2023-M/bare",
+      "seconds": 194.0,
+      "mean_cpu_cores": 11.43,
+      "mean_gpu_percent": 36.7,
+      "peak_rss_gib": 17.47,
+      "peak_io_mb_per_s": 0.0
+    },
+    {
+      "phase": "embed FremyCompany-BioLORD-2023-M/label",
+      "seconds": 199.2,
+      "mean_cpu_cores": 11.63,
+      "mean_gpu_percent": 43.8,
+      "peak_rss_gib": 20.14,
+      "peak_io_mb_per_s": 0.0
+    },
+    {
+      "phase": "embed: intfloat-multilingual-e5-large-instruct",
+      "seconds": 1487.1,
+      "mean_cpu_cores": 10.45,
+      "mean_gpu_percent": 88.0,
+      "peak_rss_gib": 28.38,
+      "peak_io_mb_per_s": 0.0
+    },
+    {
+      "phase": "embed intfloat-multilingual-e5-large-instruct/templated",
+      "seconds": 734.5,
+      "mean_cpu_cores": 9.8,
+      "mean_gpu_percent": 90.8,
+      "peak_rss_gib": 23.42,
+      "peak_io_mb_per_s": 0.0
+    },
+    {
+      "phase": "embed intfloat-multilingual-e5-large-instruct/bare",
+      "seconds": 351.6,
+      "mean_cpu_cores": 11.22,
+      "mean_gpu_percent": 83.3,
+      "peak_rss_gib": 25.84,
+      "peak_io_mb_per_s": 0.0
+    },
+    {
+      "phase": "embed intfloat-multilingual-e5-large-instruct/label",
+      "seconds": 400.2,
+      "mean_cpu_cores": 10.98,
+      "mean_gpu_percent": 87.0,
+      "peak_rss_gib": 28.38,
+      "peak_io_mb_per_s": 0.0
+    },
+    {
+      "phase": "embed: Snowflake-snowflake-arctic-embed-l-v2.0",
+      "seconds": 1246.0,
+      "mean_cpu_cores": 10.71,
+      "mean_gpu_percent": 84.8,
+      "peak_rss_gib": 38.51,
+      "peak_io_mb_per_s": 0.0
+    },
+    {
+      "phase": "embed Snowflake-snowflake-arctic-embed-l-v2.0/templated",
+      "seconds": 618.8,
+      "mean_cpu_cores": 10.02,
+      "mean_gpu_percent": 89.7,
+      "peak_rss_gib": 31.51,
+      "peak_io_mb_per_s": 0.0
+    },
+    {
+      "phase": "embed Snowflake-snowflake-arctic-embed-l-v2.0/bare",
+      "seconds": 289.1,
+      "mean_cpu_cores": 11.64,
+      "mean_gpu_percent": 77.7,
+      "peak_rss_gib": 35.02,
+      "peak_io_mb_per_s": 0.0
+    },
+    {
+      "phase": "embed Snowflake-snowflake-arctic-embed-l-v2.0/label",
+      "seconds": 337.3,
+      "mean_cpu_cores": 11.23,
+      "mean_gpu_percent": 82.3,
+      "peak_rss_gib": 38.51,
+      "peak_io_mb_per_s": 0.0
+    },
+    {
+      "phase": "write embedded CSVs",
+      "seconds": 85.1,
+      "mean_cpu_cores": 1.24,
+      "mean_gpu_percent": 0.0,
+      "peak_rss_gib": 63.99,
+      "peak_io_mb_per_s": 1047.6
+    },
+    {
+      "phase": "lucene: build index",
+      "seconds": 1816.7,
+      "mean_cpu_cores": 27.66,
+      "mean_gpu_percent": 0.0,
+      "peak_rss_gib": 87.11,
+      "peak_io_mb_per_s": 803.2
+    },
+    {
+      "phase": "tar + gzip the index",
+      "seconds": 225.3,
+      "mean_cpu_cores": 18.8,
+      "mean_gpu_percent": 0.0,
+      "peak_rss_gib": 84.28,
+      "peak_io_mb_per_s": 347.3
+    }
+  ],
+  "unattributed_seconds": 0.0,
+  "totals": {
+    "mean_cpu_cores": 13.83,
+    "mean_gpu_percent": 40.5,
+    "peak_rss_gib": 87.11,
+    "peak_io_mb_per_s": 148956.5
+  },
+  "delivered": {
+    "gpu_seconds": 21423.1,
+    "gpu_seconds_allocated": 52851.1,
+    "gpu_percent_of_allocation": 40.5,
+    "core_seconds": 91399.1,
+    "core_seconds_allocated": 422808.8,
+    "core_percent_of_allocation": 21.6
+  },
+  "top_cpu_consumers": [
+    {
+      "command": "python",
+      "core_seconds": 85671.2
+    },
+    {
+      "command": "pigz",
+      "core_seconds": 4097.4
+    },
+    {
+      "command": "nvidia-smi",
+      "core_seconds": 1577.9
+    },
+    {
+      "command": "python3",
+      "core_seconds": 26.7
+    },
+    {
+      "command": "rm",
+      "core_seconds": 6.5
+    },
+    {
+      "command": "fuse-overlayfs",
+      "core_seconds": 3.9
+    },
+    {
+      "command": "buildctl",
+      "core_seconds": 1.3
+    },
+    {
+      "command": "slurmstepd",
+      "core_seconds": 0.6
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "created_at": "2026-09-23T15:00:21Z",
+  "formula": "overlap = |A(query) ∩ A(title)| / |A(query)|, A = analysed token set",
+  "target_rule": "maximum over the titles of all relevant documents of the query",
+  "axes": {
+    "bm25_lucene": {
+      "retriever": "bm25_lucene",
+      "field": "text_processed",
+      "analyzer": "GermanMedicalAnalyzer",
+      "fingerprint": "37bd2e3b9e4f3c462c9092aa0ee602592dd35ffa07a1225ab05e41bff7a755d3"
+    },
+    "ngram": {
+      "retriever": "ngram",
+      "field": "text_tokenized",
+      "analyzer": "PrefixAnalyzer(5, 10)",
+      "fingerprint": "92577135f383994ca8aebecb28c64a73684da7d8f43d2e04d8062637e27ddda2"
+    }
+  },
+  "core_lib": {
+    "commit": "20317fd274ad971ca64fa1731ad1ebc29b61f707",
+    "version": "0.2.5",
+    "lucene_version": "10.2.2",
+    "java_version": "21.0.9",
+    "resources_sha256": "d46f300c9d89a7f1c607b4a4925ac117b0d58b6ea2e33451e6dde5188db5c95f"
+  },
+  "analyze_cli_commit": "c16146f24f2cd58f94725b6d19edceed7fa68e75",
+  "dataset": {
+    "name": "icd10who-de",
+    "version": "2026.08.31-12752a1e",
+    "content_sha256": "e2cafa4a556b51ee5ca36981169df63aaacd9a0856ab3dab6ad195579c616173"
+  },
+  "file": {
+    "name": "20317fd274ad971ca64fa1731ad1ebc29b61f707.jsonl",
+    "sha256": "369c7a6bb129bb5b3785796e7572d97987a907b404110f33c310ea9fd5417d0a"
+  },
+  "queries": 91754,
+  "query_without_tokens": {
+    "bm25_lucene": 0,
+    "ngram": 0
+  },
+  "hist": {
+    "bm25_lucene": {
+      "lookup": {
+        "0.0 (no lexical overlap)": 43218,
+        "(0,0.5)": 16131,
+        "[0.5,1)": 20649,
+        "1.0 (full overlap)": 2687
+      },
+      "synonym": {
+        "0.0 (no lexical overlap)": 4408,
+        "(0,0.5)": 2097,
+        "[0.5,1)": 2488,
+        "1.0 (full overlap)": 76
+      }
+    },
+    "ngram": {
+      "lookup": {
+        "0.0 (no lexical overlap)": 33079,
+        "(0,0.5)": 23784,
+        "[0.5,1)": 22672,
+        "1.0 (full overlap)": 3150
+      },
+      "synonym": {
+        "0.0 (no lexical overlap)": 3495,
+        "(0,0.5)": 2981,
+        "[0.5,1)": 2518,
+        "1.0 (full overlap)": 75
+      }
+    }
+  }
+}

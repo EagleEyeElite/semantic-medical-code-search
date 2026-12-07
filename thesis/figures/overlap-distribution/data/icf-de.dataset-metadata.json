@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "version": "2026.11.04-fb2b29a1",
+  "name": "icf-de",
+  "code_system": "http://hl7.org/fhir/sid/icf",
+  "terminology_version": "2005",
+  "corpus_documents": 1424,
+  "content_sha256": "136bbc305678973d72734686085e0d3691d128eaefc703132fe2c9bd5befe99e"
+}

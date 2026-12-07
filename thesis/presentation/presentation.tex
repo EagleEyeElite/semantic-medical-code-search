@@ -1,0 +1,309 @@
+\documentclass{tubslides}
+
+\renewcommand\tubtitlewidth{24.1336cm}
+\title{Semantic Search for German Medical Terminology:\\A Zero-Shot Benchmark}
+\author{Conrad Klaus}%
+\tubinfo{Conrad Klaus | ODS | Master’s Thesis: Final Presentation | 1 December 2026}
+\renewcommand\tubpagename{Page}
+\renewcommand\tubimagename{Placeholder: image}
+\tubpartners{\tublogo{1.45cm}{assets/partners/fraunhofer-fokus-logo.pdf}%
+  \hspace{1.4cm}\tublogo{0.95cm}{assets/partners/gematik-logo.pdf}}
+
+\definecolor{retrEfive}{HTML}{1BAF7A}
+\definecolor{retrArctic}{HTML}{EB6834}
+\definecolor{retrBiolord}{HTML}{6250D6}
+\newcommand{\markEfive}{\tikz[baseline=-0.6ex]\fill[retrEfive] (0,0.384em)--(0.384em,0)--(0,-0.384em)--(-0.384em,0)--cycle;}
+\newcommand{\markArctic}{\tikz[baseline=-0.6ex]\fill[retrArctic] (0,0.4em)--(0.38em,-0.248em)--(-0.38em,-0.248em)--cycle;}
+\newcommand{\markBiolord}{\tikz[baseline=-0.6ex]\fill[retrBiolord] (0,0) circle (0.32em);}
+\definecolor{retrBMword}{HTML}{9A9A9A}
+\newcommand{\markBMword}{\tikz[baseline=-0.6ex]\draw[retrBMword, line width=2.6pt, dash pattern=on 3.5pt off 2pt] (0,0)--(0.9em,0);}
+\newcommand{\markBMgram}{\tikz[baseline=-0.6ex]\draw[black, line width=2.6pt] (0,0)--(0.9em,0);}
+\newcommand{\keynum}[1]{{\color{tubred}\fontsize{32bp}{36bp}\selectfont #1}}
+\newcommand{\code}[1]{\textbf{#1}}
+\newcommand{\hit}[1]{{\setlength\fboxsep{0pt}\colorbox{tubred!15}{\vrule width 0pt height 1.02em depth 0.38em #1}}}
+\newcommand{\gram}[1]{{\ttfamily\footnotesize #1}}
+\newcommand{\hitg}[1]{\hit{\gram{#1}}}
+\usetikzlibrary{angles, quotes, arrows.meta, calc}
+\definecolor{vsink}{HTML}{000000}
+\definecolor{vsmuted}{HTML}{737373}
+\definecolor{creditgray}{HTML}{9A9A9A}%
+\definecolor{vsaxis}{HTML}{BDBDBD}
+
+\begin{document}
+
+\TitleSlide[photo=assets/photos/stethoscope-laptop.jpg, phototop=.2913, photobottom=.1313,
+  credit={Photo: Negative Space / StockSnap (CC0)}, creditcolor=creditgray]
+
+\begin{frame}{Motivation: Finding the Right Concept}
+  \begin{minipage}[t]{0.72\textwidth}
+    \begin{itemize}
+      \item Clinicians code in their own words:\\
+        Bluthochdruck $\rightarrow$ \code{I10}\ \ Essentielle (primäre) Hypertonie
+      \item Mapping across terminologies and languages
+      \item Deployed for the Zentraler Terminologieserver (FOKUS, gematik)
+      \item The thesis measures and evaluates the deployed system
+      \item Fair comparison: BM25 as strong as possible (words and 3-grams)
+      \item Full details in the thesis
+    \end{itemize}
+  \end{minipage}
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north east, inner sep=0] (photo) at ([xshift=-1.592cm, yshift=-4.75cm]current page.north east)
+      {\includegraphics[width=10.5cm]{assets/photos/stethoscope-keyboard.jpg}};
+    \node[anchor=south east, inner sep=0, text=creditgray, font=\fontsize{8bp}{9bp}\selectfont]
+      at ([xshift=-0.2cm, yshift=0.2cm]photo.south east) {Photo: rawpixel (CC0)};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Lexical vs.\ Dense Search}
+  \begin{minipage}[t]{0.43\textwidth}
+    \textbf{Lexical} (BM25)
+    \begin{itemize}
+      \item Matches substrings (keywords)
+    \end{itemize}
+    \vspace{0.9cm}
+    \textbf{Query}\\[0.15cm]
+    \hit{Schmerzen} im \hit{Rücken}
+    \vspace{0.6cm}
+
+    \textbf{Returned concept} (\code{M54})\\[0.15cm]
+    \hit{Rücken}\kern1.5pt\hit{schmerzen}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.54\textwidth}
+    \textbf{Dense} (embedding models)
+    \begin{itemize}
+      \item Compares the angle between embedding vectors
+    \end{itemize}
+    \vspace{0.9cm}%
+    \centering\input{assets/figures/vector-space.tex}
+  \end{minipage}
+\end{frame}
+
+\begin{frame}{A New Benchmark to Measure Retrieval Quality}
+  \begin{itemize}
+    \item Built from expert-written structure (no LLM-generated queries)
+    \item 7 terminologies: ICD-10-GM, OPS, ICD-O-3, ICF, Orphanet, SNOMED CT, LOINC
+    \item 20 splits: German, English and cross-lingual
+    \item \textbf{lookup}: everyday terms from the alphabetical indexes (Alpha-ID, OPS alphabet)\\
+      e.g.\ Heuschnupfen $\rightarrow$ \code{J30.1}\ \ Allergische Rhinopathie durch Pollen
+    \item \textbf{synonym}: medical synonyms (inclusion rubrics, SNOMED CT, LOINC)\\
+      e.g.\ Basedow-Krankheit [Morbus Basedow] $\rightarrow$ \code{E05.0}\ \ Hyperthyreose mit diffuser Struma
+    \item 1.17 million query-concept pairs in total
+  \end{itemize}
+  \begin{tikzpicture}[remember picture, overlay]
+    \coordinate (m) at ([xshift=-4.592cm, yshift=9.5cm]current page.south east);
+    \foreach \from/\to/\shade in {180/120/12, 120/60/20, 60/0/30}
+      \draw[line width=0.55cm, black!\shade] ([shift={(\from:2.7cm)}]m) arc[start angle=\from, end angle=\to, radius=2.7cm];
+    \foreach \t in {0,15,...,180}
+      \draw[black!20, line width=1.2pt] ([shift={(\t:2.05cm)}]m) -- ([shift={(\t:2.3cm)}]m);
+    \draw[black!40, line width=3pt, line cap=round] (m) -- ([shift={(35:2.2cm)}]m);
+    \fill[black!40] (m) circle[radius=0.22cm];
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Research Questions}
+  \begin{enumerate}
+    \item How do lexical and dense search compare?
+    \item Do they bridge the semantic gap and the language gap? Where do they fail?
+    \setbeamercolor{enumerate item}{fg=creditgray}
+    \item \textcolor{creditgray}{Can one model serve all coding systems together?}
+  \end{enumerate}
+  \vspace{1.0cm}
+  {\color{creditgray}\fontsize{24bp}{28bp}\selectfont Non-Functional Requirements\par}
+  \vspace{0.3cm}
+  \begin{itemize}\color{creditgray}\setbeamercolor{itemize item}{fg=creditgray}
+    \item Latency: a few hundred milliseconds
+    \item Deployable on constrained hardware
+    \item Corpus and models easy to extend and exchange
+  \end{itemize}
+  \begin{tikzpicture}[remember picture, overlay, q/.style={inner sep=0, text=black!20, anchor=south}]
+    \coordinate (pivot) at ([xshift=-4.4cm, yshift=9.3cm]current page.south east);
+    \foreach \a/\size in {24/95, -24/95, 0/125}
+      \node[q, rotate=\a, font=\fontsize{\size bp}{\size bp}\selectfont]
+        at ($(pivot)+(90+\a:2.7cm)$) {?};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{RQ1: Compared Retrievers}
+  Zero-shot, measured through the deployed search service
+  \vspace{0.6cm}
+
+  \begin{minipage}[t]{0.43\textwidth}
+    \textbf{Lexical} (BM25)
+    \begin{itemize}
+      \item[{\makebox[\labelwidth][l]{\markBMword}}] \hspace{0.2cm}Words (\hitg{herz})
+      \item[{\makebox[\labelwidth][l]{\markBMgram}}] \hspace{0.2cm}3-grams (\hitg{\_he} \hitg{her} \hitg{erz} \hitg{rz\_})
+    \end{itemize}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.54\textwidth}
+    \textbf{Dense} (embedding models)
+    \begin{itemize}
+      \item[\markEfive\hspace{0.25cm}] multilingual-e5-large-instruct
+        \begin{itemize}
+          \item Instruction-tuned, 0.56B parameters
+        \end{itemize}
+      \item[\markArctic\hspace{0.25cm}] Arctic Embed L v2.0
+        \begin{itemize}
+          \item General retrieval, 0.57B parameters
+        \end{itemize}
+      \item[\markBiolord\hspace{0.25cm}] BioLORD-2023-M
+        \begin{itemize}
+          \item Medical knowledge, 0.28B parameters
+        \end{itemize}
+    \end{itemize}
+  \end{minipage}
+\end{frame}
+
+\begin{frame}{RQ1: Lexical vs.\ Dense}
+  \begin{imagetext*}[21cm]{\begin{minipage}[c][11.3711cm][t]{21cm}
+      \includegraphics[width=21cm]{assets/figures/ndcg-all-splits.pdf}\vspace*{-2cm}
+    \end{minipage}}
+    \begin{itemize}
+      \item \mbox{\markBiolord\ BioLORD} wins 15 of 20 splits (the smallest model, but medical knowledge)
+      \item \mbox{\markArctic\ Arctic} and \mbox{\markEfive\ e5} are close, Arctic slightly ahead
+      \item \mbox{\tikz[baseline=-0.6ex]\fill[retrBMword] (-0.3em,-0.3em) rectangle (0.3em,0.3em);\ BM25 words} is last on all 20 splits%
+    \end{itemize}
+  \end{imagetext*}
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south east, text=vsmuted, font=\footnotesize]
+      at ([xshift=-1.2cm, yshift=3.4cm]current page.south east) {nDCG: Normalized Discounted Cumulative Gain};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{RQ2: Semantic and Language Gap}
+  \begin{itemize}
+    \item RQ1: one summarised number per split
+    \item Where does dense win, and where does BM25?
+    \item RQ2: a closer look, query by query
+  \end{itemize}
+  \begin{tikzpicture}[remember picture, overlay]
+    \coordinate (lens) at ([xshift=-8.4cm, yshift=11.2cm]current page.south east);
+    \foreach \dy/\len in {0.75/2.0, 0.25/2.5, -0.25/2.3, -0.75/1.5}
+      \draw[black!20, line width=0.2cm, line cap=round] ([shift={(-1.15,\dy)}]lens) -- ++(\len,0);
+    \draw[black!20, line width=0.4cm] (lens) circle[radius=1.9cm];
+    \draw[black!20, line width=0.75cm, line cap=round] ([shift={(-45:2.2cm)}]lens) -- ([shift={(-45:4.3cm)}]lens);
+  \end{tikzpicture}
+\end{frame}
+
+\newcommand{\Ntitles}{16905}
+\newcommand{\idfof}[1]{(ln(1 + (\Ntitles - #1 + 0.5) / (#1 + 0.5)))}
+\newcommand{\idfge}{\idfof{1949}}
+\newcommand{\idfgeh}{\idfof{71}}
+\newcommand{\idfehi}{\idfof{42}}
+\newcommand{\idfhir}{\idfof{197}}
+\newcommand{\idfirn}{\idfof{138}}
+\newcommand{\idfrno}{\idfof{291}}
+\newcommand{\idfnod}{\idfof{31}}
+\newcommand{\idfode}{\idfof{1096}}
+\newcommand{\idfdem}{\idfof{133}}
+\newcommand{\idfem}{\idfof{313}}
+\newcommand{\idfshared}{\idfhir+\idfirn+\idfrno+\idfnod+\idfode+\idfdem+\idfem}
+\newcommand{\idfquery}{\idfge+\idfgeh+\idfehi+\idfshared}
+\begin{frame}{RQ2: Lexical Overlap of Query and Title}
+  \textbf{The following plots use this overlap as their x-axis}\\
+  Benchmark example (both texts split into 3-grams)
+  \vspace{0.3cm}
+
+  \makebox[\textwidth][l]{%
+  \begin{tabular}[c]{@{}l@{\hspace{0.3cm}}l@{\hspace{0.5cm}}l@{}}
+    \textbf{Query} & Gehirnödem & \gram{\_ge} \gram{geh} \gram{ehi} \hitg{hir} \hitg{irn} \hitg{rno} \hitg{nod} \hitg{ode} \hitg{dem} \hitg{em\_} \\[0.2cm]
+    \textbf{Title} & Hirnödem & \phantom{\gram{\_ge} \gram{geh}} \gram{\_hi} \hitg{hir} \hitg{irn} \hitg{rno} \hitg{nod} \hitg{ode} \hitg{dem} \hitg{em\_} \\
+  \end{tabular}\hspace{1cm}%
+  \(\displaystyle \text{overlap} = \frac{\text{shared 3-grams}}{\text{query 3-grams}} = \frac{\text{7}}{\text{10}} =\)~%
+  \tikz[remember picture, baseline=(pct.base)]\node[inner sep=1pt] (pct) {\textbf{70\,\%}};}
+  \vspace{0.6cm}
+
+  \vspace{0.4cm}%
+
+  \tikz[remember picture, baseline=(hist.south)]\node[inner sep=0pt] (hist)
+    {\includegraphics[width=0.47\textwidth]{assets/figures/overlap-icd10gm-lookup.pdf}};
+  \begin{tikzpicture}[remember picture, overlay]
+    \coordinate (bx) at ($(hist.south west)!0.6834!(hist.south east)$);
+    \coordinate (by) at ($(hist.south west)!0.3617!(hist.north west)$);
+    \coordinate (bar) at (bx |- by);
+    \draw[-{Stealth[length=9pt, width=7pt]}, vsmuted, line width=1.4pt, dash pattern=on 5pt off 4pt, line cap=round]
+      ($(pct.south)+(0,-0.35)$) to[out=-90, in=90, looseness=1.1] ($(bar)+(0,0.12)$);
+  \end{tikzpicture}
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south east, text=vsmuted, font=\footnotesize]
+      at ([xshift=-1.2cm, yshift=3.4cm]current page.south east)
+      {\begin{tabular}{@{}r@{}}The thesis weights each 3-gram by its IDF (Inverse Document Frequency,\\
+       over all 16,905 ICD-10-GM titles; rare 3-grams count more): here \fpeval{round(100 * (\idfshared) / (\idfquery), 1)}\,\%\end{tabular}};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{RQ2: The Semantic Gap}
+  \begin{imagetext}[19.5cm]{assets/figures/hits-icd10gm-lookup.pdf}
+    \begin{itemize}
+      \item Queries with no word in common with the title (ICD-10-GM)
+      \item \mbox{\markBiolord\ BioLORD}: 40\,\% in the top 10, BM25: 0\,\% by construction
+      \item Still hard: sibling codes that differ by one word, bare codes (``I20.0'')
+    \end{itemize}
+  \end{imagetext}
+\end{frame}
+
+\begin{frame}{RQ2: The Language Gap}
+  \begin{imagetext}[19.5cm]{assets/figures/hits-crosslingual.pdf}
+    \begin{itemize}
+      \item English query, German SNOMED CT title
+      \item \mbox{\markBiolord\ BioLORD} is strongest in most cases, most clearly at low overlap
+    \end{itemize}
+  \end{imagetext}
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south east, text=vsmuted, font=\footnotesize]
+      at ([xshift=-1.2cm, yshift=3.4cm]current page.south east)
+      {\begin{tabular}{@{}r@{}}Caveat: BioLORD saw SNOMED CT\\
+       translations in training, yet leads\\ by as much on ICD-10-GM\end{tabular}};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Conclusion}
+  \begin{itemize}
+    \item Dense search closes the semantic and the language gap, BM25 cannot
+    \item Medical knowledge beats general retrieval strength
+    \setbeamercolor{itemize item}{fg=creditgray}
+    \item \textcolor{creditgray}{One model can serve all coding systems, with filters}
+  \end{itemize}
+  \vspace{0.6cm}
+  Future work: fine-tuning on the benchmark, real user queries
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[black!20, line width=0.7cm, line cap=round, line join=round]
+      ([xshift=-9.8cm, yshift=10.4cm]current page.south east) -- ++(1.5cm,-1.6cm) -- ++(3.2cm,3.8cm);
+  \end{tikzpicture}
+\end{frame}
+
+\newcommand{\demourl}{https://qr.conrad-klaus.de/xxxxxxxxxxxxxxxxxxxxxx}
+\begin{frame}{Thank You! Questions?}
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north, inner sep=0, align=center] at
+      ([xshift=16.93335cm, yshift=-5.0cm]current page.north west) {%
+        \href{\demourl}{\includegraphics[width=6.5cm]{assets/figures/qr-code-rounded.pdf}}\\[0.6cm]
+        \href{\demourl}{\color{blue!55!black}\ttfamily qr.conrad-klaus.de/xxxxxxxxxxxxxxxxxxxxxx}};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{RQ3: One Model for All Coding Systems?}
+  \begin{imagetext}[19.5cm]{assets/figures/shared-search.pdf}
+    \begin{itemize}
+      \item Searching ICD-10-GM and SNOMED CT together
+      \item The dense models lose 26--38\,\% of their ICD-10-GM top-10 hits
+      \item Why: SNOMED CT is about 7$\times$ larger (more concepts compete)
+      \item One model works for all systems
+      \item But keep the filter by coding system
+    \end{itemize}
+  \end{imagetext}
+\end{frame}
+
+\newcommand{\credurl}[1]{\href{https://#1}{\color{blue!55!black}\ttfamily #1}}
+\begin{frame}{Image Credits}
+  \begin{itemize}
+    \item Slide 1: ``Stethoscope Medical'' by Negative Space, StockSnap (CC0)\\
+      \credurl{stocksnap.io/photo/stethoscope-medical-9M1HWW2JFV}
+    \item Slide 2: Stethoscope on a laptop keyboard, rawpixel (CC0)\\
+      \credurl{www.rawpixel.com/image/5948405/free-public-domain-cc0-photo}
+    \item All figures and diagrams: own work
+  \end{itemize}
+\end{frame}
+
+\end{document}

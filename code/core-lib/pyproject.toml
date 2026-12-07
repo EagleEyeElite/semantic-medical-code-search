@@ -1,0 +1,56 @@
+[project]
+name = "core-lib"
+version = "0.2.9"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2",
+    "numpy>=2",
+    "JPype1>=1",
+    "sentence-transformers>=3.5.0",
+    "transformers>=4.47.0",
+    "sentencepiece>=0.2.0",
+    "protobuf>=4.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14",
+    "pytest>=9",
+    "pytest-cov>=6",
+    "mypy>=1",
+    "bandit>=1",
+    "cyclonedx-bom>=7",
+    "notebook>=7",
+]
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    # Use CUDA wheels by default, fall back to PyPI on macOS
+    { index = "pytorch", marker = "sys_platform != 'darwin'" },
+]
+
+# Linter configuration
+[tool.ruff.lint]
+extend-select = ["E", "W", "I", "N", "UP", "B", "C4", "SIM"]
+
+# Mypy configuration
+[tool.mypy]
+strict = true
+
+# Static Application Security Testing (SAST)
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
+severity = "high"
+confidence = "high"
+
+# Test with coverage configuration
+[tool.pytest.ini_options]
+addopts = "--strict-markers --cov=src --cov-report=term-missing"
+pythonpath = ["src"]
+[tool.coverage.run]
+omit = ["tests/*"]

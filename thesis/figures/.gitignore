@@ -1,0 +1,17 @@
+# uv-managed virtual environment
+.venv/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Large model checkpoints (e.g. the original distilbert.pt). Never commit these —
+# the figure is reproduced from Hugging Face instead. See attention-heatmap/README.
+*.pt
+
+# NOTE: generated outputs (out.svg, out.pdf, ...) are intentionally NOT ignored.
+# Each artifact's exported file is committed next to the code that produces it.
+
+# The thesis font copied from TeX Live for the mermaid.ink container
+# (src/mermaid_to_pdf/install_fonts.py). Rebuilt on demand, never committed.
+src/mermaid_to_pdf/fonts/

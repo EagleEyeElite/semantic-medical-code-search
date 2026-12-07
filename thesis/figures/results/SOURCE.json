@@ -1,0 +1,13 @@
+{
+  "what": "the reported benchmark run: results.jsonl (one row per dataset, split and retriever) and its manifest.json",
+  "run": "idbbaef96-b39b15768-sc23592c6-r6301c102",
+  "release": "v0.2.11 pins (index dbbaef96, search c23592c6, rerank 6301c102), benchmark 39b15768 (adds the shared search); deployed on prod since 2026-11-18",
+  "pipeline": "642906 (stage; sweep job 1767494, SLURM 14657 on gpu-node-1)",
+  "fetched": "2026-11-21",
+  "fetched_with": "the run's published results package (results.jsonl); manifest.json from the sweep job's artifacts",
+  "retrievers": "e5 = e5_large_label_exact~e5_instruct, Arctic = arctic_bare_exact~arctic_query, BioLORD = biolord_bare_exact (the console's pipelines, frontend src/lib/pipelines.ts)",
+  "sha256": {
+    "results.jsonl": "c144358d1fc35f9852f182d76c56d75fc190cd9ffce3b6fb044f5efa2dec3fc5",
+    "manifest.json": "855e572bccaf6e5eb75879d2b2e28e54e176637d10211f8ed9e98247282e078a"
+  }
+}

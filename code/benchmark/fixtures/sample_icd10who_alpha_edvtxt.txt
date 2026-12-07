@@ -1,0 +1,6 @@
+0|86498|1||||Abnorm - s. Art der Krankheit
+1|90016|1|A00.0|||Cholera durch Vibrio cholerae O:1, Biovar cholerae
+1|30919|0|A00.0|||Klassische Cholera
+1|90017|1|A00.1|||Cholera durch Vibrio cholerae O:1, Biovar eltor
+1|64010|1|A01.0|||Typhus abdominalis
+2|64099|1|A01.0|||Gastroenteritis durch Salmonella typhi

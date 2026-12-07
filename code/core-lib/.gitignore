@@ -1,0 +1,15 @@
+.idea
+.venv
+/.coverage
+/sbom.json
+
+# Python build artifacts
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+dist/
+build/
+*.so
+*.egg

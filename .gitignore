@@ -1,0 +1,8 @@
+.DS_Store
+.venv/
+__pycache__/
+out/
+target/
+result
+result-*
+.direnv/

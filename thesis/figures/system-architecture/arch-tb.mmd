@@ -1,0 +1,62 @@
+%%{init: {"fontFamily": "TeX Gyre Pagella", "themeVariables": {"fontFamily": "TeX Gyre Pagella", "primaryTextColor": "#000000", "secondaryTextColor": "#000000", "tertiaryTextColor": "#000000", "textColor": "#000000", "titleColor": "#000000", "nodeTextColor": "#000000", "fontSize": "24px", "lineColor": "#000000", "edgeLabelBackground": "#ffffff", "clusterBkg": "#f2f7fe", "clusterBorder": "#86b6ef"}, "flowchart": {"nodeSpacing": 50, "rankSpacing": 50, "padding": 10, "wrappingWidth": 400, "subGraphTitleMargin": {"top": 4, "bottom": 18}}}}%%
+%% Colours from src/thesis_style (Mermaid cannot import it; keep in sync by hand):
+%% text + lines INK #000000; repo boxes #f2f7fe (BLUE_PALE at 30 %) with BLUE_LIGHT #86b6ef;
+%% components BLUE_PALE #cde2fb with BLUE_DARK #1c5cab; data stores BLUE_LIGHT #86b6ef with BLUE_DARK;
+%% core-lib white with INK #000000 dashed (the shared library, set apart from the blues).
+flowchart TB
+    FHIR[("FHIR Packages")]
+
+    subgraph IndexBuilder["lucene‑index‑builder"]
+        direction TB
+        Processor["Load FHIR packages<br/>→ Extract CodeSystems<br/>→ Generate embeddings<br/>→ Build index"]
+        CoreLib1["core-lib<br/>(Embedding & Index Building)"]
+        Processor -.- CoreLib1
+    end
+
+    Q1["User<br/>Search Request"]
+
+    LuceneDB[("Lucene Index")]
+
+    subgraph Backend["search-service"]
+        API["GET /semantic-search"]
+        CoreLib3["core-lib<br/>(Index Querying)"]
+        API -.- CoreLib3
+    end
+
+    subgraph Embed["gpu-service"]
+        EmbedAPI["GET /embed"]
+        RerankAPI["GET /rerank"]
+        CoreLib2["core-lib<br/>(Embedding & Reranking)"]
+        EmbedAPI -.- CoreLib2
+        RerankAPI -.- CoreLib2
+    end
+
+    subgraph ModelRegistry["model-registry"]
+        RegistryModule["Model Storage<br/>& Versioning"]
+    end
+
+    subgraph Deployment["deployment"]
+        DeployModule["Version pinning"]
+    end
+
+    FHIR --> IndexBuilder
+
+    %% Main workflow - Index building
+    IndexBuilder -->|"&nbsp;1.&nbsp;Build&nbsp;index&nbsp;"| LuceneDB
+
+    %% Query-time interactions
+    Q1 -->|"&nbsp;2a.&nbsp;Search&nbsp;request&nbsp;"| Backend
+    LuceneDB -->|"&nbsp;2c.&nbsp;KNN&nbsp;search&nbsp;results&nbsp;"| Backend
+    Backend -->|"&nbsp;2b.&nbsp;Request&nbsp;query&nbsp;vector&nbsp;"| EmbedAPI
+    Backend -->|"&nbsp;2d.&nbsp;Rerank&nbsp;results&nbsp;"| RerankAPI
+
+    %% Styling: three kinds only -- component, shared library, data
+    classDef component fill:#cde2fb,stroke:#1c5cab,stroke-width:1.5px,color:#000000
+    classDef coreLib fill:#ffffff,stroke:#000000,stroke-width:1.5px,stroke-dasharray: 5 5,color:#000000
+    classDef data fill:#86b6ef,stroke:#1c5cab,stroke-width:1.5px,color:#000000
+
+    class FHIR,LuceneDB data
+    class Processor,RegistryModule,DeployModule,API,EmbedAPI,RerankAPI,Q1 component
+    class CoreLib1,CoreLib2,CoreLib3 coreLib
+    %% The four -.- links to core-lib (links 0-3, in source order) take the dash of the core-lib frame
+    linkStyle 0,1,2,3 stroke:#000000,stroke-width:1.5px,stroke-dasharray:5 5

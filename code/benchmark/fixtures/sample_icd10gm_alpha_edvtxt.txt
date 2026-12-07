@@ -1,0 +1,17 @@
+1|100001|X|I20.0|||| Crescendo-Angina pectoris
+1|100002|X|I20.0|||| Instabile Herzkranzgefäßerkrankung
+1|100003|X|I20.0|||| Verschlechterte Angina pectoris
+1|100004|X|I20.1|||| Vasospastische Angina
+1|100005|X|I20.8|||| Belastungsabhängige Brustenge
+1|100006|X|I20.9|||| Herzenge
+1|100007|X|I20.9|||| Brustenge bei Anstrengung
+1|100008|X|I20.9|||| Angina pectoris ohne nähere Angabe
+1|100009|X|E11.9|||| Zuckerkrankheit Typ 2
+1|100010|X|E11.9|||| Nicht insulinpflichtiger Altersdiabetes
+1|100011|X|S72.0|||| Oberschenkelhalsbruch links
+1|100012|X|S72.0|||| Gebrochener Schenkelhals
+1|100013|X|S72.0†|||| Femurhalsfraktur bei Osteoporose
+5|100014|X|||I20.8!|| Sonstige näher bezeichnete Form der Angina pectoris
+0|100015|X|||||| siehe Angina pectoris
+1|100016|X|Z99.9|||| Diagnose ohne passenden Korpuskode
+2|100017|X|E11.9|G63.2*||| Diabetische Polyneuropathie

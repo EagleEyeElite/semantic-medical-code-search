@@ -1,0 +1,20 @@
+
+\section{Research Questions}
+\label{sec:research-questions}
+
+\begin{enumerate}
+    \item How do modern embedding models with different training
+    philosophies---general retrieval (Arctic Embed), medical domain knowledge
+    (BioLORD), and instruction-tuned retrieval (E5-instruct)---compare on
+    German medical terminology retrieval, and how do they compare to BM25?
+    (Hits@$k$, MRR@$k$, nDCG@$k$)
+
+    \item How well does dense retrieval bridge the \emph{semantic gap}
+    (synonyms and everyday language against official medical terminology)
+    and the \emph{language gap} (German queries against English-origin codes)?
+    Where does it fail?
+
+    \item Can a single model effectively serve unified search across multiple
+    coding systems (e.g.\ ICD-10-GM, OPS, SNOMED~CT), or do results vary
+    significantly by coding system?
+\end{enumerate}

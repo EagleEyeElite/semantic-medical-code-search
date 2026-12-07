@@ -1,0 +1,129 @@
+
+\section{State of the Art}
+\label{sec:state-of-the-art}
+
+\paragraph{From architecture innovation to training recipe.}
+The development of text embedding models follows a clear trajectory from
+architectural innovation towards training recipe optimisation, with
+each generation building on the same encoder-only Transformer backbone.
+The Transformer~\citep{vaswani2017attention} introduced self-attention as an
+alternative to recurrence.
+BERT~\citep{devlin2019bert} adapted the encoder half for language understanding
+via masked language modelling (MLM) and next-sentence prediction (NSP), becoming
+the first model to demonstrate that pre-training followed by fine-tuning
+outperforms task-specific architectures.
+RoBERTa~\citep{liu2019roberta} kept the \emph{same} architecture but improved
+the training recipe---removing NSP, using dynamic masking, and training on more
+data with larger batches---demonstrating that \emph{how} a model is trained matters
+at least as much as its architecture.
+XLM-RoBERTa~\citep{conneau2020xlmr} applied the RoBERTa recipe to 2.5\,TB of
+CommonCrawl data in 100~languages with a 250\,000-token SentencePiece vocabulary,
+establishing the de facto backbone for multilingual embedding models.
+
+On this shared foundation, Sentence-BERT~\citep{reimers2019sentence} introduced
+siamese fine-tuning to produce fixed-size sentence embeddings, enabling efficient
+dense retrieval via cosine similarity over pre-computed vectors
+(Figure~\ref{fig:sbert-architecture}).
+From there, different training recipes produce models with different
+strengths---same backbone, different capabilities:
+\begin{itemize}
+  \item Multilingual E5~\citep{wang2024e5multilingual} adds
+    contrastive pre-training on 270~million curated text pairs with InfoNCE loss,
+    plus asymmetric \texttt{query:}/\texttt{passage:} prefixes.
+    Same architecture as SBERT, yet BEIR nDCG@10 improves from ${\sim}$44 (SBERT)
+    to 50.0 (E5-large)---purely from the training recipe.
+    The \emph{instruct} variant accepts a task description prepended to the query
+    (e.g.\ \emph{``Given a medical concept, retrieve the matching FHIR code''}),
+    gaining a further 2--3 points on retrieval benchmarks at no additional cost.
+  \item Arctic Embed~L~v2.0~\citep{merrick2024arctic} uses RetroMAE---a masked
+    autoencoder pre-training step that forces the \texttt{[CLS]} token to
+    compress entire sentence meaning---followed by large-scale contrastive
+    training and Matryoshka Representation Learning (MRL) for truncatable
+    output dimensions.
+    It achieves the strongest general-purpose retrieval scores at the
+    ${\sim}$560\,M parameter scale without any medical domain knowledge.
+  \item BioLORD-2023-M~\citep{remy2024biolord} takes a different path: instead
+    of large-scale web-pair training, it trains on UMLS concept names paired
+    with LLM-generated clinical definitions, then applies cross-lingual
+    knowledge distillation to transfer an English medical teacher model's
+    knowledge into a multilingual student.
+    At 110\,M parameters, it is significantly smaller but carries medical
+    domain knowledge.
+  \item SapBERT trains with Multi-Similarity loss on UMLS
+    synonym pairs, pulling all surface forms of the same medical concept together.
+    Its multilingual extension, SapBERT-XLMR, combines
+    multilingual capability with medical domain knowledge---but without
+    large-scale retrieval pre-training.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includesvg[width=0.42\textwidth]{pictures/sbert-architecture}
+\caption{The SBERT bi-encoder architecture at inference~\citep{reimers2019sentence}.
+Each sentence is encoded independently; similarity is computed via cosine similarity
+over the pooled embeddings.}
+\label{fig:sbert-architecture}
+\end{figure}
+
+\paragraph{Model selection.}
+This thesis evaluates three models that represent different branches of the
+training innovation tree:
+Arctic Embed (best general retrieval---does scale beat domain knowledge?),
+E5-instruct (instruction tuning---does a task description help for medical search?),
+and BioLORD (medical pre-training---does domain knowledge beat general retrieval?).
+Decoder-based alternatives such as
+E5-Mistral (7~billion parameters) are ruled
+out: at ${\sim}$14\,GB for inference alone, the model exceeds the available
+12\,GB GPUs; inference is 10--20$\times$ slower; and the model is not
+truly multilingual.
+
+\paragraph{Other architectures.}
+GTE/mGTE introduces architectural changes
+(RoPE, GLU) worth ${\sim}$1--2 points on benchmarks.
+Its MIRACL German results are instructive: dense-only retrieval scores 56.6
+nDCG@10 versus 71.0 for sparse and 71.3 for hybrid (dense+sparse)---a gap of
+14.7~points that exposes a general weakness of dense retrieval for German
+compound words and motivates keeping BM25 as a baseline.
+T5-based embedding models (Sentence-T5, GTR)~offer no advantage at the same
+parameter count as BERT-based encoders; their strength emerges only above
+1~billion parameters, which exceeds the hardware constraints of this thesis.
+E5-large (330\,M) matches GTR-XXL (4.8\,B) on BEIR, confirming that
+training recipe dominates architecture at moderate scale.
+
+\paragraph{Training objectives for dense retrieval.}
+The choice of loss function has a large impact on embedding quality.
+Ngo et al.~\citep{ngo2022semantic} trained Triplet-BERT on (anchor, positive,
+negative) triples mined from SNOMED~CT synonyms, using a margin-based loss.
+InfoNCE treats all other mini-batch examples as negatives and
+scales naturally with batch size.
+Multi-Similarity loss weights pairs by informativeness
+via online hard mining, focusing gradient updates on the most informative
+positive and negative pairs within each batch.
+
+\paragraph{German medical language models.}
+medBERT.de~\citep{bressem2023medbert} was pre-trained on 4.7~million German medical
+documents and achieves state-of-the-art on German medical NLP benchmarks.
+BioGottBERT applied continual pre-training of GottBERT on German biomedical text.
+
+\paragraph{Semantic search for medical coding systems and ontologies.}
+The most directly comparable prior work is by Ngo et al.~\citep{ngo2022semantic}, who
+applied Triplet-BERT to English SNOMED~CT.
+Their model outperforms BM25 by a large
+margin on concept retrieval, but crucially, un-fine-tuned BERT embeddings do
+\emph{not} outperform BM25---contrastive fine-tuning on domain-specific synonym
+pairs is essential.
+Critically, they generated both training and evaluation data entirely from
+SNOMED~CT's own synonym structure, without manual annotation---an approach this
+thesis adapts for German medical classification systems.
+A scoping review on SNOMED~CT in language models~\citep{chang2024snomed}
+noted that semantic search via dense retrieval over clinical terminologies remains
+underexplored.
+
+\paragraph{Evaluation.}
+The BEIR benchmark~\citep{thakur2021beir} standardised zero-shot IR evaluation
+across diverse domains by collecting 18~existing datasets into a common format
+(corpus, queries, relevance judgements) and established BM25 as a strong
+baseline that many dense models struggle to beat in out-of-distribution settings.
+Standard metrics include nDCG@$k$, MRR@$k$, Hits@$k$, and Recall@$k$.
+This thesis adopts the BEIR data format and these metrics for all retrieval
+experiments.

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "version": "2026.11.04-fb2b29a1",
+  "name": "icd10gm-de",
+  "code_system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+  "terminology_version": "2026",
+  "corpus_documents": 16905,
+  "content_sha256": "0ba0db4a7bf67730c8411b7f035e45693ed398906ae6d2109e120683d267a37e"
+}

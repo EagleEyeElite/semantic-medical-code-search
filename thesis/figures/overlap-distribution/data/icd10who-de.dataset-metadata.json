@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "version": "2026.08.31-12752a1e",
+  "name": "icd10who-de",
+  "code_system": "http://hl7.org/fhir/sid/icd-10",
+  "terminology_version": null,
+  "corpus_documents": 15855,
+  "content_sha256": "cdd33124975185f82b15cb9a20e4da913a5c910bd30e343e0726a2cfe0ade7d0"
+}

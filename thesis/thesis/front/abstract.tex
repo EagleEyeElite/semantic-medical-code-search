@@ -1,0 +1,43 @@
+\clearpage
+\chapter*{Abstract}
+
+Standardized coding systems are used in the medical field to document diagnoses and procedures in a consistent way.
+For searching a code, a traditional keyword-matching algorithm (e.g.\ BM25) is usually used.
+Finding the right code is hard in practice, since it requires knowledge of the right technical terms.
+When the coding system is queried in another language or the correct technical term is not known, the search often fails.
+This is also a challenge when mapping coding systems across languages.
+This often results in incorrect or missed codes being documented.
+To date, to our knowledge, there is no public benchmark to evaluate the search of German terminologies by meaning.
+This thesis uses a dense neural retrieval method to bridge this gap for German medical terminology.
+A reusable evaluation benchmark for German medical code retrieval is created in the established BEIR format.
+In addition, a zero-shot comparison of state-of-the-art embedding models from different categories (general-purpose retrieval, medical-domain, and instruction-tuned) against a lexical BM25 baseline is published.
+The medical domain-specific BioLORD-2023-M model performs best on 15 out of 20 dataset splits.
+Although it is the smallest, it is able to close the language and semantic gaps remarkably well.
+A single model can be used to serve all coding systems.
+It is able to search all concepts within 150\,ms.
+This is the first benchmark and evaluation of dense retrieval over the German FHIR classification system.
+
+\clearpage
+\begin{otherlanguage}{ngerman}
+\chapter*{Kurzfassung}
+
+Im medizinischen Kontext werden standardisierte Klassifikationssysteme verwendet, um Diagnosen und Prozeduren einheitlich zu dokumentieren.
+Üblicherweise wird für die Codesuche ein klassisches Suchverfahren benutzt, das auf Schlagwörtern basiert (z.B.\ BM25).
+Den richtigen Code zu finden, ist in der Praxis schwierig, wenn die exakten technischen Ausdrücke nicht geläufig sind oder z.B.\ sprachübergreifend gesucht wird.
+Auch das Zusammenführen von Kodiersystemen in verschiedenen Sprachen wird dadurch erschwert.
+In der Praxis werden z.B.\ Diagnosen oft mit falschen oder gar keinen Codes dokumentiert.
+Bislang gibt es nach unserem Kenntnisstand keinen öffentlichen Benchmark, um die semantische Suche (also durch Beschreiben des Gesuchten) in deutschsprachigen Terminologien zu evaluieren.
+Diese Arbeit vergleicht verschiedene neuronale Dense-Retrieval-Verfahren und stellt ein Verfahren vor, um diese Lücke für die deutschsprachige medizinische Terminologie zu schließen.
+Es wird ein wiederverwendbarer Evaluationsbenchmark erstellt, um State-of-the-Art-Modelle miteinander vergleichen zu können.
+Dieser Benchmark wird im etablierten BEIR-Format veröffentlicht.
+Drei Modelle aus verschiedenen Kategorien (allgemeines Retrieval, medizinische Domäne, Instruction-Tuning) werden miteinander sowie gegen die klassische Schlagwortsuche (BM25) als Baseline verglichen.
+Das medizinische, domänenspezifische BioLORD-2023-M-Modell schneidet auf 15 von 20 Teildatensätzen am besten ab.
+Es ist das kleinste Modell, und schließt trotzdem die sprachliche und die semantische Lücke bemerkenswert gut.
+Ein einzelnes Modell kann alle Kodiersysteme bedienen.
+Es durchsucht alle Konzepte innerhalb von 150\,ms.
+Es handelt sich um den ersten Benchmark und die erste Evaluation für das deutsche Klassifikationssystem mit dichtem Retrieval.
+
+\end{otherlanguage}
+
+\clearpage
+\lhead{}

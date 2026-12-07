@@ -1,0 +1,123 @@
+
+\chapter{Related Work}
+\label{ch:related-work}
+
+Prior work already used embedding retrieval for medical-code lookup and compared general-purpose off-the-shelf embedders against domain-specific ones.
+In some setups, prior work found cases in which general-purpose embedders are able to beat domain-specific embedders~\autocite{alickovic2026rag, klotzman2024embedding}.
+Whether this also holds for German medical terminology is one of the questions this thesis examines.
+That prior work, however, either targets a different task, such as classification or normalization, or it has not released a reusable benchmark.
+This thesis therefore builds a reusable German query-to-code retrieval benchmark to compare the performance across embedders against a \gls{bm25} baseline.
+
+\section{Retrieval for Clinical Coding Systems}
+\label{sec:clinical-search}
+
+The related work discussed in this section is close to this thesis on some points, but doesn't match all criteria.
+The main points are: the task itself (fixed classification vs expandable \gls{ir}), used language and code systems, comparison of different models and against a lexical baseline, and public and reusable artifacts.
+Every work discussed below differs on at least one of those points.
+
+\textcite{ngo2022semantic} used the ontology's own synonyms to create training pairs to fine-tune a model for the English context only.
+They showed that a fine-tuned \gls{bert} model can beat \gls{bm25}.
+\textcite{klotzman2024embedding} zero-shotted general embedders against a clinical \gls{bert} (domain-specific) and found that general embedding models are able to beat the domain-specific model.
+However, they covered English ICD-10-CM only, used closed API models, and did not release a benchmark.
+\textcite{reyblanco2026taskaligned} did cover dense clinical-code retrieval, but used \gls{llm}-synthesized training data and covered primarily Spanish and did not cover German codes.
+MAP-CARE~\autocite{guillenramirez2026mapcare} also used dense retrieval to build code-to-code mappings between Swiss and German classifications, and released their framework code, but no reusable retrieval benchmark.
+
+\textcite{alickovic2026rag} also tested different embedders across \gls{bfarm} classifications, and reported that general embedders are capable of beating domain-specific models, but also did not publish a reusable retrieval benchmark.
+
+\textcite{kreuzthaler2024icd10} looked at free-text diagnoses from clinicians, that were taken over years across an Austrian hospital network (KAGes, 10 hospitals).
+They were able to accumulate roughly 20 million code–description pairs across 11,470 distinct codes.
+They used those pairs as a look-up table to close the lexical gap.
+For a new query, they searched that table for the phrase that's matching most closely.
+They showed, that a catalog-only index\footnote{Their catalog-only index was built from the official Austrian ICD-10 classification together with the ICD-10 \emph{Alphabet} (\emph{Diagnosenthesaurus}), which is the Austrian counterpart of the German Alpha-ID index.} underperforms a catalog with enriched real clinical text pairs added.
+However, they noted also, that those pairs are not expert-reviewed and are inconsistent across their index.
+This also raises concerns for a biased dataset as well.
+They compared only two medical models, medBERT.de and SapBERT-UMLS, without a general-purpose retrieval model or a lexical baseline such as \gls{bm25}.
+They also report metrics for the single predicted code only and no rank-based metrics.
+Their data also covers the Austrian ICD-10 BMSGPK version only, and does not extend to other terminologies.
+Furthermore, they released neither their data, nor their code.
+
+The work of \textcite{boehringer2024icd} focused its evaluation on ophthalmology.
+Their approach is to use a Word2Vec embedding model (that unlike transformers, doesn't incorporate context) to embed each word separately and then pool them together into one embedding vector.
+Each diagnosis is extracted from the physicians' letters, and each ICD-10 code is treated as a cluster whose central point (the centroid) is used to predict the code for a new query.
+Their thesaurus is built from the Alpha-ID catalog together with 15 years of Freiburg's own manual ICD-10 annotations, and holds 84,419 phrases for 16,132 distinct codes.
+Like Kreuzthaler et al., they therefore use the alpha codes as an index that a real clinical query is matched against.
+Their embedding space however is built from the letters of one eye clinic only, which makes it likely biased towards ophthalmology-related language.
+This also shows in their results, where the accuracy drops from 98\% at that hospital to 69\% at two other hospitals.
+Their data is also only available on request, and while their code is published, no reusable benchmark is.
+They also do not compare different models against each other and use no lexical baseline.
+
+\section{German Medical NLP and Terminology Resources}
+\label{sec:german-nlp}
+
+Models and resources for German medical \gls{nlp} exist, some of them built on \gls{bfarm} classifications such as \gls{icd10gm} or \gls{ops}, but none of them targets query-to-code retrieval.
+
+Multiple models have already been developed, that are trained specifically on the German medical context.
+One example is the BioGottBERT~\autocite{lentzen2022biogottbert} model, which uses a general German LM and adapts it to a medical domain.
+One core finding of its paper, is that general models already perform remarkably well, and domain adaptation only gave a marginal edge for their setup.
+The work of \textcite{idrissiyaghir2024comprehensive} continued the pretraining of German models on two separate streams, one built from translated English medical text and one from real German clinical text.
+Both streams proved to be reliable routes for domain adaptation and matched or exceeded clinical models that were trained from scratch.
+The work raises the idea, that medical knowledge (no matter the language), matters more than training only in the desired language used in production.
+It motivates the usage of multilingual models.
+
+The research fields, do not only focus on building different models, but also on general normalization tools and text corpora.
+\textcite{lenz2025unlocking} used \gls{bfarm} material to publish a German dataset of 518k pairs.
+However, those pairs are instruction data, that was built to fine-tune an \gls{llm} to generate a code as text, and not queries that are ranked against a corpus.
+Their evaluation therefore reports the accuracy of the generated code and no ranking metrics.
+The real-world test set of clinical written diagnoses (2,024 Mainz diagnoses) is (for privacy reasons) also withheld.
+Lenz et al.~note themselves, that their training data was built from the public catalogs alone, and that using real-world documentation data is expected to improve the results further.
+\textcite{wang2023wikimed} published WikiMed-DE-BEL, a German entity-linking benchmark with ${\sim}414$k mentions for 35k concepts, but it maps to \gls{umls}/\gls{mesh} and holds no \gls{icd10gm} concepts.
+
+BRONCO~\autocite{kittner2021bronco} built a German oncological text corpus.
+They took 200 real discharge letters from patients, and hand-marked their content to corresponding \gls{icd10gm}, \gls{ops} and ATC codes.
+Of those, 75\% are released as BRONCO150, while the remaining 25\% are kept closed as a held-out set.
+To satisfy data protection law, the released version is anonymized and its sentences are shuffled, so no document context remains.
+Its licence and usage agreement do not allow it to be redistributed as part of a public dataset, which is why this thesis does not build its benchmark upon it.
+xMEN~\autocite{borchert2025xmen}\footnote{xMEN was developed primarily at the Hasso Plattner Institute for Digital Engineering, University of Potsdam.} used that BRONCO150 dataset along some other datasets in other languages to compare approaches on different retrieval tests against \gls{icd10gm} and \gls{ops}.
+They combined a character n-gram TF-IDF approach (lexical like \gls{bm25}) with a Cross-lingual \gls{sapbert}~\autocite{liu2021xlbel} (a zero-shot dense bi-encoder retrieval approach) and re-ranked the merged candidates with a trainable cross-encoder.
+xMEN therefore used the \gls{sapbert} model alone to represent the dense retrieval approach.
+However, they did not publish a reusable benchmark to evaluate future state-of-the-art models, nor did they compare different models across different strengths, like a model with a general strong performance vs models with more medical domain knowledge.
+Furthermore, xMEN used the relatively small BRONCO150 text corpus as expert-annotated real clinical mentions.
+However, this dataset holds only a relatively small selection of codes, namely those found in discharge letters of cancer patients.
+
+\section{Training Signal and Benchmark Construction}
+\label{sec:benchmark-construction}
+
+Other related work, focuses on how the training signal and the benchmarks themselves are built.
+Some focused more on using structures that are inherent to the ontologies themselves, while other work focused on training or evaluating models with the usage of \gls{llm} generated data or evaluations.
+
+\textcite{gallego2025crossencoder} noted, that most approaches use only the individual concepts of a terminology, and ignore the relations between them.
+They therefore enriched their training data with the synonyms and with the hierarchical links of the knowledge base, and showed that this helps especially in zero-shot and few-shot settings.
+Their work covers the Spanish domain only.
+
+The work of ANGEL~\autocite{kim2025angel}, showed that negatives for the fine tuning process can improve the model performance.
+They collected those negatives from the model's own top-k predictions, and not from the ontology structure at all.
+
+On the other hand, other work leverages the output of \gls{llm} to improve training or evaluation.
+The paper GPL~\autocite{wang2022gpl} showed that generated queries can improve the max of \gls{ndcg}@10 +9.3 for certain \gls{beir} domains.
+The model E5-Mistral~\autocite{wang2024e5mistral}, is built upon a decoder as its base architecture (not an encoder like \gls{bert}) and has many more weights (7B in comparison to roughly 0.3B to 0.6B for the encoder models\footnote{The encoder models compared in this thesis hold roughly 0.28B (BioLORD-2023-M~\autocite{remy2024biolord}), 0.56B (multilingual-e5-large-instruct~\autocite{wang2024e5multilingual}) and 0.57B (Arctic Embed L v2.0~\autocite{merrick2024arctic}) parameters; see \cref{subsec:models-under-comparison}.}).
+This increases costs for deploying and on inference.
+Furthermore, the training data combined \gls{llm} synthesized data (\gls{gpt}-4/3.5), with 500k examples in 93 languages, with 13 public labeled datasets~\autocite{wang2024e5mistral}.
+The BioLORD-2023~\autocite{remy2024biolord} model also used some \gls{gpt}-3.5-generated training data, which were grounded in \gls{snomedct} and fused those with \gls{umls}/SNOMED \gls{kg} structures.
+This model is used as one model for the evaluated benchmark.
+Some work, focuses on generating training data, while other related work, focuses on leveraging \glspl{llm} as a judge for evaluating the results of models, that are significantly smaller in weight size.
+The core idea, is to use an \gls{llm} (e.g.\ a model with 405B model weights\footnote{Meta's Llama~3.1~405B is used here as a size reference, because its parameter count is published; commercial models such as Claude or \gls{gpt}-4 do not disclose theirs. See \url{https://ai.meta.com/blog/meta-llama-3-1/} (accessed 30~July~2026).} to evaluate a much smaller model with 0.28B weights\footnote{The size of the smallest model evaluated in this thesis.}) and to trust, that the bigger model has way more contextual awareness and can therefore be trusted well to evaluate the smaller more lightweight model.
+The LLMJudge~\autocite{rahmani2025judging} paper, used \glspl{llm} to generate relevant labels, and compared them on other datasets' system ordering.
+They concluded that those judges are suitable for ranking but noisy for per-item evaluations.
+However, \textcite{balog2025rankers} warn that \glspl{llm} judges favor \gls{llm} rankers, which expose a circular-evaluation risk.
+
+\section{Research Gap}
+\label{sec:research-gap}
+
+In total, prior work focuses on classification labels or on the normalization of resources.
+No standalone query-to-code retrieval benchmark in a standard format, such as the \gls{beir} format, has been published for the German terminologies, neither for the \gls{bfarm} classifications like \gls{icd10gm} and \gls{ops}, nor for \gls{loinc} or the German \gls{snomedct} edition.
+Some of the core learned lessons of prior work, can be applied however to evaluate the results of this thesis to put them into context.
+Prior work on classification, can't be directly used for the \gls{ir} idea of this thesis.
+
+This thesis addresses all four points mentioned earlier.
+It uses the Alpha-ID phrases as queries and builds the benchmark against the official descriptions of the concepts themselves, instead of using them as an index that a real clinical query is matched against.
+It also uses the \gls{claml} inclusion rubrics, to leverage the human-curated, hand-annotated terms for queries.
+It uses mechanical qrels and no \gls{llm} judges, to avoid the circular-evaluation risk shown in \cref{sec:benchmark-construction}.
+Those queries work across more terminologies and form a benchmark an order of magnitude larger than the BRONCO150 example.
+For the comparison, \gls{biolord}, which follows the same line of research as \gls{sapbert}~\autocite{liu2021sapbert}, is evaluated alongside other dense retrieval models and against a \gls{bm25} baseline, such that different model philosophies can be properly compared.
+Unlike the datasets discussed above, the breadth of those queries also allows for fine-tuning models to improve their performance further.
+The resulting benchmark is built in the \gls{beir} format, and the code to rebuild it is published, so that it stays reusable.

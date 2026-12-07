@@ -1,0 +1,115 @@
+# What fetch.py asks the live system. Edit freely; every fetch writes a NEW snapshot.
+#
+# [[example]]  one or more queries, each sent to each retriever (GET /api/v1/search; a
+#              ``retriever~template`` = the console's dense pipeline is sent as a POST).
+#   table      = name of the .tex file render.py writes (omit: snapshot only, no table)
+#   expected   = codes that count as a hit (omit: no rank is recorded)
+#   check_exact = also query the *_exact twin of each dense retriever and record
+#                 whether HNSW returned the same codes
+# [latency]    warm service timings, the numbers of tab:query-latency.
+
+[defaults]
+systems = ["http://fhir.de/CodeSystem/bfarm/icd-10-gm|2026"]
+# The console's pipelines (frontend src/lib/pipelines.ts DENSE_PIPELINES), as the thesis reports them.
+retrievers = ["bm25_word", "bm25_3gram_wb", "e5_large_label~e5_instruct", "arctic_bare~arctic_query", "biolord_bare"]
+limit = 10
+
+# --- tables in Ch. 6 sec:live-system-examples ---------------------------------------
+[[example]]
+id = "star"
+table = "live-star"
+queries = ["Grauer Star", "Grüner Star"]
+retrievers = ["biolord_bare"]
+limit = 4
+
+[[example]]
+id = "bruch"
+table = "live-bruch"
+queries = ["Bruch in der Leistengegend"]
+retrievers = ["bm25_3gram_wb", "arctic_bare~arctic_query", "biolord_bare"]
+limit = 3
+
+# --- further examples (snapshot only) ---------------------------------------------
+[[example]]
+id = "semantic"
+queries = ["Bluthochdruck"]
+expected = ["I10"]
+check_exact = true
+
+[[example]]
+id = "language"
+queries = ["back pain"]
+expected = ["M54"]
+check_exact = true
+
+[[example]]
+id = "code"
+queries = ["I20.0"]
+expected = ["I20.0"]
+check_exact = true
+
+[[example]]
+id = "lexical"
+queries = ["Angina pectoris"]
+expected = ["I20"]
+check_exact = true
+
+[[example]]
+id = "star-grey"
+queries = ["Grauer Star"]
+expected = ["H26.9"]
+check_exact = true
+
+[[example]]
+id = "star-green"
+queries = ["Grüner Star"]
+expected = ["H40.9"]
+check_exact = true
+
+[[example]]
+id = "bruch-femur"
+queries = ["Bruch des Oberschenkelknochens"]
+expected = ["S72"]
+check_exact = true
+
+[[example]]
+id = "bruch-hernia"
+queries = ["Bruch in der Leistengegend"]
+expected = ["K40"]
+check_exact = true
+
+[[example]]
+id = "bruch-disc"
+queries = ["Bruch der Bandscheibe"]
+expected = ["M51"]
+check_exact = true
+
+[[example]]
+id = "bruch-sentence"
+queries = ["Der Patient hat einen Bruch, der beim schweren Heben in der Leiste aufgetreten ist"]
+expected = ["K40"]
+check_exact = true
+
+[[example]]
+id = "angina-sentence"
+queries = ["Druck auf der Brust beim Treppensteigen"]
+expected = ["I20"]
+check_exact = true
+
+[[example]]
+id = "apnoe"
+queries = ["apnoe"]
+systems = ["http://fhir.de/CodeSystem/bfarm/ops|2026", "http://fhir.de/CodeSystem/bfarm/icd-10-gm|2026"]
+expected = ["G47.3"]
+check_exact = true
+
+# --- tab:query-latency ------------------------------------------------------------------
+[latency]
+table = "query-latency"
+systems = ["http://snomed.info/sct"]   # the largest single system = the worst case of filtered search
+queries = ["Bluthochdruck", "back pain", "Angina pectoris", "Grauer Star", "Bruch der Bandscheibe",
+           "Rückenschmerzen", "Schlafapnoe", "Kreuzschmerzen", "Sonnenstich", "Diabetes mellitus Typ 2"]
+reps = 3          # each query this often; 10 queries x 3 = 30 timings per retriever
+# The console's pipelines (frontend src/lib/pipelines.ts DENSE_PIPELINES), each model with its
+# query template: ``retriever~template`` is sent as a POST.
+retrievers = ["bm25_word", "bm25_3gram_wb", "e5_large_label~e5_instruct", "arctic_bare~arctic_query", "biolord_bare"]

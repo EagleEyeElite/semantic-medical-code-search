@@ -1,0 +1,181 @@
+
+\chapter{Introduction}
+\label{ch:introduction}
+
+As technology advances, problems that were inherently limited become feasible.
+Search algorithms are traditionally tackled by rigid algorithms that are rule-based systems made of a fixed set of handwritten and static rules.
+With the advances in \gls{ai}, the same problems can now be tackled with a new approach that inherently uses the context of the given task.
+In many fields, this new approach yields better results than the handcrafted rigid algorithm.
+It allows for a better adaptation and a wider range of signals used for the decision-making.
+
+Yet the new approach of using models\footnote{In this thesis, a \emph{model} is a neural network that learns its behavior from training data, instead of following handwritten rules.} to solve a problem also brings new challenges to address:
+The data that such systems learn from need to be handled with care, and it's also hard to properly compare the results from different models.
+It's easy to test a rigid algorithm.
+The behavior can be tested easily for its expected behavior.
+However, testing and evaluating the behavior of a model is more challenging when the expected behavior can include multiple, different valid solutions.
+It gets hard to rank and to compare the results.
+The same results can be evaluated differently, depending on the context, making the problem harder.
+
+In the context of medical terminology, this new approach to use models makes it possible to search by meaning (semantic-search) rather than by keyword.
+This thesis builds a benchmark that can be used to compare and evaluate the performance of different models, in the context of medical terminologies.
+
+The remainder of this chapter motivates the problem and introduces more aspects of semantic search.
+
+\section{Motivation}
+\label{sec:motivation}
+
+The traditional way to search through documents\footnote{In information retrieval, a \emph{document} is any retrievable entry of the searched collection (the \emph{corpus}), regardless of its length, e.g.\ a web page or a clinical report.} relies on an inverted index.
+The inverted index is built during preprocessing:
+Each term (a word, or in practice just a substring) points to the documents that contain it.
+Attributes like how often the term appears in a given document or the document's length, or other similar properties are also captured during preprocessing.
+
+\Gls{bm25} is the standard ranking function behind many production search systems.
+It combines those different attributes into a single relevance score.
+It favors documents in which the query terms appear often, but also normalizes for the document length so that long documents aren't simply rewarded for containing more words.
+A prominent example is Elasticsearch, a widely used production search engine built on the Apache~Lucene library, which uses \gls{bm25} as its default ranking function.\footnote{Apache~Lucene has used \gls{bm25} as its default similarity since version~6.0, and Elasticsearch, which is built on Lucene, since version~5.0. See \url{https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules-similarity.html}.}
+\gls{bm25} remains a strong and widely used baseline that neural models often struggle to surpass~\autocite{thakur2021beir}.
+
+In the end, however, \gls{bm25} relies on string matching.
+By design, it cannot match across different languages or recognize synonyms of the same word.
+This makes its behavior easy to test, but fundamentally limits its flexibility.
+It therefore cannot bridge semantic meaning.
+For example, \gls{bm25} cannot match the English query ``back pain'' with the German term ``Rückenschmerzen''.
+German compounding makes this even harder: \emph{Rückenschmerzen} gets fused into one single word.
+In contrast, English spells it as two separate words.
+The lexical \gls{bm25} approach does not pay attention to the topology of the language itself.
+
+In an effort to standardize documentation in healthcare, different and often overlapping classification systems and ontologies have emerged.\footnote{A \emph{classification system} (e.g.\ \glsxtrshort{icd10gm}, \glsxtrshort{ops}) is a hierarchical, finite list of concepts, each identified by a code, organized along fixed axes for documentation and billing. An \emph{ontology} (e.g.\ \glsxtrshort{snomedct}) additionally models concepts and their formal relations such as \emph{is-a} or \emph{finding-site}. The two are used interchangeably in everyday language but differ in expressiveness and intended use.}
+Each of those systems is a collection of concepts, for example diagnoses or procedures, and each concept is identified by a short code, such as ``I10''.
+Some of these ontologies are available in several languages, while others exist for only one.
+
+When a clinical case is documented, the documenter must know the correct technical terms for the relevant coding system.
+This often slows down finding the correct concept, so records are assigned incorrect codes or left uncoded, and users fall back to free-text entry~\autocite{fhirehr2024}.
+The limitations of \gls{bm25} also make it difficult to map overlapping coding systems onto one another~\autocite{fhirsnomed2022}.
+However, manual coding is labor-intensive and time-consuming~\autocite{icdreview2021, icdmri2024}.
+A search engine that retrieves by meaning, therefore semantic search, would help in those cases.
+
+As a clinician enters free-text documentation, suitable ICD, \gls{ops}, \gls{snomedct}, or \gls{loinc} codes could be suggested in the background~\autocite{icdmri2024}.
+Likewise, bridging between coding systems could be accelerated~\autocite{ngo2022semantic}.
+
+The same retrieval mechanism can also serve as the basis for \gls{rag}~\autocite{lewis2020rag}.
+In text generation, hallucination remains an open problem that is hard to eliminate with full certainty~\autocite{chang2024snomed}.
+When a \gls{rag} system treats a document corpus (the entire collection of documents) as its source of truth, semantic search retrieves the relevant grounding passages from that corpus, so the model can rely on them instead of hallucinating.
+This general approach extends to other domains beyond the medical context.
+
+\section{Searching by Meaning}
+\label{sec:searching-by-meaning}
+
+The introduction of the transformer architecture~\autocite{vaswani2017attention} changed the landscape for search and \gls{nlp}.
+The self-attention layer allows the model to weigh each token (the units, that a model reads, e.g.\ word fragments) against the other tokens in the context and attend to those tokens that are most relevant to the task.
+It can use that surrounding context to disambiguate a word whose meaning is context-dependent, like the word \emph{bank} for example.
+This mechanism can be used to differentiate between a riverbank versus a financial institution~\autocite{devlin2019bert}.
+
+The transformer architecture is able to learn patterns (e.g.\ semantic relationships and cross-lingual structure) from the training text itself.
+When the training recipe and the training data are handled with care, the model can pick up these patterns on its own.
+Unlike the rigid algorithm discussed earlier, this system allows the model to pick up its own pattern and rules.
+The key shift is that no human needs to write these rules in advance, allowing for a wider and more flexible set of rules that the model picks up during training.
+
+The transformer architecture was introduced to enable translation between languages.
+Therefore, to understand semantic meaning of one language and generate an output text to match the same meaning in another language.
+To use the transformer architecture for searching, only part of the transformer architecture is used and changed slightly.
+Retrieval reuses only the half that understands the input.
+When text or a whole document is fed into the embedding model (used for retrieval), it produces a high dimensional vector (e.g.\ 1024-dimensional)~\autocite{merrick2024arctic}, called the embedding vector.
+The direction of this embedding vector carries information of the implicitly learned pattern, for example the semantic meaning.
+
+The great benefit of this approach is, that words like the German term ``Rückenschmerzen'' and the English version ``back pain'' do get embedded into vectors pointing in a similar direction.
+This approach therefore allows to search beyond just string matching, but to search by meaning, therefore semantic search.
+
+This approach, however, has its own drawbacks:
+The semantic meaning is compressed into a fixed number of dimensions.
+Finer detail could be lost in this compression step.
+Especially direct searches for \gls{icd10gm} diagnosis codes like the example queries ``I20.0'' (Instabile Angina pectoris), ``E11.9'', or ``M54.99'' are expected to perform poorly, because they hold no semantic meaning to compare to.
+The earlier mentioned \gls{bm25} performs well on those examples~\autocite{ngo2022semantic}.
+
+For searching, similar to the \gls{bm25} approach, the whole document corpus gets preprocessed.
+But this time, all the documents get processed into embedding vectors.
+It turns the text of each document into a single vector, that represents the semantic meaning.
+In this thesis, one document is one concept of the medical terminology (e.g.\ represented by the concept's title).
+For searching, the user query then gets also embedded, and is compared against the precomputed embedding vectors.
+Embedding vectors of the corpus that point close to the direction of the embedding vector of the query are good matches.
+This approach is called dense retrieval.
+
+Other searching mechanisms exist as well, to search through a given document corpus.
+Those approaches are explained in more detail in \cref{subsec:spectrum}.
+This thesis focuses on dense retrieval.
+Other approaches exist, but are purposely left out as explained in \chapref{ch:requirements}.
+For example the approaches like, sparse, late-interaction or reranking, are either limited to truly search for semantic meaning or require considerably more overhead for storage and infrastructure complexity or have a runtime linear to the size of the document corpus.
+
+\section{The Problem: No Benchmark for German Medical Retrieval}
+\label{sec:the-problem}
+
+As noted earlier, a rigid algorithm (with a limited set of rules) is easy to test, because its expected behavior follows directly from the rules.
+A model, by contrast, learns its own decision rules and operates in terms of probabilities.
+
+To evaluate a model, it is more reliable to query a set of examples whose answers represent the desired behavior.
+The model is run on all of them, and a score is derived from its average behavior.
+This can be used to compare different models with each other.
+
+Often, however, several answers are valid and hard to rank definitively, because multiple answers all could arguably be correct.
+Multiple metrics are often used to take a closer look on different aspects of the desired behavior.
+The amount of examples needed to get a good overview, to properly evaluate the performance of a model, is therefore quite substantial.
+Generating those examples by hand requires expert knowledge and is very time-consuming.
+For example the manual mapping between different coding systems, remains a slow, largely hand-curated process~\autocite{fhirehr2024}.
+
+Hand annotation at this scale is not feasible.
+This thesis takes the structure of the medical terminology itself to build a benchmark.
+It uses intrinsic attributes like parent, child, or inclusive and exclusive examples to build many examples.
+Those structures this thesis leverages however, are themselves hand-crafted by domain experts.
+They are reviewed and revised with each release.
+The produced benchmark queries are therefore real, expert-written phrasings, and not synthesized ones.
+
+Benchmarks are central to evaluating a model, yet many papers introduce their own benchmark to showcase their model in a good light.
+These are often not directly comparable across papers or released models.\footnote{\textcite{muennighoff2023mteb} and \textcite{thakur2021beir} observed that models are often presented and studied in narrow settings, which makes their reported results hard to compare.}
+The \gls{beir} benchmark addresses this by introducing one benchmark to test across different domains and different \gls{ir} tasks.
+It also publishes one common format and evaluation suite, to easily compare different search approaches, or models, such results get comparable across different systems.
+``Datasets are often scattered online and are provided in various file-formats, making the evaluation of models on various datasets difficult''~\autocite[p.~5]{thakur2021beir}.
+This thesis publishes the code, that builds this benchmark in the \gls{beir} format, such to allow future evaluation to use the same tooling.\footnote{The source classifications themselves are not redistributed, but they can be downloaded free of charge by anyone, so the identical benchmark can be rebuilt.}
+This makes comparison to other work easier~\autocite{thakur2021beir}.
+
+This thesis uses the introduced benchmark to compare different models that are state-of-the-art but not necessarily trained on medical data itself.
+The models are trained on one domain (in this case a more general domain like languages in general), and evaluated on a more specialized domain (in this case the concepts of the medical terminologies).
+This compares to a child who has learned to ride a bike well and safely understands traffic rules like yielding, that is put behind a driving wheel of a car, and is graded on the road without extra driving lessons.
+In this example, taking driving lessons would compare to fine-tuning the model.
+
+Because none of the evaluated models has been trained on this benchmark or its query-code pairs, it's called a zero-shot evaluation.
+One model (\gls{biolord}) has been trained on medical ontologies in general, two other models have not been trained on medical data specifically.
+A model, that has been trained or fine-tuned on such medical ontologies is expected to learn to point embedding vectors of ``Rückenschmerzen'' and ``back pain'' in a more similar direction, than the off-the-shelf model.
+The benchmark can therefore be seen as a baseline comparison and the result could likely be improved.
+This thesis also evaluates the pros and cons, and uses the \gls{bm25} as its baseline to compare the strength and weaknesses of both approaches.
+
+To train such models further however, enough training data needs to be available in the first place.
+This benchmark is deliberately structured to be able to be split up by 80\% and 20\% to create a new training and test dataset to finetune those models further.
+For future work, this benchmark could therefore also be used to finetune and improve the evaluated models even further to exceed their baseline performance.
+
+\section{Contributions}
+\label{sec:contributions}
+
+This thesis presents, to our knowledge, the first benchmark to evaluate the performance of different state-of-the-art models over the German medical terminology systems.
+The models are compared against each other.
+The models have been purposely selected to compare different categories and compare how they perform to each other, to see their strengths and weaknesses.
+Some of those categories are used to present an outlook and assess how promising fine-tuning is likely to be.
+
+The following contributions are shown and described in the following chapters:
+\begin{itemize}[nosep]
+    \item The code to build an evaluation dataset/benchmark for the medical terminology retrieval in the \gls{beir} format, from the freely available source classifications.
+    \item A comparison of the training philosophies, that the state-of-the-art models used, and how each differs and favors different categories like coding systems, language gap and the semantic gap.
+    \item A zero-shot evaluation of three models (\glsxtrshort{arctic}~\autocite{merrick2024arctic} / \glsxtrshort{biolord}~\autocite{remy2024biolord} / \glsxtrshort{e5instruct}~\autocite{wang2024e5multilingual}) vs a \gls{bm25} baseline.
+\end{itemize}
+
+This benchmark is not used for a plain notebook experiment, but rather targets the improvement and measurement of an actual running and deployed production system.
+This new search method is deployed and monitored together with gematik, Germany's national digital health agency, and \gls{fokus}.
+
+\section{Structure of the Thesis}
+\label{sec:structure-of-the-thesis}
+
+First, this thesis explains the general architecture and training recipe used to build the state-of-the-art models.
+\chapref{ch:background} also describes how the \gls{beir} format works and how the medical coding systems are built.
+In \chapref{ch:related-work} the work of this thesis is compared with already done work and shown where this thesis differs from previously shown examples.
+In \chapref{ch:requirements} this thesis presents the existing search system it builds upon, introduces the requirements for the system that are needed, and lists the research questions that this thesis answers.
+Then in \chapref{ch:methodology} the mechanics of the benchmark are introduced and the results in \chapref{ch:results} are compared.
+Finally, this thesis also gives an overview and outlook of the work, and present what future work can look at in \chapref{ch:conclusion}.
+

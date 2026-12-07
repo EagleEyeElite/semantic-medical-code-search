@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Built BEIR datasets + generated outputs + model caches
+datasets/
+results/
+# pytest's junit reports: benchmark-slurm writes the e2e one before the sweep
+# records the tree, and an unignored report made every run "dirty" (unfit to
+# publish: pipeline 641881).
+test-results/
+# Any sweep output directory, not just the default one. results-full/ was
+# committed by a broad `git add -A` and then showed up as a dirty tree in the
+# provenance of the very run that wrote it — the publish gate reported an
+# untrustworthy result for a source tree that was clean.
+results-*/
+*.zip
+*.tgz
+# The embedding cache. --cache-dir defaults to .cache/embeddings, INSIDE the
+# tree, so every sweep left an untracked directory behind — which the run's own
+# provenance then recorded as a dirty tree, and the publish step refuses to
+# publish a dirty run. No CI sweep could ever have been published; the first
+# one to try was the one that found this.
+#
+# The refusal was right and the input was wrong: an untracked cache of vectors
+# does not change what a commit reproduces. Ignoring it makes "dirty" mean
+# edited source again, which is the only thing it should ever have meant.
+.cache/
+
+# Raw downloaded source terminologies (licensed / large) — NEVER commit.
+# Use dir/* (not dir/) so the README placeholders below can be re-included.
+downloaded/*
+# Unzipped licensed BfArM/LOINC/SNOMED source files — NEVER commit.
+data/*
+# ...but keep the folder placeholders + their download instructions.
+!downloaded/README.md
+!data/README.md
+
+# core-lib checked out and built per commit for the lexical-overlap analyzers
+vendor/core-lib/
+
+# ClaML excerpts for test_tfc_bridge (BfArM content)
+vendor/claml-excerpts/
+
+# tfc / Java build artifacts pulled in for the JPype bridge
+*.jar
+target/
+
+# IntelliJ IDEA / JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# OS
+.DS_Store

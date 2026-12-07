@@ -1,0 +1,46 @@
+
+\section{Proposed Thesis Structure}\label{sec:proposed-structure}
+
+\begin{enumerate}
+  \item \textbf{Introduction.} Motivation, problem statement, and research questions.
+  \item \textbf{Background.} Information retrieval fundamentals
+    (BM25, sparse, dense, late-interaction, re-ranking), the Transformer
+    and self-attention mechanism, model lineage
+    (BERT $\to$ RoBERTa $\to$ XLM-RoBERTa $\to$ modern embedding models),
+    the shift from architecture to training recipe,
+    training objectives (triplet loss, InfoNCE, Multi-Similarity loss),
+    medical coding systems (ICD-10-GM, OPS, SNOMED~CT, FHIR),
+    and the BEIR evaluation framework.
+  \item \textbf{Benchmark Construction.} ClaML extraction pipeline,
+    inclusion and exclusion term analysis, corpus and query statistics,
+    BEIR data format, data quality considerations.
+  \item \textbf{System Overview.} Brief description of the Java--Python
+    integration (Spring~Boot / Lucene $\leftrightarrow$ PyTorch) and the
+    GPU/non-GPU infrastructure used during evaluation; an explicit and
+    detailed account is provided in the appendix.
+  \item \textbf{Experiments and Evaluation.} Zero-shot comparison
+    (Arctic Embed vs.\ BioLORD vs.\ E5-instruct vs.\ BM25),
+    per-coding-system analysis,
+    overlap analysis (where dense retrieval adds value over BM25),
+    computational effort and latency.
+  \item \textbf{Related Work.} Semantic search for clinical coding systems and ontologies
+    (Ngo et al.), German medical NLP (medBERT.de, BioGottBERT),
+    embedding model variants, evaluation methodology (BEIR),
+    graph-based IR as a future direction.
+  \item \textbf{Future Work and Conclusion.} Contrastive fine-tuning,
+    cross-encoder re-ranking, graph-enhanced retrieval, cross-language
+    evaluation with SNOMED~CT.
+\end{enumerate}
+
+\paragraph{Appendices.}
+\begin{itemize}
+  \item \textbf{Appendix~A: System Design and Java--Python Integration.}
+    Full description of the Spring~Boot / Apache~Lucene service, the
+    PyTorch embedding component, and the integration between them, with
+    measured query latency and resource use.
+  \item \textbf{Appendix~B: GPU/non-GPU Infrastructure.}
+    Full description of integrating GPU evaluation and training jobs into
+    a previously CPU-only CI/CD pipeline, extending an OpenShift cluster
+    without GPU nodes to host GPU-backed services, and adapting the
+    embedding software for simplified CPU-only deployment.
+\end{itemize}

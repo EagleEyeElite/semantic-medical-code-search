@@ -1,0 +1,76 @@
+
+\section{Scope of This Thesis}
+\label{sec:scope}
+
+This thesis constructs an \textbf{evaluation dataset for German medical terminology
+retrieval} and uses it to evaluate how well modern embedding models retrieve
+the correct medical code when users search with synonyms, everyday language,
+or different terminology than the official code description.
+The system uses BERT-based sentence embeddings to encode medical code
+descriptions as dense vectors and retrieves relevant codes via approximate
+nearest-neighbour search in an Apache Lucene index.
+
+The core contributions are, in order of importance:
+\begin{enumerate}
+  \item \textbf{An evaluation dataset for German medical terminology retrieval.}
+    This thesis investigates multiple signals available in the source data
+    and combines them into a benchmark.
+    Candidates include positive synonym pairs (\emph{Inkl.} inclusion terms),
+    hard-negative pairs (\emph{Exkl.} exclusion references and sibling codes
+    in the hierarchy), alpha-id mappings for everyday-language synonyms, and
+    cross-mappings between coding systems available from prior work
+    (e.g.\ ICD-10~$\leftrightarrow$~ICD-11).
+    Inclusion terms in particular form natural query--answer pairs---for
+    example, \emph{``Bluthochdruck''} is an inclusion term for ICD-10-GM~I10
+    \emph{``Essentielle (primäre) Hypertonie''}, and \emph{``Crescendoangina''}
+    for I20.0 \emph{``Instabile Angina pectoris''}---but the final mix of
+    signals is determined during the thesis.
+    The benchmark is published in the BEIR data format~\citep{thakur2021beir}
+    for reproducibility.
+    This adapts the methodology of Ngo et al.~\citep{ngo2022semantic}, who
+    built training and evaluation data entirely from SNOMED~CT's synonym
+    structure.
+
+  \item \textbf{Zero-shot evaluation of three embedding models} representing
+    different training philosophies, plus BM25 as a lexical baseline:
+    \begin{itemize}
+      \item \textbf{Snowflake Arctic Embed L~v2.0}~\citep{merrick2024arctic}
+        (568\,M parameters)---best general-purpose retrieval model at this
+        scale, trained with RetroMAE and Matryoshka Representation Learning.
+        No medical knowledge.
+      \item \textbf{BioLORD-2023-M}~\citep{remy2024biolord}
+        (110\,M parameters)---trained on UMLS and SNOMED~CT definitions via
+        cross-lingual knowledge distillation.
+        Medical domain knowledge in a smaller model.
+      \item \textbf{multilingual-e5-large-instruct}~\citep{wang2024e5multilingual}
+        (560\,M parameters)---contrastive retrieval pre-training on 270~million
+        text pairs plus instruction-following fine-tuning.
+        Supports task-description prefixes at query time.
+    \end{itemize}
+    This three-way comparison tests whether \emph{general retrieval capability}
+    (Arctic, E5), \emph{medical domain knowledge} (BioLORD), or
+    \emph{instruction tuning} (E5) matters most for German medical code retrieval.
+
+  \item \textbf{Architecture and IR comparison}: describing and comparing retrieval
+    approaches (lexical, sparse, dense, late-interaction, re-ranking), and grounding
+    the model selection in the lineage from the Transformer through
+    BERT, RoBERTa, and XLM-RoBERTa to modern embedding models---tracing
+    the shift from architectural innovation to training recipe optimisation.
+\end{enumerate}
+
+\textbf{Side contributions.}
+Two engineering contributions arise from the practical implementation and are
+documented in the appendix of the thesis: Java--Python integration of the
+embedding models with an existing Spring~Boot / Apache~Lucene stack for
+production use, and software infrastructure for connecting GPU-based embedding
+workloads to stacks not originally designed around GPUs (CI/CD integration,
+OpenShift extension, and CPU-only deployment options).
+
+Prior work has addressed semantic search over English SNOMED~CT~\citep{ngo2022semantic}
+and German medical language models exist~\citep{bressem2023medbert},
+but no prior work evaluates dense retrieval on German medical classification systems
+(e.g.\ ICD-10-GM, OPS), and no evaluation dataset for this task exists.
+This thesis closes that gap.
+
+The work is carried out in collaboration with \textbf{Fraunhofer FOKUS} and
+\textbf{gematik}, the German national agency for digital health infrastructure.

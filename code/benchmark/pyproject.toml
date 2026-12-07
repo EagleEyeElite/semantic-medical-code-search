@@ -1,0 +1,93 @@
+[project]
+name = "retrieval-benchmark"
+version = "0.2.9"
+description = "Retrieval-quality benchmark for embedding models over German medical terminology (BEIR-format eval)"
+readme = "README.md"
+# beir is only tested up to 3.12; torch has no 3.13/3.14 wheels yet. JPype1 supports 3.10-3.12.
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "beir>=2.2.0",
+    "matplotlib>=3.8",
+    # BM25 scores through eval/runner.py's own inverted index; scipy is what
+    # makes that a sparse product rather than a loop over the corpus.
+    "scipy>=1.10",
+    # In-process bridge to the Java `tfc` ClaML->FHIR converter (see docs/tfc-bridge.md).
+    "jpype1>=1.5.0",
+    # Licensed-source download helper + SNOMED $expand over the OpenShift terminology server.
+    "requests>=2.31",
+    "sentencepiece>=0.2.2",
+    "protobuf>=7.35.1",
+    # Declared directly ONLY so the CUDA build below can be chosen. torch
+    # arrives transitively through beir/sentence-transformers either way, and
+    # [tool.uv.sources] applies to direct dependencies only — without this line
+    # the index pin resolves to nothing and PyPI's default wheel wins silently.
+    # The version range is deliberately narrow: this is a build selection, not
+    # a version bump.
+    "torch>=2.13,<2.14",
+    # The resource sampler's two data sources. Neither was declared, so both
+    # imports failed, the sampler swallowed it by design, and every run
+    # published a utilisation figure with four empty panels: it recorded only
+    # `reserved` bytes, which is 0 for a run that embeds through a service.
+    # A profiler that cannot read anything must not look like one that read
+    # zeros.
+    "psutil>=5.9",
+    # torch.cuda.utilization() is a thin wrapper over NVML and raises
+    # ModuleNotFoundError without this, which is why GPU utilisation was never
+    # recorded even on a machine with eight working cards.
+    "nvidia-ml-py>=12.0",
+]
+
+[project.scripts]
+retrieval-benchmark = "retrieval_benchmark.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+# No test skips itself (tests/conftest.py). These markers say what a test needs,
+# and a test selected without it fails. e2e needs a running search-service and
+# is deselected unless asked for: `pytest -m e2e --service-url URL`.
+markers = [
+    "e2e: against a running search-service (--service-url / SSB_E2E_URL)",
+    "gpu: needs a CUDA device",
+    "tfc: needs the tfc fat jar and a JVM",
+    "termzilla: needs the live termzilla server (dataset building only; CI job test-termzilla)",
+]
+addopts = "-m 'not e2e'"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/retrieval_benchmark"]
+
+[dependency-groups]
+# rank-bm25 is a TEST dependency now, not a runtime one: the BM25 baseline is
+# scored by _SparseBM25, and rank_bm25 is what the tests hold it against.
+dev = ["pytest>=8", "rank-bm25>=0.2.2"]
+
+# torch, built for CUDA 12.6 rather than whatever PyPI's default happens to be.
+#
+# WHY THIS IS PINNED AT ALL. PyPI's plain `torch` wheel is now a CUDA 13 build,
+# and NVIDIA drivers are backward compatible but not forward compatible: a
+# cu130 build needs a 13.x driver. The SLURM GPU nodes report driver 12070
+# (CUDA 12.7), so every dense row failed there with "The NVIDIA driver on your
+# system is too old" while BM25 quietly succeeded — a results file that looks
+# like a run and is half a run.
+#
+# cu126 runs on both: on the 12.7 cluster drivers, and on a workstation or
+# a dev node with a 13.x driver (a 12.x build on a newer driver is exactly
+# the direction compatibility goes). The benchmark has to be runnable in both
+# places, so the pin is chosen for the OLDER of the two.
+#
+# Same torch VERSION as before (2.13.0), only a different CUDA build — measured
+# to produce identical metrics to four decimal places; see
+# docs/torch-cuda-pin.md.
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv]
+# `uv sync` provisions Python 3.12 and installs this package editable.

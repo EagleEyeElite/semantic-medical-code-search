@@ -1,0 +1,21 @@
+\begin{tikzpicture}[
+    x={(-0.5cm,-0.38cm)}, y={(0.85cm,0cm)}, z={(0cm,0.85cm)},
+    axis/.style={-{Stealth[length=7pt]}, line width=1.1pt, vsaxis},
+    vec/.style={-{Stealth[length=11pt, width=8pt]}, line width=2.5pt},
+    font=\fontsize{18bp}{22bp}\selectfont]
+  \coordinate (O) at (0,0,0);
+  \draw[axis] (O) -- (3.6,0,0);
+  \draw[axis] (O) -- (0,5.4,0);
+  \draw[axis] (O) -- (0,0,4.6);
+  \coordinate (F) at (2.4,0.5,-0.65);
+  \draw[vec, vsmuted] (O) -- (F);
+  \node[anchor=north, vsmuted] at ([yshift=-2pt]F) {other concept};
+  \coordinate (T) at (0.6,4.3,2.7);
+  \coordinate (Q) at (0.3,3.4,4.1);
+  \draw[vec, vsink] (O) -- (T);
+  \draw[vec, tubred] (O) -- (Q);
+  \pic[draw=vsink, line width=1pt, angle radius=1.8cm, angle eccentricity=1.25,
+       "$\theta$" {font=\fontsize{20bp}{20bp}\selectfont}] {angle = T--O--Q};
+  \node[anchor=south west, tubred, align=left] at ([xshift=-1.1cm, yshift=2pt]Q) {\textbf{Query}\\Schmerzen im Rücken};
+  \node[anchor=west, vsink, align=left] at ([xshift=6pt]T) {\textbf{Returned concept} (\textbf{M54})\\Rückenschmerzen};
+\end{tikzpicture}

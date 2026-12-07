@@ -1,0 +1,32 @@
+[project]
+name = "mermaid-to-pdf"
+version = "0"
+description = "Scripts that generate thesis artifacts (figures, tables, computed values)."
+requires-python = ">=3.11"
+dependencies = [
+    "ipykernel",
+    "matplotlib",
+    "numpy",
+    "opencv-python-headless>=5.0.0.93",
+    "pdfCropMargins", # crop mermaid PDFs via Ghostscript's vector bbox (src/mermaid_to_pdf)
+    "pymupdf",       # set the PDF /Title on rendered mermaid figures (src/mermaid_to_pdf)
+    "svglib",        # SVG -> PDF for logos and static diagrams (src/svg_to_pdf)
+    "torch",
+    "transformers",
+]
+
+# Installable package (editable via `uv sync`) so shared code in src/mermaid_to_pdf
+# is importable everywhere — IDE, `uv run`, plain python — with no sys.path hacks.
+# e.g. system-architecture/render.py does `from mermaid_to_pdf import render`.
+# (Import name uses underscores; the hyphenated `mermaid-to-pdf` is the dist name.)
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mermaid_to_pdf", "src/svg_to_pdf", "src/pdf_crop", "src/thesis_style", "src/utilisation_plot", "src/svg_figure", "src/retrievers"]
+
+# Default torch wheels are used deliberately: on Linux that is the CUDA build
+# (uses an NVIDIA GPU if present, falls back to CPU otherwise), and on macOS it
+# is the arm64 wheel with the MPS backend. So the same lock runs on the GPU box
+# and on an M-series Mac. Scripts pick the device at runtime (see plot.py).

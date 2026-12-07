@@ -1,0 +1,692 @@
+
+\chapter{Methodology}
+\label{ch:methodology}
+
+This thesis builds a benchmark, to compare how different models perform within the proposed search system.
+It is also used to verify tweaks and improvements of the overall search system with concrete measurements.
+This chapter discusses the design decisions, such that any reader can understand and reproduce the results.
+
+The origin of the data is described in \cref{sec:data-sources}, and \cref{sec:signals} describes which part of the terminology structure is used to generate the queries and which concepts have to be found.
+After that, \cref{sec:beir-assembly} shows how it is assembled into the \gls{beir} format.
+\cref{sec:corpus-stats} then describes the resulting artifact, while \cref{sec:data-quality} shows which threats to validity remain and how they affect the results.
+The benchmark itself does not depend on any specific model, therefore \cref{sec:experimental-setup} fixes the concrete experiment that is run on it, and \cref{sec:implementation} shows how all of it can be reproduced.
+The results of that experiment are discussed in detail in \chapref{ch:results}.
+
+\section{Data Sources and Releases}
+\label{sec:data-sources}
+
+In total, this benchmark gathers information from eight different terminologies: \gls{icd10gm}, \glsxtrshort{icd10who}, \gls{ops}, \glsxtrshort{icdo3}, \glsxtrshort{icf}, Orphanet, \gls{snomedct} and \gls{loinc}.
+Not all sources are published in the same format.
+This thesis uses three different approaches to incorporate those sources into the benchmark.
+The classifications that are published by \gls{bfarm} (\gls{icd10gm}, \glsxtrshort{icd10who}, \gls{ops}, \glsxtrshort{icdo3} and \glsxtrshort{icf}) are read as \gls{claml} XML and converted with the Terminology Format Converter,\footnote{The Terminology Format Converter (\texttt{de.fraunhofer.fokus.espri.ehealth:tfc}), version~1.3.0, is licensed under the Apache License~2.0.} which is part of the publishing pipeline of the Zentraler Terminologieserver, the central terminology server that \gls{bfarm} operates together with gematik.
+Instead of writing a new converter, the benchmark therefore reads the releases with the same converter that produces the official \gls{fhir} packages.
+Orphanet is not published by \gls{bfarm} as a \gls{claml} release, but its German nomenclature is read with the same converter.
+In addition to that, the Alpha-ID-SE and the alphabetical indexes of \gls{ops} and \glsxtrshort{icd10who} are read from their plain-text releases.
+The two international terminologies (\gls{snomedct} and \gls{loinc})\footnote{\gls{bfarm} operates the German National Release Center for \gls{snomedct} (\url{https://www.bfarm.de/DE/Kodiersysteme/Terminologien/SNOMED-CT/_node.html}) and publishes the German \gls{loinc} material (\url{https://www.bfarm.de/DE/Kodiersysteme/Terminologien/LOINC-UCUM/_node.html}); both accessed 18~September~2026.} are not published as \gls{claml} at all, but in their own release formats, which are considerably harder to read correctly.
+They are therefore not read from the release files directly, but are instead queried through the Fraunhofer termzilla \gls{fhir} terminology server via \texttt{ValueSet/\$expand}.\footnote{\url{https://tx.apps.osc.fokus.fraunhofer.de/fhir/metadata} (accessed 18~September~2026), the CapabilityStatement of the \gls{fhir} base \texttt{/fhir}.}
+That server already implements those formats and cuts the German part of both by the same rule the deployed index applies, and because it is public, this half of the benchmark can be rebuilt from outside the institute.
+
+For this benchmark, the releases of \cref{tab:releases} are used.
+
+\begin{table}[H]
+\centering
+\setlength{\extrarowheight}{2pt}
+\caption[Source releases]{The source releases the benchmark is built from}
+\label{tab:releases}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.1cm}X@{}}
+\toprule
+\textbf{Terminology} & \textbf{Release} & \textbf{Source file or route} \\
+\midrule
+\gls{icd10gm}         & 2026            & \texttt{icd10gm2026syst\_claml\_20250912.xml} \\
+\glsxtrshort{icd10who} & 2019           & \texttt{icd10who2019syst\_claml\_20180824.xml} \\
+\gls{ops}             & 2026            & \texttt{ops2026syst\_claml\_20251017.xml} \\
+\glsxtrshort{icdo3}   & 3.2 (rev.~2, 2019) & \texttt{icdo3rev2\_2019syst\_claml\_20210129.xml} \\
+\glsxtrshort{icf}     & 2005            & \texttt{icf2005syst\_claml\_20120619.xml} \\
+Alpha-ID-SE           & 2026            & \texttt{icd10gm2026\_alphaidse\_edvtxt\_20250926.txt} \\
+\gls{ops} alphabet    & 2026            & \texttt{ops2026alpha\_edvtxt\_20251107.txt} \\
+\glsxtrshort{icd10who} alphabet & 2019  & \texttt{icd10who2019alpha\_edvtxt\_teil1\_20180824.txt}, and the matching \texttt{teil2} \\
+Orphanet              & 2025-06-24      & \texttt{ORPHAnomenclature\_de.xml} \\
+Orphanet, English     & 2025-06-24      & \texttt{ORPHAnomenclature\_en\_2025.xml} \\
+\gls{snomedct}        & 20260515        & termzilla \texttt{ValueSet/\$expand} \\
+\gls{loinc}           & 2.82            & termzilla \texttt{ValueSet/\$expand} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All of those sources are accessible free of charge from their official publishers.
+\gls{snomedct} additionally requires an affiliate licence, that is free of charge for the use within Germany.
+
+This benchmark favors \gls{claml} files over the \gls{fhir} releases.
+The \gls{fhir} packages contain hierarchy attributes like \texttt{parent}/\texttt{child} or \texttt{hierarchyMeaning} fields; however, they lack an inclusion field, that displays different phrasing for the same billable concept.
+The \gls{claml} files, however, do contain those fields.
+The benchmark uses those fields to build the queries.
+The used converter for the \gls{claml} files drops the inclusion rubrics in its standard configuration, which are therefore re-enabled deliberately for this benchmark.
+
+Three of the listed terminologies in \cref{tab:releases} (\gls{snomedct}, \gls{loinc} and Orphanet) publish English designations as well.
+Those English designations are read through the same route as for the German ones and for Orphanet from its English nomenclature.
+For the terminologies \gls{snomedct} and \gls{loinc}, nearly every concept carries an English designation, but not every concept carries a German one.
+For the German datasets, only concepts that carry a German designation are used and for \gls{loinc} only active concepts are included.
+
+\section{Signals for Query--Code Pairs}
+\label{sec:signals}
+
+The benchmark is built upon query-code pairs.
+Therefore, this thesis defines a query and stores the code of the concept from the terminologies, that it expects this query to find.
+There are different ways to produce those query-code pairs.
+It is for example possible to ask experts to create manually curated query-code pairs, even though this approach is often too labor-intensive and therefore not feasible.
+With the rise of \glspl{llm}, some papers~\autocite{wang2022gpl,wang2024e5mistral} discuss the possibility to ask \glspl{llm} to create query-code pairs directly.
+The idea is to use a model, that is e.g.\ 405B parameters big,\footnote{Meta's Llama~3.1~405B is used as the size reference, because its parameter count is published, unlike the ones of the commercial models.} and to assume that it has a deep enough knowledge to create plausible query-code pairs.
+Those pairs would then be used to evaluate the much smaller embedding models, that hold roughly 0.3B to 0.6B parameters.\footnote{The smallest of the evaluated models, BioLORD-2023-M, holds 0.28B parameters, and the largest, Arctic Embed L v2.0, holds 0.57B; see \cref{subsec:models-under-comparison}.}
+This approach, however, needs to be handled with care, as it can happen, that those big \glspl{llm} might have been trained on the medical data themselves, and therefore create a circular dependency.
+A benchmark, created with this approach, could end up not measuring the actual usability a user would feel.
+For this reason, this thesis uses an approach, to derive the query-code pairs from within structures, that were built by experts manually.
+This approach avoids the circular dependency issue.
+
+The terminologies already contain official synonyms of their concepts.
+This thesis leverages this structure to build a benchmark, that uses hand-labeled data, that is published and revised by experts.
+This avoids additional manual annotation of data, while still building upon manual expert labels.
+The query-code pairs, that are generated, are built upon synonyms and are therefore great, to test, if the dense \gls{ir} approach is capable of crossing the semantic gap.
+The \gls{claml} classifications publish those synonyms as inclusion rubrics, while \gls{snomedct} and \gls{loinc} publish them as designations, that the terminology server returns.
+For \gls{snomedct} those are its German synonyms, while for \gls{loinc} it is the fully specified name, which asks a model to find a concept from its notation rather than from a second wording.
+
+In addition to those rubrics, the benchmark is also built from the alphabetical indexes, that the publishers provide for exactly this look-up.
+For \gls{icd10gm} this is the Alpha-ID catalog, while \gls{ops} and \glsxtrshort{icd10who} each publish an alphabet of their own.
+Those entries represent more actual real-world examples.
+
+The benchmark is specifically split up, such that both approaches can be looked at differently.
+Each dataset therefore has up to two dataset splits.
+The synonym split holds the terms a terminology lists for its own concepts, while the lookup split holds the entries of the alphabetical indexes.\footnote{It can happen, that a phrase of the lookup split is exactly the same as a synonym of the synonym split. The splits therefore do not have to be mutually exclusive. Those shared query strings are counted for every dataset, e.g.\ 2,376 for \gls{icd10gm}.}
+\cref{tab:example-queries} shows examples of both.
+The inclusion rubrics are written in the classification's own notation, with lead-term colons, bracketed synonyms and the abbreviation ``o.n.A.'' for \emph{ohne nähere Angabe}.
+The alphabetical index entries are written the way a diagnosis or a procedure is actually looked up, which ranges from the everyday German word a patient would use, that shares no word at all with the official title, to the full phrasing of a concept.
+
+\begin{table}[H]
+\centering
+\setlength{\extrarowheight}{2pt}
+\caption[Example queries from both dataset splits]{Example queries from both dataset splits: the synonym split holds official synonyms of the concept, while the lookup split ranges from an everyday term to a concept's full phrasing}
+\label{tab:example-queries}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{1.5cm}X@{}}
+\toprule
+\textbf{Query} & \textbf{Code} & \textbf{Concept} \\
+\midrule
+\multicolumn{3}{c}{\textbf{\textit{synonym} split}: ClaML inclusion rubrics, official synonyms} \\[3pt]
+\midrule
+Akut: Pyelonephritis               & N10    & Akute tubulointerstitielle Nephritis \\
+Aortitis o.n.A.                    & I77.6  & Arteriitis, nicht näher bezeichnet \\
+Basedow-Krankheit [Morbus Basedow] & E05.0  & Hyperthyreose mit diffuser Struma \\
+Abnormer Blutwert: Eisen           & R79.0  & Abnormer Mineral-Blutwert \\
+\midrule
+\multicolumn{3}{c}{\textbf{\textit{lookup} split}: alphabetical index entries, closer to everyday German} \\[3pt]
+\midrule
+Laparoskopische Resektion des Colon ascendens mit Coecum und rechter Flexur und Colon transversum mit Anastomose & 5-455.95 & Partielle Resektion des Dickdarmes: Resektion des Colon ascendens mit Coecum und rechter Flexur und Colon transversum [Hemikolektomie rechts mit Transversumresektion]: Laparoskopisch mit Anastomose \\
+\addlinespace[2pt]
+Blutvergiftung                     & A41.9  & Sepsis, nicht näher bezeichnet \\
+Hexenschuss                        & M54.5  & Kreuzschmerz \\
+Grauer Star                        & H26.9  & Katarakt, nicht näher bezeichnet \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+However, those query-code pairs, cannot represent the actual usage of a clinician, entering free text, trying to find a specific code.
+Datasets, as discussed in \chapref{ch:related-work}, that do contain that information, however, are often not available as they contain personal health data, and the papers even found that those queries are heavily biased.
+The produced benchmark does not claim to represent the actual usage of the user, as this would require actual data from a running system.
+However, the benchmark's aim is to have measurable signals, that can be used to optimize and test for different scenarios.
+
+The dense \gls{ir} approach, could also be used to map concepts across different terminologies.
+One of the used datasets rests entirely on a cross-terminology mapping.
+The ``SE'' in Alpha-ID-SE stands for \emph{Seltene Erkrankungen}, and the seventh of its eight fields carries the Orpha number of the rare disease.
+The same \gls{bfarm} file therefore gives two of the datasets their primary split.
+This dataset can be used to evaluate the potential to map different terminologies.
+
+Alpha-ID-SE links two terminologies.
+As laid out in \cref{sec:data-sources}, \gls{snomedct}, \gls{loinc} and Orphanet also link two languages within one terminology.
+A concept keeps the same code in different languages.
+In \gls{snomedct} and \gls{loinc} the same concept identifier/code is used for both its German and English designations.
+Orphanet publishes one nomenclature per language, but its ORPHAcodes are the same across languages, so no mapping is needed.
+For Orphanet, the German Alpha-ID-SE entries are also leveraged.
+The Alpha-ID-SE entries carry ORPHAcodes and are additionally used as queries against the English Orphanet titles.
+The benchmark uses German and English designations of the same code to build German to English (\texttt{de2en}) and English to German (\texttt{en2de}) query-code pairs.
+The designations of those \texttt{de2en/en2de} query-code pairs are written by the publishers, and are therefore expert curated.
+As a result, the benchmark does not rely on any translation step of its own.
+
+When training or fine-tuning models, it is often useful to not only use example pairs the model should learn, but to also include hard-negatives.
+Hard negatives are examples that look related, but mean different things.
+``Grauer Star'' and ``Grüner Star'' differ by a single adjective, but the first one is a cataract (H26.9) and the second one a glaucoma (H40.9).
+
+The \gls{beir} format records only the relevant concepts of a query, and everything that is not listed counts as irrelevant.
+A hard negative can therefore not be marked as such, and this benchmark discards those relations.
+
+\section{Benchmark Assembly}
+\label{sec:beir-assembly}
+
+\chapref{ch:background} already established many terms that are used throughout this thesis.
+\cref{tab:levels} lists many of those terms again, to clarify the usage and meaning of each term further.
+Those terms are used to distinguish the terminologies, the search index information and the benchmark from each other.
+
+\begin{table}[H]
+  \centering
+  \setlength{\extrarowheight}{2pt}
+  \caption[Vocabulary of this thesis]{Vocabulary of this thesis, with the fixed meaning of each term}
+  \label{tab:levels}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.1cm}X>{\raggedright\arraybackslash}p{4.4cm}@{}}
+    \toprule
+    \textbf{Term} & \textbf{Meaning in this thesis} & \textbf{Example} \\
+    \midrule
+    \multicolumn{3}{c}{\textbf{Terminology} -- defined by the publishers} \\[3pt]
+    \midrule
+      Concept     & one medical meaning (e.g.\ a diagnosis, a procedure, a lab test) & essential hypertension \\
+      Code        & the unique identifier of a concept within its terminology & I10 \\
+      Designation & one name of a concept in one language, the title (its preferred designation) included; it records its language and its use & ``Essentielle (primäre) Hypertonie'' (title of I10); ``Hypertonie'' (synonym in \gls{snomedct}) \\
+    \midrule
+    \multicolumn{3}{c}{\textbf{Search index} -- the deployed Lucene index} \\[3pt]
+    \midrule
+      Index       & all entries of all terminologies and languages & this thesis has one Lucene index \\
+      Index entry & the title of one concept in one language, with its code, terminology and language & one entry for I10; one German and one English entry for a \gls{snomedct} concept \\
+      Field       & a part of one index entry, that can be used for searching: e.g.\ one field for one inverted index (\gls{bm25}), or one HNSW graph (vector), or metadata (filter terminology, language etc.) & \texttt{text\_gram3\_wb@de}, \texttt{text\_gram3\_wb@en}, \texttt{biolord.bare}, \dots \\
+    \midrule
+    \multicolumn{3}{c}{\textbf{Benchmark} -- what is graded} \\[3pt]
+    \midrule
+      Query       & a phrase that should find a concept & ``Bluthochdruck'' \\
+      Document\footnotemark    & one concept in the corpus, with the code as \texttt{\_id} and the title as text & I10, ``Essentielle (primäre) Hypertonie'' \\
+      Qrels       & the codes that count as correct for a query, with binary relevance & ``Bluthochdruck'' $\rightarrow$ I10 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+\footnotetext{The term follows \gls{beir}. Neither ClaML nor the \gls{fhir} CodeSystem uses it; in \gls{fhir}, a document is a clinical document (a Bundle of type \texttt{document}), which is unrelated to this benchmark.}
+
+The benchmark is used to measure and evaluate the search system introduced in \cref{sec:search-system}.
+All benchmark datasets are therefore queried through that search service as well, such that the measured metrics do reflect the behavior of the system, that the end user is going to work with.
+
+The \texttt{qrels/<split>.tsv} files list the codes that are counted as correct for that query.
+The next listing (\cref{lst:eval-sequence}) displays an example of this sequence with a real query against the deployed search system.
+
+\begin{datalisting}
+\begin{lstlisting}[style=beir, caption={[Benchmark evaluation sequence example]The benchmark evaluation sequence for one real query against the deployed search system}, label={lst:eval-sequence}]
+queries.jsonl
+  { "_id": "|syn-000460|", "text": "Altersschwerhörigkeit" }
+
+GET /api/v1/search?q=Altersschwerhörigkeit&retrieve=biolord_bare
+    &limit=10&systems=http://fhir.de/CodeSystem/bfarm/icd-10-gm%7C2026
+  rank 1   0.938   @H91.1@   Presbyakusis
+  rank 2   0.919   @H91.8@   Sonstiger näher bezeichneter Hörverlust
+  rank 3   0.918   @H91.9@   Hörverlust, nicht näher bezeichnet
+  ...
+
+GET /api/v1/search?q=Altersschwerhörigkeit&retrieve=bm25_word&...
+  no matches
+
+qrels/synonym.tsv
+  query-id     corpus-id   score
+  |syn-000460|   @H91.1@       1
+
+corpus.jsonl
+  { "_id": "@H91.1@", "title": "Presbyakusis", "text":  "" }
+\end{lstlisting}
+\end{datalisting}
+
+In the shown example, the concept H91.1 (``Presbyakusis'') is the expected result for the query ``Altersschwerhörigkeit'' from the synonym split.
+In this example, the dense retriever (\gls{biolord} dense \gls{ir}) returns that code at rank~1.
+This counts as a hit for the Hits@10 metric (\cref{subsec:metrics}).
+The lexical \gls{bm25} retriever returns no match at all in this example.
+For the grading itself, the returned codes are compared against the qrels.
+
+The query ``Altersschwerhörigkeit'' shares no word with the title of its concept H91.1 (``Presbyakusis''), which is the reason why \gls{bm25} did not return the expected result.
+Such an overlap between a query and the title of its concept does however happen, such that \gls{bm25} does return the correct answer for many queries.
+The \texttt{corpus.jsonl} stores the title along the concept's code.
+The stored titles are already stored inside the search index, and not needed for matching the queried results against the expected results from the \texttt{qrels/synonym.tsv}.
+However, the title of the expected concept is used, to compute the lexical overlap with the original query.
+The benchmark measures this lexical overlap for every query, and \cref{sec:lexical-overlap} uses this metric to analyze the performance difference between \gls{bm25} and dense \gls{ir}.
+
+The deployed search system stores all terminologies inside one shared index.
+For this reason, each benchmark query is scoped via the \texttt{systems} parameter to the terminology of its own dataset.
+This filter is applied inside the index during the search itself, so the concepts of the other terminologies are not scored as candidates, as this would dilute the search results.
+This way, the search happens over the same document universe, that the \texttt{qrels/<split>.tsv} files grade against.
+
+Every index entry records its terminology origin and also the language of its designation (as shown in \cref{tab:levels}).
+As described above, the terminology can be used as a filter.
+For the fields, that are used by the lexical search, the language decides which field a designation is written to: a German designation fills only the lexical \texttt{@de} fields, while an English one only the lexical \texttt{@en} fields.
+During a lexical search, the \texttt{languages} parameter (German, English or both) selects the fields to search.
+The matching entries are then ranked and the entries, that share the same code, are grouped into one concept.
+Those grouped concepts are then graded against the qrels, to get the recall score and other metrics.
+For the benchmark, every dataset is only searched in the language of its corpus, such that a query of \texttt{snomed-de2en} only competes against English designations.
+The benchmark does not use ``both'' as its \texttt{languages} parameter.
+
+This thesis compares dense retrieval against lexical search.
+Both search strategies can be tuned and slightly altered, to improve the quality of the searches.
+The lexical search baseline is set up, such that it can be as strong as possible.
+\gls{bm25} weights every term by how rare it is (\gls{idf})~\autocite{robertson2009bm25}.
+Lucene computes and stores those statistics per field, when the Lucene index is built.
+If both (or multiple) languages share the same field, the \gls{idf} signal gets less informative and the search results can get weaker~\autocite{gormley2015elasticsearch}.
+For this reason, the fields are split by language.
+This adds complexity to the system.
+The vectors do not require that split, as they are only scored by cosine similarity without any corpus statistics.
+The \gls{bm25} approach has more configuration options (whole words or character 3-grams), that determine how strong the baseline is.
+Those additional configurations are elaborated in \cref{sec:corpus-stats}.
+
+It would have been possible to put the synonyms, that are used to generate those queries, into the index of the concepts of the search system as well.
+However, this would make every synonym query a trivial substring match for the lexical \gls{bm25} retriever.
+The semantic gap, that this benchmark wants to measure, would disappear.
+For this reason, the synonyms are deliberately not written into the text fields of the \gls{beir} documents, as already shown in \cref{lst:beir-example}.
+Therefore, a document deliberately carries only the official title of its concept.
+The synonyms exist only as queries.
+
+The \gls{beir} format supports mapping one query to multiple matching concepts.
+Furthermore, it is possible to also grade their relevance in comparison to one another.
+This is for example useful for the \gls{ndcg} metric.
+However, this thesis only uses binary relevance, as a graded score rating would need to be done manually and would be too labor-intensive.
+This benchmark primarily measures the recall metric, which does not take graded relevance into account anyway.
+
+\section{Corpus and Query Statistics}
+\label{sec:corpus-stats}
+
+This section shows all the benchmark datasets and their sizes.
+Furthermore, this section explains how words are split up into substrings, that are used by the \gls{bm25} search to find relevant concepts.
+The larger the overlap of the substrings of the query and the substrings of the title of its concept is, the more relevant that concept is rated for the query by the lexical approach, which \cref{fig:overlap-distribution} shows per dataset.
+
+\begin{table}[H]
+\centering
+\setlength{\extrarowheight}{2pt}
+\caption[Size of the benchmark datasets]{Size of the benchmark datasets}
+\label{tab:datasets}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrlrrr@{}}
+\toprule
+& & & & \multicolumn{2}{c@{}}{\textbf{Queries}} \\
+\cmidrule(l){5-6}
+\textbf{Terminology} & \textbf{In release} & \textbf{Language} & \textbf{Corpus} & \textbf{Lookup} & \textbf{Synonym} \\
+\midrule
+\gls{icd10gm} & 17,177 & de & 16,905 & 86,888 & 8,993 \\
+\gls{ops} & 39,270 & de & 39,195 & 48,298 & 938 \\
+\glsxtrshort{icdo3} & 1,622 & de & 1,545 & -- & 1,399 \\
+\glsxtrshort{icf} & 1,495 & de & 1,424 & -- & 214 \\
+\textcolor{thesisgray}{\glsxtrshort[hyper=false]{icd10who}\textsuperscript{\dag}} & \textcolor{thesisgray}{--} & \textcolor{thesisgray}{de} & \textcolor{thesisgray}{15,855} & \textcolor{thesisgray}{82,685} & \textcolor{thesisgray}{9,069} \\
+\addlinespace[6pt]
+Orphanet & 11,239 & de & 9,784 & 16,949 & 12,808 \\
+ &  & en & 9,784 & -- & 13,701 \\
+ &  & de$\rightarrow$en & 9,784 & 19,198 & 22,376 \\
+ &  & en$\rightarrow$de & 9,784 & -- & 23,282 \\
+\addlinespace[3pt]
+\gls{snomedct} & 379,991 & de & 118,790 & -- & 77,278 \\
+ &  & en & 379,989 & -- & 257,371 \\
+ &  & de$\rightarrow$en & 379,989 & -- & 180,977 \\
+ &  & en$\rightarrow$de & 118,790 & -- & 199,683 \\
+\addlinespace[3pt]
+\gls{loinc} & 109,325 & de & 18,010 & -- & 18,009 \\
+ &  & en & 97,314 & -- & 97,314 \\
+ &  & de$\rightarrow$en & 97,314 & -- & 36,016 \\
+ &  & en$\rightarrow$de & 18,010 & -- & 36,019 \\
+\midrule
+\multicolumn{4}{@{}l}{Total: 16 datasets, 20 dataset splits} & 171,333 & 986,378 \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+{\footnotesize\raggedright
+For \gls{snomedct} and \gls{loinc}, the German corpus is the German part of the release.
+\textsuperscript{\dag}\,Built, but not measured, and not counted in the total of 1,157,711 queries.\footnotemark
+The run samples at most 5,000 queries per dataset split.\par}
+\end{table}
+\footnotetext{After COVID-19, \gls{bfarm} updated only the online version of \glsxtrshort{icd10who} 2019, not the downloadable \gls{claml} release~\autocite{bfarm2022icd10whocorrigenda}, so the dataset no longer matches the \gls{fhir} CodeSystem the index is built from.}
+
+The benchmark leverages the terminologies \gls{snomedct}, \gls{loinc} and Orphanet further, since they publish both German and English designations, which can be searched against each other, to measure how well the models are able to close the language gap (\cref{tab:datasets}).
+
+As described in \cref{subsec:bm25}, \gls{bm25} uses an inverted index to count all the terms and rank matching terms (between query and document) higher, if those terms are less frequent in the index.
+However, the choice of how those terms are formed, can be arbitrarily chosen.
+The simplest approach is to simply map each word (words are separated by spaces), to one term.
+After some simple normalization (everything to lower case, and ICU folding, e.g.\ ``ü'' $\rightarrow$ ``u'' or ``ß'' $\rightarrow$ ``ss''), the word ``Rücken'' would be stored as ``rucken'' in the inverted index.
+This simple split by word approach works surprisingly well for the English vocabulary.
+The German language however, often uses compound words, so one whole word is made up of multiple smaller words.
+For example, the title ``Rückenschmerzen'' is made up of ``Rücken'' and ``Schmerzen'', so a query like ``Schmerzen im Rücken'' does not share a single word with it, and a \gls{bm25} search by whole words cannot find it.
+Furthermore, often small changes in the grammar alter the word as well, e.g.\ ``Rückenschmerz'' and ``Rückenschmerzen'', which carry almost the same meaning and a lot of the same information, would however be counted as two completely different terms.
+The English literature often uses this word approach~\autocite{thakur2021beir}, and for this reason, the word approach is kept in the analysis, as an easy-to-compare baseline.
+
+As already shown, the simple split by word, has many weak points for the German language.
+This benchmark tries to build a generic solution, that can be used across different languages and different vocabulary.
+It is possible to use stemming~\autocite{manning2008ir}, e.g.\ a German stemmer reduces both ``Rückenschmerzen'' and ``Rückenschmerz'' to ``ruckenschmerz''.
+However, those approaches, often only work for one language at a time, and need different handling for different languages.
+For this reason,
+this thesis uses one approach that works well across many use cases, and is also used often in literature~\autocite{borchert2025xmen}.
+This thesis uses the 3-gram approach: Each string is split up into many strings of three characters.
+For example, the word ``Rücken'', would be split up and stored in the inverted index as the following: ``\texttt{\_ru}'', ``\texttt{ruc}'', ``\texttt{uck}'', ``\texttt{cke}'', ``\texttt{ken}'', ``\texttt{en\_}''.
+The underscores are markers for a space, such that also words, that are shorter than 3 characters, can be stored in the inverted index.
+For this reason, this 3-gram approach is called padded character 3-grams.
+This thesis has used the benchmark to evaluate different term splitting approaches.\footnote{Earlier runs of the benchmark also measured a German analyzer with Hunspell dictionaries, prefix n-grams, character 3-grams without padding and character 5-grams. The padded 3-grams performed best, so the other variants were removed before the reported run and are not shown. Character n-grams are also the lexical baseline of xMEN~\autocite{borchert2025xmen}.}
+The 3-gram approach showed the best performance for both English and German, and is therefore the stronger of the two lexical baselines.
+
+Lexical search can be extended even further, to improve the search quality.
+For example, fuzzy matching is a technique to tolerate misspellings in the user's query, like a typo.
+A real lexical search in a production system, would most likely use those mechanisms as well.
+However, those fuzzy matching techniques also blur the signals the \gls{bm25} search algorithm works with.
+This thesis assumes, that the benchmark is highly unlikely to have any misspellings, and such a fuzzy matching technique would therefore risk weakening the search results.
+For example,
+two close but different concepts like ``Grauer Star'' and ``Grüner Star'' could be mixed.
+To keep the lexical approach baseline as strong as possible, this thesis uses the word and 3-gram terms without fuzzy matching for the lexical search.
+
+\chapref{ch:results} discusses the performance of the lexical vs dense \gls{ir} approaches.
+It also answers the question, whether the dense \gls{ir} approach is able to close the gap, that the lexical approach cannot close.
+For this reason, this thesis computes a lexical overlap score for each query-code pair in the benchmark.
+For example, the pair ``Kreuzschmerzen'' $\rightarrow$ M54.5 ``Kreuzschmerz'' has a high lexical overlap.
+The \gls{bm25} approach is expected to perform well on this pair.
+However, the pair ``Bluthochdruck'' $\rightarrow$ I10 ``Essentielle (primäre) Hypertonie'' has a very low overlap (0.0).
+Because of this low lexical overlap the lexical approach, would have no chance to map those.
+The overlap score is simply computed by how many terms in the query also appear in the title terms.
+Just like in \gls{bm25}, the \gls{idf} is used, to weigh frequently occurring terms less.
+\[
+    \mathrm{overlap} = \frac{\text{idf weight of the query terms that also appear in the title}}{\text{idf weight of all query terms}}
+\]
+
+This thesis also takes the distribution of this lexical overlap into consideration.
+The next figure (\cref{fig:word-vs-3gram}) shows the lexical overlap distribution of four different dataset splits in comparison.
+On the left side, the word terms are used and on the right side, the 3-gram terms are used.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{word-vs-3gram}
+    \caption[Lexical overlap in whole words and in 3-grams]{Lexical overlap of the queries with the title of their concept, whole words (left) and padded character 3-grams (right)}
+    \label{fig:word-vs-3gram}
+\end{figure}
+
+For all four comparisons, it becomes apparent, that the =0\,\% overlap bin is always a lot smaller for the 3-gram terms.
+This is expected, as the examples from before, like the query ``Schmerzen im Rücken'' and the title ``Rückenschmerzen'', are not matched in the word terms.
+Furthermore, it is obvious, that the measured lexical overlap for the 3-gram terms is more spread out, and reaches higher scores than the word terms.
+The =100\,\% bins stay almost the same.
+This is expected as well, when a query is also found exactly the same in the document like ``Sonnenstich'' $\rightarrow$ T67.0 ``Hitzschlag und Sonnenstich'', the score for the word terms is already at 100\,\%, and the same is true for the 3-gram terms.
+
+This distribution is helpful, to approximate how well a lexical approach is expected to perform.
+This is used in \chapref{ch:results}, to take a close look at those cases, where the lexical overlap is small, and to measure, if the dense \gls{ir} approach is able to close the lexical gap.
+It would have been possible, to use the \gls{bm25} score directly to measure the distribution.
+However, this would have introduced a circular dependency: the overlap would then measure the \gls{bm25} search itself, and could no longer explain its results.
+Since the overlap is computed independently of the ranking,\footnote{The overlap computation uses a similar \gls{idf} weighting to \gls{bm25}. Without the \gls{idf} weighting, the findings still stay the same.} it does not predict the \gls{bm25} results in every case.
+For example, the queries of the \gls{loinc} dataset have only a medium overlap, but the lexical search still finds them well.
+This is intended and discussed further in \chapref{ch:results}.
+
+The 3-gram terms outperform the word terms.
+For this reason, all figures, that list those lexical overlap distributions, are calculated for the 3-gram terms.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{overlap-histograms}
+\caption[Lexical overlap in all dataset splits]{Lexical overlap in all dataset splits in padded character 3-grams, for all 20 measured dataset splits}
+\label{fig:overlap-distribution}
+\end{figure}
+
+It is apparent, that each dataset split has its own distribution.
+Some of those dataset splits, have a generally high lexical overlap.
+Those dataset splits, like the \gls{ops} lookup split, are expected to perform well with lexical search.
+\chapref{ch:results} uses those distributions to check, if the dense \gls{ir} approach, is also able to perform well on those dataset splits as well.
+
+Each dataset has its own bias, and some datasets are inherently more difficult than others.
+For this reason, the datasets are not grouped or mixed together.
+One big grouped dataset, or a few grouped datasets, would make it easier to spot general observations and to conclude general statements.
+However, as described in \chapref{ch:related-work}, datasets often have different biases, and when mixing those datasets without examining each dataset closely, those general observations can often be false.
+For this reason, this thesis does not group and therefore blur the results of different datasets into one.
+Such biases are further discussed in \chapref{ch:results}.
+
+\section{Rendering of the Embedded Texts}
+\label{sec:input-rendering}
+
+Some dense models, like for example \gls{e5instruct}, have been trained, such that the query itself, is able to take an instruction, to tune the vector of the query embedding itself.
+For example, \gls{e5instruct} expects a one-sentence description of the task in front of every query~\autocite{wang2024e5multilingual}.
+Furthermore, it is possible, that the dense retriever models are able to improve their performance, when more context is given to them.
+It could be for example helpful, to pad the query string or also to pad the designation of the concepts, such that the embedding, is able to encode a richer meaning.
+This thesis also investigates, if such padding or contextual enrichments are able to improve the quality of the returned concepts for the medical context.
+
+This thesis calls this step: Rendering of the Embedded Texts.
+It is the step, where the input string gets enriched with more contextual information.
+This thesis has implemented a Python renderer, that is able to use metadata, that is provided by the datasets.
+The metadata can be for example the language of the designation, or it can also be the origin of the dataset.
+
+Those metadata fields are called ingredients for the renderer.
+Those ingredients can be arbitrarily chained by a template.
+This thesis uses the bare template, which is just the designation text itself, by default.
+However, some models are trained in a specific way, such that a performance boost is expected, with an alternative template.
+As mentioned before, the \gls{e5instruct} model, is trained to use a query instruction to increase the quality of searches.
+Also the \gls{arctic} model uses its own \mbox{``query:\ ''} prefix for searches.
+Its own documentation advises to use this \mbox{``query:\ ''} prefix for the best search results~\autocite{arctic2024modelcard}.
+This thesis therefore uses the bare template for \gls{biolord}.
+For the \gls{arctic} model, this thesis uses the \mbox{``query:\ ''} prefix, and for the \gls{e5instruct} model, the label template together with its instruction is used.
+The models expect exactly those setups, and all measurements of other combinations, performed worse for each model.
+The prefixes raised the \gls{ndcg}@10 a bit, by about 0.05 for \gls{e5instruct} and about 0.02 for \gls{arctic} in comparison to the bare template.
+The numbers are on average over the 20 dataset splits.
+The padded (templated) documents did not perform best for any of the models, and were therefore not chosen.
+
+Some template options are displayed and shown in \cref{lst:renderer} together with the origins of their ingredients.
+
+\begin{datalisting}
+\begin{lstlisting}[style=render, caption={[Rendering of the embedded texts]Rendering of the embedded texts: a template is filled with the ingredients of the terminologies}, label={lst:renderer}]
+1 ingredients of the title of @I10@
+    text             Essentielle (primäre) Hypertonie
+    language         de
+    system           ICD-10-GM
+    system_name      ICD10GM
+    system_title_de  Internationale statistische Klassifikation der
+                     Krankheiten und verwandter Gesundheitsprobleme
+    kind             Default
+1 ingredients of the query
+    text             Bluthochdruck
+    system           ICD-10-GM   (from the systems filter)
+
+2 templates on the index side, one vector field each
+    bare       {text}  -> Essentielle (primäre) Hypertonie
+    label      {text} | {system}
+      -> Essentielle (primäre) Hypertonie | ICD-10-GM
+    templated  Das Konzept ist Teil des Codesystems '{system_name}',
+               einem System für '{system_title_de}'. {kind}: Das
+               Konzept '{text}'
+      -> Das Konzept ist Teil des Codesystems 'ICD10GM', einem
+         System für 'Internationale statistische Klassifikation
+         der Krankheiten und verwandter Gesundheitsprobleme'.
+         Default: Das Konzept 'Essentielle (primäre) Hypertonie'
+2 templates on the query side
+    bare          {text}          -> Bluthochdruck
+    arctic_query  query: {text}   -> query: Bluthochdruck
+    e5_instruct   Instruct: Given a German or English medical term,
+                  retrieve terminology concepts with the same
+                  meaning\nQuery: {text}
+      -> Instruct: ... same meaning\nQuery: Bluthochdruck
+\end{lstlisting}
+\end{datalisting}
+
+All results in \chapref{ch:results} use those setups.
+
+\section{Threats to Validity}
+\label{sec:data-quality}
+
+The benchmark is set up, such to give a genuinely fair comparison for lexical vs dense \gls{ir}.
+As the benchmark measures the search system, the introduced search system is set up a bit differently, than a real full-fledged production system would be set up.
+For example, the shown setup for the benchmark, does not put the synonyms of its concepts into the Lucene index.
+A full-fledged production system, would include those, to increase the quality of the searches.
+Both lexical and dense \gls{ir} are expected to get improved search quality.
+
+Some features, such as fuzzy matching for the lexical search, are also intentionally disabled to measure the real lexical vs dense \gls{ir} gap.
+
+Those decisions, however, show the general advantages of dense \gls{ir}.
+A system, that is built upon a lexical search system, has many dials that need to be tuned and optimized individually.
+Even for every added supported language, some tuning is required.
+In principle, the strength of the dense \gls{ir} approach, is simply put, that all of those optimizations can be done autonomously during the training process itself.
+And all of those tuned dials end up in the model itself, greatly simplifying the tuning process of the production system itself.
+\chapref{ch:results} discusses, whether those potential strengths also carry over into the applied medical use case.
+
+On the one hand, as a real full-fledged production search system would also include synonyms, it is expected, that the real-world performance would be even better (both for lexical and dense \gls{ir})~\autocite{kreuzthaler2024icd10}.
+On the other hand, to evaluate the real-world performance in a fair manner, queries of real users of the system would be needed to evaluate the searches further.
+Those real queries are likely harder than the publisher-written queries of this benchmark, as clinicians tend to enter short, abbreviated and sometimes misspelled text~\autocite{kreuzthaler2024icd10}, so this effect could lower the scores again.
+
+Further, as there is only a binary relevance score, near misses would be counted as a full miss.
+For example, if the query ``Altersschwerhörigkeit'' of \cref{lst:eval-sequence} returned only H91.9 (``Hörverlust, nicht näher bezeichnet''), this result would count exactly as wrong as an unrelated code, although it is a less specific sibling of the expected H91.1.
+
+Also, the training of the selected models needs to be taken into consideration as well.
+This thesis does not do any fine-tuning of the models' weights or any other kind of training.
+For this reason, it is a zero-shot benchmark (\cref{subsec:zeroshot}).
+However, the selected models need to be evaluated carefully, and it needs to be checked, whether they may have already been trained on some of the terminologies, that this benchmark measures.
+
+\cref{subsec:models-under-comparison} presents the chosen models in more detail and looks at those points more closely.
+
+\section{Experimental Setup}
+\label{sec:experimental-setup}
+
+The introduced benchmark setup is built model-agnostic on purpose.
+Updated and better-performing models can be expected to be released in the future.
+This benchmark is purposely built to test and verify the search quality of newer models.
+It is easy to integrate a new model because even components like the renderer of the embedded texts are built modularly and are easy to update.
+
+This thesis however focuses on and compares three open-weight models that follow different training philosophies.
+\cref{subsec:models-under-comparison} presents those models, and \cref{subsec:execution-paths} describes how the benchmarks are run.
+
+\subsection{Models under Comparison}
+\label{subsec:models-under-comparison}
+
+This thesis compares the models multilingual-e5-large-instruct (\glsxtrshort{e5instruct}), Arctic Embed L v2.0 (\glsxtrshort{arctic}) and BioLORD-2023-M (\glsxtrshort{biolord}).
+Those models were selected because each focuses on a different philosophy, that this thesis compares directly.
+\cref{tab:models} lists those selected models.
+
+\begin{table}[H]
+\centering
+\setlength{\extrarowheight}{2pt}
+\caption[Compared models]{The three compared embedding models}
+\label{tab:models}
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}
+\toprule
+ & \textbf{multilingual-e5-large-instruct}~\autocite{wang2024e5multilingual} & \textbf{\mbox{Arctic Embed L v2.0}} \autocite{merrick2024arctic} & \textbf{\mbox{BioLORD-2023-M}} \autocite{remy2024biolord} \\
+\midrule
+Philosophy & instruction tuning & general retrieval & medical knowledge \\
+Medical data & not targeted & not targeted & targeted \\
+Body & \gls{xlmr} large & \gls{xlmr} large & \gls{xlmr} base \\
+Size & 0.56B & 0.57B & 0.28B \\
+Query prefix & \texttt{Instruct: \ldots{} Query: } & \texttt{query: } & none \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+At the point of selection, the \gls{arctic} model was the best-performing multilingual model of its size on the retrieval benchmarks MTEB Retrieval and CLEF~\autocite{merrick2024arctic}.
+This thesis uses this model to represent the state-of-the-art general embedding performance.
+The \gls{e5instruct} model family performs a bit weaker on those benchmarks~\autocite{merrick2024arctic}, however, it was instruction-tuned.
+The query can be extended, to hold instructions, for a task-specific dense search approach.
+Last but not least, the \gls{biolord} model is chosen, as it was specifically trained on medical data.
+Its training does not focus on generic searches~\autocite{remy2024biolord}, however, as this thesis focuses on medical terminology only, it is interesting, whether \gls{biolord} is able to outperform the other models in the domain-specific context it was trained on.
+
+All models are based on the \gls{xlmr} model introduced in \cref{subsec:recipe}.
+All models therefore, have a base, that is already trained to understand multiple languages.
+This is needed, as this thesis evaluates, whether not just the semantic gap can be closed, but the language gap as well.
+\gls{arctic} and \gls{e5instruct} use the \gls{xlmr} large body as a base foundation.
+\gls{biolord}, in contrast, uses the \gls{xlmr} base foundation.
+For this reason, the \gls{biolord} model has fewer weights and is smaller (0.28B parameters) than the other models: \gls{arctic} (0.57B) and \gls{e5instruct} (0.56B).
+It is interesting to see, if this smaller domain-specific model is able to outperform the bigger models that perform better at generic tasks.
+All three models also use the same \gls{xlmr} tokenizer.
+This means, that all German compound words are split into the same pieces for every model.
+The bodies of \gls{arctic} and \gls{e5instruct} are identical in shape (since they share the exact same foundation).
+The search quality only depends on their different training.
+The \gls{arctic} and \gls{e5instruct} models, were not trained on medical data specifically.
+They used web crawls such as mC4 and CC News, and scientific abstracts (S2ORC)~\autocite{wang2024e5multilingual,merrick2024arctic}.
+\gls{e5instruct} also used 500,000 synthetically generated training examples to fine-tune the model further.
+Those training examples were generated with GPT-3.5 and GPT-4~\autocite{wang2024e5multilingual}.
+Medical data could have been in those training data by coincidence as well.
+However, both models focus on general search, and represent a strong general solution, for dense \gls{ir}.
+
+\gls{biolord} on the other hand, was trained specifically on medical data.
+It was trained with \gls{umls} concept names and their definitions.
+For training, \gls{biolord} used 400,000 definitions, that were generated by GPT-3.5 with \gls{snomedct} as its context~\autocite{remy2024biolord}.
+Concepts from \gls{loinc} and \gls{snomedct} were also used inside the training set, as both are part of \gls{umls}.
+From \gls{snomedct}, even German translations were used~\autocite{remy2024biolord}.
+\gls{biolord} is therefore not a fully zero-shot search anymore on the \gls{snomedct} and \gls{loinc} dataset splits.
+Some datasets, like the \gls{snomedct} and \gls{loinc} datasets, need to be evaluated carefully.
+This includes all \gls{snomedct} datasets, and the English \gls{loinc} and Orphanet datasets.
+Some terminologies like the ones of the \gls{bfarm}, are not listed explicitly, and their German titles are likely not included in the training set, as only English \gls{umls} names were used~\autocite{remy2024biolord}.
+For \gls{icd10gm}, \gls{ops}, \glsxtrshort{icdo3}, \glsxtrshort{icf} and the German \gls{loinc} and Orphanet datasets, no exposure is documented.
+This thesis assumes, that those datasets are not in the training data and therefore represent a clean test of its domain knowledge.
+The results are used, to evaluate, if specific domain knowledge, is able to beat generic domain knowledge.
+
+All three models are compared against the lexical baseline \gls{bm25}.
+This lexical baseline is still strong and often hard to beat~\autocite{thakur2021beir}.
+The benchmark measures it in the two variants of \cref{sec:corpus-stats}: on whole words, and on padded character 3-grams.
+Both the lexical and the dense search run through the same search service pipeline, so that the same terminology filter and language filter are applied.
+
+This thesis marks \gls{bm25} on words with a grey dashed line \markBMword, \gls{bm25} on character 3-grams with a black line \markBMgram, \gls{arctic} with an orange triangle \markArctic, \gls{e5instruct} with a green diamond \markEfive{} and \gls{biolord} with a purple circle \markBiolord{} in all figures.
+Where a figure shows single points instead of lines, both \gls{bm25} variants are drawn as squares in the same colors.
+
+\subsection{Execution Paths and Measurement Protocol}
+\label{subsec:execution-paths}
+
+The benchmark is designed to measure the same search behavior, that the end user would see as well.
+For this reason, the full Lucene index needs to be built in step 1 (the index build), before the benchmark can measure the deployed system in step 2 (the benchmark sweep).
+Whenever a change is tested, that alters the Lucene index itself, step 1 needs to be rerun.
+If just the query side is changed for example, only step 2 needs to be rerun.
+
+The benchmark measures the search service directly and queries the search service therefore via HTTP calls (like a user would do as well).
+Batches of 256 queries are combined into one HTTP call to reduce the network and HTTP call overhead.
+For each dataset split, at most 5,000 queries are sampled with a fixed seed.
+This ensures, that every release is measured with the same queries.
+All metrics range (e.g.\ Hits@k, or \gls{ndcg}@k) from 0 (no query returned a relevant concept) to 1 (perfect search results), so a difference of 0.01 is one percentage point.
+Statistically, 5,000 queries per dataset split give a bound of $\pm 0.014$ at worst.\footnote{$\mathrm{SE} = \sigma / \sqrt{n} \leq 0.5 / \sqrt{5000} \approx 0.0071$ (a score between 0 and 1 has $\sigma \leq 0.5$); 95\,\% interval: $\pm 1.96 \cdot \mathrm{SE} \approx \pm 0.014$.}
+For example, if a sample of 5,000 queries scores 0.534, the score across all queries lies between 0.520 and 0.548 with a probability of 95\,\%.
+Splits smaller than 5,000 queries are measured in full.
+In total, 87,551 of the 1,157,711 queries are measured.\footnote{17 dataset splits with 5,000 queries each, and three smaller dataset splits: $17 \cdot 5{,}000 + 938 + 1{,}399 + 214 = 87{,}551$.}
+Measuring all queries inside the CI/CD pipeline would take roughly 48\,hours for the benchmark sweep alone.\footnote{Measured from a full run. Most of the time goes to the \gls{snomedct} dataset splits, which hold most of the queries and the largest corpus.}
+
+For reproducibility, the whole system is pinned before each run: the commits of all repositories, the exact releases of the terminologies (\cref{tab:releases}) and the checksums of the built datasets, and the model checkpoints with their SHA checksums.
+Furthermore, the components themselves check each other's pins.
+When they do not match the expected pins, the services refuse to answer a search request.
+The system is built and tested in an automated fashion inside a CI/CD pipeline.
+This is done, to ensure the quality of the search results cannot drift by accident.
+
+The benchmark can either be run in the exact mode or by using the \gls{ann} approach, which, as the name suggests, is not always 100\,\% accurate.
+The exact mode compares the query vector with the vector of every index entry (linear runtime), while the \gls{ann} search (roughly logarithmic runtime) follows a graph of shortcuts through the vectors and is therefore much faster, but can occasionally miss an index entry.
+The \gls{ann} approach can be tuned with its beam width, i.e.\ the number of candidates the graph search collects before the best ones are returned, as a trade-off between speed and quality.
+The production system uses \gls{ann} search to be fast.
+The benchmark measures three dataset splits for one model with both modes and compares their metrics.
+The deployment mechanism is configured, such that any deviation in any reported metric, that is above 0.01 between the exact and \gls{ann} mode, gets rejected inside the CI/CD pipeline.
+In the reported run, \gls{biolord} (bare) differs by 0.0 between both modes.
+The largest difference of all checked retrievers is 0.0014.
+The benchmark uses the exact mode for all dense-search numbers in \chapref{ch:results}.
+
+Sometimes for a given query, two found index entries get exactly the same score, for example two nearly identical titles under \gls{bm25}.
+The Lucene index builder writes the index with several threads in parallel, so the stored order in the index can differ from one build to the next.
+Which of those found index entries ranks first is then arbitrary.
+This can result in a tie-order floor, where the same query would have been a hit before, but is counted as a miss in a rebuilt index.
+The largest tie-order floor measured between two builds of the same index configuration, was $-0.0006$ in Recall@100 on the \gls{snomedct} synonym split, while all \gls{ndcg}@10 values stayed identical.
+This means, out of 5,000 queries, three queries switched from a hit to a miss.
+
+Step 1 runs with eight GTX 1080 Ti \glspl{gpu} in parallel and takes more than 1.5\,hours (\cref{fig:index-utilisation}).
+Embedding the documents takes 11 minutes for \gls{biolord}, 25 minutes for \gls{e5instruct} and 21 minutes for \gls{arctic}.
+The Lucene build step afterwards needs up to 90\,GiB of RAM.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{index-utilisation}
+\caption[Resource usage of the index build]{Resource usage of the index build: CPU, RAM, GPU compute and GPU memory (eight GTX 1080 Ti)}
+\label{fig:index-utilisation}
+\end{figure}
+
+Step 2 is largely CPU-bound, and only needs one \gls{gpu} and about two hours to complete (\cref{fig:benchmark-utilisation}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{benchmark-utilisation}
+\caption[Resource usage of the benchmark sweep]{Resource usage of the benchmark sweep: CPU, RAM, GPU compute and GPU memory (one GTX 1080 Ti)}
+\label{fig:benchmark-utilisation}
+\end{figure}
+
+The whole CI/CD run, together with end-to-end tests and deployment takes about 5.5\,hours, as measured for the reported release.
+
+The \glspl{gpu} have 11\,GiB of VRAM.
+As described in \cref{sec:model-sizes}, decoder-based models like E5-Mistral-7B-instruct~\autocite{wang2024e5mistral} do not physically fit on a single \gls{gpu}, because it does not have enough VRAM.
+Even when split across several \glspl{gpu}, such a model holds about 12 times the parameters of \gls{arctic} (7.11B vs 0.57B), so its embedding phase in step 1 would take many hours instead of the 21~minutes of \gls{arctic}.
+The search latency would also increase, as every query has to be embedded by the same model.
+Also, the model produces 4096-dimensional embedding vectors, however, the Lucene vector search only supports up to 1024 dimensions by default.
+For those reasons, the E5-Mistral model is not taken into account for this thesis.
+
+\section{Implementation and Reproducibility}
+\label{sec:implementation}
+
+The whole benchmark is reproducible.
+The data provenance is well documented.
+Furthermore, the whole benchmark is tailored specifically, such that it is easily reusable by others as well.
+
+The source terminologies themselves are not redistributed with this thesis.
+Instead, the code that builds the benchmark is published, and every source file can be downloaded free of charge from its official publisher.
+Anyone can therefore rebuild the identical benchmark, without this thesis passing on the source data of the terminologies.
+
+\gls{ai} tools assisted the implementation of the benchmark (\cref{app:tools}).
+Its correctness is validated by unit tests of the assembly logic, end-to-end tests of the search system, a reconciliation of the statistics in \cref{sec:corpus-stats} against the counts of the published source releases, and a manual check of a sample of the query-code pairs.

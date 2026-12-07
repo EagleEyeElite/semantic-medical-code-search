@@ -1,0 +1,252 @@
+
+\documentclass[11pt, oneside, openany]{cklthesis}
+
+\newif\iffinalsubmission
+\ifdefined\FINALSUBMISSION\finalsubmissiontrue\else\finalsubmissionfalse\fi
+
+\graphicspath{{assets/figures/}}
+
+\usepackage{subcaption}
+\captionsetup{textformat=period}
+\captionsetup[figure]{position=bottom}
+\captionsetup[table]{position=top}
+\usepackage{enumitem}
+\setlist{leftmargin=\thesisindent}
+\usepackage{tabularray}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{pifont}
+\usepackage{hhline}
+\usepackage{rotating}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing,calc}
+\definecolor{thesisgray}{gray}{0.45}
+\definecolor{retrEfive}{HTML}{1BAF7A}
+\definecolor{retrArctic}{HTML}{EB6834}
+\definecolor{retrBiolord}{HTML}{6250D6}
+\newcommand{\markEfive}{\tikz[baseline=-0.6ex]\fill[retrEfive] (0,0.384em)--(0.384em,0)--(0,-0.384em)--(-0.384em,0)--cycle;}
+\newcommand{\markArctic}{\tikz[baseline=-0.6ex]\fill[retrArctic] (0,0.4em)--(0.38em,-0.248em)--(-0.38em,-0.248em)--cycle;}
+\newcommand{\markBiolord}{\tikz[baseline=-0.6ex]\fill[retrBiolord] (0,0) circle (0.32em);}
+\definecolor{retrBMword}{HTML}{9A9A9A}
+\newcommand{\markBMword}{\tikz[baseline=-0.6ex]\draw[retrBMword,line width=1.5pt,dash pattern=on 4.5pt off 3pt] (0,0)--(19.5pt,0);}
+\newcommand{\markBMgram}{\tikz[baseline=-0.6ex]\draw[black,line width=1.5pt] (0,0)--(19.5pt,0);}
+\usepackage{titlesec}
+\titlespacing*{\paragraph}{0pt}{0pt}{0.5em}
+\usepackage[ngerman,english]{babel}
+\addto\captionsenglish{\renewcommand{\contentsname}{Table of Contents}}
+\usepackage{xurl}
+
+\usepackage{csquotes}
+\usepackage[backend=biber, style=ieee]{biblatex}
+\addbibresource{bib/bibliography.bib}
+\setlength{\bibitemsep}{\thesislistparskip}
+\setlength{\biblabelsep}{0.5em}
+
+\defbibheading{thesisbibliography}[\bibname]{%
+  \chapter*{#1}%
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{#1}%
+  \removelastskip\vskip\thesislistgroupskip}
+
+\defbibenvironment{bibliography}
+  {\list
+     {\printtext[labelnumberwidth]{%
+        \printfield{labelprefix}%
+        \printfield{labelnumber}}}
+     {\setlength{\labelwidth}{\labelnumberwidth}%
+      \setlength{\leftmargin}{\labelwidth}%
+      \setlength{\labelsep}{\biblabelsep}%
+      \addtolength{\leftmargin}{\labelsep}%
+      \setlength{\itemsep}{\bibitemsep}%
+      \setlength{\parsep}{\bibparsep}%
+      \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}%
+      \renewcommand*{\makelabel}[1]{##1\hss}}}
+  {\endlist}
+  {\item}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Pagella Math}
+\usepackage{microtype}
+\usepackage{transparent}
+\emergencystretch=1em
+\ifdefined\pdfsuppresswarningpagegroup\pdfsuppresswarningpagegroup=1\fi
+
+\usepackage[ragged,bottom]{footmisc}
+\makeatletter
+\renewcommand\@makefntext[1]{%
+  \setlength\leftskip{\thesisindent}\parindent\z@\rightskip\z@ plus 1fil\relax
+  \noindent\llap{\@makefnmark\,}#1}
+\makeatother
+\usepackage{etoolbox}
+\appto{\bibfont}{\raggedright}
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\usepackage[record,abbreviations,nomain,nonumberlist,toc]{glossaries-extra}
+
+\setabbreviationstyle[abbreviation]{long-short}
+\GlsXtrSetDefaultGlsOpts{noindex}
+
+\GlsXtrLoadResources[src={bib/abbreviations}, selection={all}, match={user1=ir},    group={ir}]
+\GlsXtrLoadResources[src={bib/abbreviations}, selection={all}, match={user1=ml},    group={ml}]
+\GlsXtrLoadResources[src={bib/abbreviations}, selection={all}, match={user1=model}, group={model}]
+\GlsXtrLoadResources[src={bib/abbreviations}, selection={all}, match={user1=med},   group={med}]
+\GlsXtrLoadResources[src={bib/abbreviations}, selection={all}, match={user1=infra}, group={infra}]
+\GlsXtrLoadResources[src={bib/abbreviations}, selection={all}, match={user1=org},   group={org}]
+
+\glsxtrsetgrouptitle{ir}{Information Retrieval \& Evaluation}
+\glsxtrsetgrouptitle{ml}{Machine Learning \& NLP}
+\glsxtrsetgrouptitle{model}{Embedding \& Language Models}
+\glsxtrsetgrouptitle{med}{Medical Terminologies \& Standards}
+\glsxtrsetgrouptitle{infra}{Infrastructure \& Tooling}
+\glsxtrsetgrouptitle{org}{Institutions}
+
+\glssetwidest{SNOMED CT~}
+
+\renewcommand*{\glstreenamefmt}[1]{\textmd{#1}}
+
+\makeatletter
+\newcommand{\fl@entryfmt}[2]{\@dottedtocline{1}{\thesisindent}{\tocnumwidth}{#1}{#2}}
+\let\fl@chaphead\thesislistgrouphead
+\newcommand{\fl@pend@lof}{}\newcommand{\fl@mark@lof}[1]{\gdef\fl@pend@lof{#1}}
+\renewcommand{\l@figure}[2]{\ifx\fl@pend@lof\@empty\else\fl@chaphead{\fl@pend@lof}\gdef\fl@pend@lof{}\fi\fl@entryfmt{#1}{#2}}
+\newcommand{\fl@pend@lot}{}\newcommand{\fl@mark@lot}[1]{\gdef\fl@pend@lot{#1}}
+\renewcommand{\l@table}[2]{\ifx\fl@pend@lot\@empty\else\fl@chaphead{\fl@pend@lot}\gdef\fl@pend@lot{}\fi\fl@entryfmt{#1}{#2}}
+\newcommand{\fl@pend@lol}{}\newcommand{\fl@mark@lol}[1]{\gdef\fl@pend@lol{#1}}
+\renewcommand{\l@lstlisting}[2]{\ifx\fl@pend@lol\@empty\else\fl@chaphead{\fl@pend@lol}\gdef\fl@pend@lol{}\fi\fl@entryfmt{#1}{#2}}
+\newcommand{\thesisglossarybody}{%
+  \renewenvironment{theglossary}{\def\@gls@prevlevel{-1}}{\par}}
+\def\fl@toc{toc}\def\fl@chap{chapter}
+\let\fl@origaddcl\addcontentsline
+\renewcommand{\addcontentsline}[3]{%
+  \fl@origaddcl{#1}{#2}{#3}%
+  \def\fl@tmpa{#1}\def\fl@tmpb{#2}%
+  \ifx\fl@tmpa\fl@toc\ifx\fl@tmpb\fl@chap
+    \addtocontents{lof}{\protect\fl@mark@lof{#3}}%
+    \addtocontents{lot}{\protect\fl@mark@lot{#3}}%
+    \addtocontents{lol}{\protect\fl@mark@lol{#3}}%
+  \fi\fi}
+\makeatother
+
+\newcommand{\chaptersizeratio}{2.0}
+\newcommand{\chapterleadratio}{1.2}
+\newcommand{\thesisheadingfont}{%
+  \normalfont\bfseries\fontsize{\thesischaptersize}{\thesischapterlead}\selectfont}
+
+\newcommand{\headingnumbersep}{0.6em}
+\titleformat{\chapter}[hang]{\thesisheadingfont\raggedright}{\thechapter}{\headingnumbersep}{}
+\newlength{\thesischapterbefore}
+\pretocmd{\chapter}{%
+  \setlength{\thesischapterbefore}{\dimexpr 50pt+\thesisparskip-\parskip\relax}}{}{}
+\titlespacing*{\chapter}{0pt}{\thesischapterbefore}{40pt}
+
+\newcommand{\sectionsizeratio}{1.3333}
+\newcommand{\sectionleadratio}{1.1875}
+\makeatletter
+\AtBeginDocument{%
+  \@tempdima=\sectionsizeratio\dimexpr\f@size pt\relax
+  \edef\thesissectionsize{\strip@pt\@tempdima}%
+  \@tempdimb=\sectionleadratio\@tempdima
+  \edef\thesissectionlead{\strip@pt\@tempdimb}%
+  \@tempdima=\chaptersizeratio\dimexpr\f@size pt\relax
+  \edef\thesischaptersize{\strip@pt\@tempdima}%
+  \@tempdimb=\chapterleadratio\@tempdima
+  \edef\thesischapterlead{\strip@pt\@tempdimb}%
+}
+\makeatother
+\titleformat{\section}      {\normalfont\fontsize{\thesissectionsize}{\thesissectionlead}\selectfont\bfseries\raggedright}{\thesection}{\headingnumbersep}{}
+\titleformat{\subsection}   {\normalfont\normalsize\bfseries\raggedright}{\thesubsection}{\headingnumbersep}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\raggedright}{\thesubsubsection}{\headingnumbersep}{}
+
+\titlespacing*{\section}      {0pt}{3.4ex plus .8ex minus .2ex}{1.6ex plus .2ex}
+\titlespacing*{\subsection}   {0pt}{2.8ex plus .6ex minus .2ex}{1.0ex plus .2ex}
+\titlespacing*{\subsubsection}{0pt}{2.4ex plus .5ex minus .2ex}{0.7ex plus .2ex}
+\makeatletter
+\g@addto@macro\@afterheading{\vspace{-\parskip}}
+\makeatother
+
+\usepackage[capitalise,nameinlink]{cleveref}
+\crefname{appendix}{Appendix}{Appendices}
+\Crefname{appendix}{Appendix}{Appendices}
+\crefname{figure}{Figure}{Figures}
+\Crefname{figure}{Figure}{Figures}
+\newcommand*{\chapref}[1]{\hyperref[#1]{\cref*{#1}~(\nameref*{#1})}}
+\title{\ttitle}
+
+\begin{document}
+
+\frontmatter
+
+\fancyhf{}
+\cfoot{\rmfamily\thepage}
+
+\pagestyle{fancy}
+
+\hypersetup{pdftitle={\ttitle}}
+\hypersetup{pdfsubject=\subjectname}
+\hypersetup{pdfauthor=\authornames}
+\hypersetup{pdfkeywords=\keywordnames}
+
+\input{front/cover}
+
+\input{front/statement}
+\input{front/abstract}
+
+\lhead{\thesisrunningheadfont Table of Contents}
+\tableofcontents
+\lhead{}
+
+\renewcommand{\lstlistlistingname}{List of Listings}%
+\begin{listpage}
+\frontmatterlist{List of Figures}{\listoffigures}
+\frontmatterlist{List of Tables}{\listoftables}
+\frontmatterlist{List of Listings}{\lstlistoflistings}
+\end{listpage}
+\lhead{}
+
+\clearpage
+\lhead{\thesisrunningheadfont List of Abbreviations}
+\begin{listpage}
+\newcommand{\abbrgrouphead}[1]{\thesislistgrouphead{\glsgetgrouptitle{#1}}}
+\printunsrtglossary[type=abbreviations, title={List of Abbreviations}, style={alttreegroup},
+  preamble={\setlength{\leftskip}{\thesisindent}\let\glsgroupheading\abbrgrouphead
+            \thesisglossarybody \renewcommand*{\glsgroupskip}{}}]%
+\end{listpage}
+\clearpage
+\lhead{}
+
+\mainmatter
+\setcounter{footnote}{0}
+
+\pagestyle{fancy}
+
+\fancyhf{}
+\lhead{\itshape\smartsectionhead}
+\cfoot{\rmfamily\thepage}
+
+\input{chapters/01-introduction}
+\input{chapters/02-background}
+\input{chapters/03-related-work}
+\input{chapters/04-requirements}
+\input{chapters/05-methodology}
+\input{chapters/06-results}
+\input{chapters/07-conclusion}
+
+\label{Bibliography}
+
+\lhead{\thesisrunningheadfont Bibliography}
+
+\begin{listpage}
+\printbibliography[heading=thesisbibliography, title={Bibliography}]
+\end{listpage}
+\clearpage
+
+\lhead{\itshape\smartsectionhead}
+\appendix
+\crefalias{chapter}{appendix}
+\input{chapters/C-tools-usage}
+
+\end{document}

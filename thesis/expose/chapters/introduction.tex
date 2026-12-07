@@ -1,0 +1,231 @@
+
+\section{Introduction}
+\label{sec:introduction}
+
+Classical search engines retrieve documents by matching keywords against an inverted
+index.
+Each document is tokenised into terms; at query time the engine scores candidates
+by how often and how specifically the query terms appear---a principle formalised as
+\emph{Best Match~25} (BM25)~\citep{robertson2009bm25}.
+Systems such as Apache Lucene
+implement this approach and power the search backends of many health-IT products.
+For a query to succeed, the user must enter tokens that \emph{exactly} appear in the
+target document: searching for \emph{``back pain''} will not
+return a document titled \emph{``Rückenschmerzen''}, because
+no token overlaps.
+
+In healthcare, this limitation is particularly acute.
+International and national
+organisations maintain large medical classification systems and ontologies\footnote{
+A \emph{classification system} (e.g.\ ICD-10-GM, OPS) is a hierarchical, finite list
+of codes organised along fixed axes for documentation and billing. An \emph{ontology}
+(e.g.\ SNOMED~CT) additionally models concepts and their formal relations such as
+\emph{is-a} or \emph{finding-site}. The two are used interchangeably in everyday
+language but differ in expressiveness and intended use.}
+to standardise clinical documentation:
+SNOMED~CT\footnote{Systematized Nomenclature of Medicine -- Clinical Terms} provides
+a comprehensive clinical terminology with over 350\,000 concepts,
+ICD-10-GM\footnote{International Classification of Diseases, 10th Revision, German
+Modification} covers diagnoses, and OPS\footnote{Operationen- und
+Prozedurenschlüssel} catalogues surgical and therapeutic procedures used in the
+German healthcare system.
+ICD-10-GM and OPS are distributed as
+FHIR\footnote{Fast Healthcare Interoperability Resources~\citep{fhir2019}}
+terminology packages on the BfArM portal~\citep{bfarm2024}; SNOMED~CT is shipped as
+a release package and loaded into terminology servers.
+Both formats are consumed by terminology servers and electronic health record (EHR)
+systems.
+
+Although these coding systems share the goal of unambiguous clinical coding, their
+overlap is imperfect.
+SNOMED~CT and ICD-10-GM, for example, classify concepts along
+different axes: SNOMED~CT is clinically detailed, whereas ICD-10-GM groups diagnoses
+for billing and epidemiology.
+Moreover, not all coding systems are available in all
+languages: a clinician querying the German OPS catalogue in English---or simply using
+everyday language rather than the official canonical term---will receive no results
+from a keyword-based search.
+
+As a consequence, many clinical records end up linked to incorrect or missing codes.
+Systematic reviews confirm that selecting an appropriate concept from SNOMED~CT is
+not a trivial task, and that users often resort to free-text
+entry instead of structured codes.
+An intuitive search that
+understands the \emph{meaning} of a query rather than requiring its \emph{exact
+wording} would enable clinicians to find the correct code with minimal effort,
+leading to better data quality and, ultimately, better patient care.
+
+Beyond manual code lookup, semantic retrieval over German medical terminology
+enables several further use cases.
+Clinician-facing decision support is one: as a physician enters free text in
+an electronic health record, candidate ICD-10-GM or OPS codes can be suggested
+in the background, reducing the burden of manual coding.
+A second is automatic cross-coding-system bridging---linking codes between
+classification systems (e.g.\ ICD-10~$\leftrightarrow$~ICD-11) or between
+classifications and adjacent code systems such as LOINC or SNOMED~CT---which
+is otherwise blocked by lexical mismatch and currently requires manual
+curation.
+
+\subsection{Semantic Search with Neural Language Models}
+\label{subsec:semantic-search}
+
+The introduction of the Transformer architecture~\citep{vaswani2017attention}
+disruptively changed the search and natural language processing landscape.
+Its self-attention mechanism
+allows a model to weigh every token in a sequence against every other, capturing
+long-range dependencies without the sequential bottleneck of recurrent networks.
+BERT~\citep{devlin2019bert}, an encoder-only Transformer pre-trained on large
+text corpora with masked language modelling, quickly became the foundation for a
+wide range of downstream tasks, including information retrieval.
+Figure~\ref{fig:transformer-architecture} shows the Transformer architecture.
+BERT uses only the encoder (left half): input tokens are embedded, combined with
+positional encodings, and passed through a stack of $N$ identical layers, each
+containing a multi-head self-attention sub-layer and a position-wise feed-forward
+network, connected by residual connections and layer normalisation.
+The resulting
+output vectors capture the semantic meaning of the input text, which makes them
+suitable as dense representations for downstream tasks such as similarity search.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.38\textwidth]{pictures/transformer-architecture}
+\caption{The Transformer architecture~\citep{vaswani2017attention}. BERT uses only
+the encoder (left): $N\!=\!12$ layers (base) or $N\!=\!24$ (large).}
+\label{fig:transformer-architecture}
+\end{figure}
+
+Figure~\ref{fig:attention-heatmap} illustrates how self-attention works in
+practice: in a DistilBERT sentiment classifier, the attention weights at
+layer~4 reveal that most tokens attend heavily to the word \emph{``best''}---the
+single token that determines whether the sentence is positive or negative.
+This shows that the model has learned to focus on the semantically decisive
+token, a property that can also be inspected in medical retrieval models.
+
+\begin{figure}[H]
+\centering
+\includesvg[width=0.5\textwidth]{pictures/attention-heatmap}
+\caption{Self-attention weights (layer~4, averaged over 12~heads) for the
+sentence \emph{``This was one of the best movies I have ever seen.''}
+The model concentrates on \emph{``best''} as the most informative token for
+sentiment classification.\protect\footnotemark}
+\label{fig:attention-heatmap}
+\end{figure}
+\footnotetext{Produced as part of the Deep Learning~2 module at TU~Berlin.}
+
+Approaches for searching by meaning span a spectrum from purely lexical methods
+such as BM25 to fully neural methods built on BERT and its successors.
+They differ in the trade-off between retrieval speed and accuracy, and can be
+arranged on a spectrum (Figure~\ref{fig:retrieval-spectrum}):
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \newcommand{\margin}{1.6cm}
+  \pgfmathsetlengthmacro{\aw}{\textwidth-2*\margin}
+  \newcommand{\arrowheight}{0.35cm}
+  \newcommand{\thinheight}{0.06cm}
+
+  \newcommand{\lpad}{0.55cm}
+  \newcommand{\rpad}{0.75cm}
+  \pgfmathsetlengthmacro{\firstlabel}{\lpad}
+  \pgfmathsetlengthmacro{\lastlabel}{\aw-\rpad}
+  \pgfmathsetlengthmacro{\step}{(\lastlabel-\firstlabel)/4}
+
+  \node[anchor=south west, font=\small\bfseries] at (\firstlabel, \arrowheight+0.15cm) {Cheap \& fast};
+  \node[anchor=south east, font=\small\bfseries] at (\lastlabel, \arrowheight+0.15cm) {Expensive \& accurate};
+
+  \fill[black!70]
+    (0, \thinheight/2) -- (\aw-0.3cm, \arrowheight) -- (\aw, 0)
+    -- (\aw-0.3cm, -\arrowheight) -- (0, -\thinheight/2) -- cycle;
+
+  \foreach \i/\name/\sub in {
+    0/Lexical/(BM25),
+    1/Sparse/(SPLADE),
+    2/Dense/(SBERT),
+    3/Late-Interaction/(ColBERT),
+    4/Re-ranking/(Cross-Encoder)} {
+    \pgfmathsetlengthmacro{\xpos}{\firstlabel+\i*\step}
+    \node[anchor=north, font=\small, yshift=-0.15cm] at (\xpos, -\arrowheight) {\name};
+    \node[anchor=north, font=\footnotesize\color{black!60}, yshift=-0.55cm] at (\xpos, -\arrowheight) {\sub};
+  }
+\end{tikzpicture}
+\caption{The retrieval spectrum from fast lexical matching to accurate neural re-ranking.}
+\label{fig:retrieval-spectrum}
+\end{figure}
+
+\paragraph{Lexical retrieval (BM25).}
+BM25~\citep{robertson2009bm25} scores documents by term frequency and inverse
+document frequency.
+It is fast, well-understood, and remains a competitive zero-shot
+baseline---the BEIR benchmark~\citep{thakur2021beir} showed that many dense models
+underperform BM25 when queries share exact terms with documents.
+However, BM25
+fails completely when query and document use different words for the same concept:
+a query for \emph{``Bluthochdruck''} returns nothing for the code \emph{I10}, whose
+title is \emph{``Essentielle (primäre) Hypertonie''}, because the query shares no token
+with that title.
+Conversely, when a user searches
+by the code \emph{``I10''} itself, BM25 matches it immediately and reliably.
+
+\paragraph{Sparse learned retrieval (SPLADE).}
+SPLADE uses a BERT model to predict importance weights for
+vocabulary tokens, producing learned sparse vectors that are stored in a standard
+inverted index.
+This expands the document representation beyond its surface terms,
+bridging some vocabulary gaps while remaining compatible with existing Lucene
+infrastructure.
+
+\paragraph{Dense retrieval (Sentence-BERT).}
+Sentence-BERT (SBERT)~\citep{reimers2019sentence} encodes queries and documents
+independently with a siamese BERT network into fixed-size dense vectors, compared by
+cosine similarity.
+Because these vectors capture semantic meaning, dense retrieval
+addresses two barriers that BM25 cannot:
+\emph{semantic}---a German query \emph{``Bluthochdruck''} can retrieve the code \emph{I10},
+whose title \emph{``Essentielle (primäre) Hypertonie''} shares no token with the query,
+because the model has learned that they describe the same concept;
+and \emph{cross-language}---a query in English such as \emph{``back pain''}
+can retrieve the code \emph{M54}, titled \emph{``Rückenschmerzen''}, which is impossible with
+keyword matching.
+Ngo et al.~\citep{ngo2022semantic} confirmed this on SNOMED~CT, where their
+fine-tuned Triplet-BERT retrieves correct concepts with zero token overlap that
+BM25 misses entirely.
+However, precise identifiers such as codes can be lost when compressed into a
+single fixed-size vector, where BM25 would match them exactly.
+
+\paragraph{Late-interaction (ColBERT).}
+ColBERT retains \emph{all} token embeddings for both query and document rather than
+compressing each into a single vector.
+At retrieval time, each query token attends
+to all document tokens via a MaxSim operation, capturing fine-grained token-level
+interactions.
+This places ColBERT between dense bi-encoders and full cross-encoders
+in both accuracy and cost, at the expense of significantly larger index sizes
+(${\sim}50\times$).
+
+\paragraph{Re-ranking with cross-encoders.}
+At the expensive end of the spectrum, cross-encoders jointly encode query and document
+as a single BERT input, enabling full token-level attention.
+This yields the highest
+accuracy but cannot be pre-computed, adding latency per candidate.
+Cross-encoder
+re-ranking is a well-established technique but is not implemented in this
+thesis---the focus is on the bi-encoder stage.
+
+\medskip
+
+This thesis focuses on \textbf{dense retrieval} as the core approach, because it
+directly addresses both the \emph{semantic barrier} (different words for the same
+concept) and the \emph{language barrier} (German queries against English-origin
+coding systems).
+Late-interaction and cross-encoder models require per-candidate computation at
+query time, so their cost grows as $\mathcal{O}(n)$ in the size of the search space.
+Dense bi-encoders, by contrast, compress each document into a single vector offline;
+at query time, retrieval operates in $\mathcal{O}(\log n)$, making it a viable
+neural approach for first-stage retrieval over large terminology corpora.
+BM25 handles exact code lookups well and is already deployed in
+production; the unsolved challenge is finding the right code when the user does not
+know the exact term.
+The thesis compares the dense retrieval system against BM25 to
+demonstrate where semantic search provides value and where lexical matching remains
+sufficient.

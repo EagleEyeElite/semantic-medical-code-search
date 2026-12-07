@@ -1,0 +1,10 @@
+.git/
+.idea/
+.venv/
+.mvn/maven.config
+target/
+bruno/
+deploy/
+reverse-proxy/
+.env
+*.iml

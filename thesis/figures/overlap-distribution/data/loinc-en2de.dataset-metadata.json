@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "version": "2026.11.04-fb2b29a1",
+  "name": "loinc-en2de",
+  "code_system": "http://loinc.org",
+  "terminology_version": "2.82",
+  "corpus_documents": 18010,
+  "content_sha256": "a49a3f99a7752f4cd3eed37efc6f46a6c59329efa56b1e20b19ee031bd9f2aef"
+}

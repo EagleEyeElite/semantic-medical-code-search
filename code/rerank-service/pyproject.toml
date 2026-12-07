@@ -1,0 +1,86 @@
+[project]
+name = "rerank-service"
+version = "0.2.9"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "torch>=2.9.0",
+    "numpy>=1.26.0",
+    "fastapi>=0.115.0",
+    "transformers>=4.51.0",
+    "sentence-transformers>=3.0.0",
+    "hypercorn>=0.17.0",
+    "nvidia-ml-py>=12.0",
+    "pydantic>=2.0.0",
+    "torchaudio>=2.9.0",
+    "sentencepiece>=0.2.0",
+    "accelerate>=1.2.0",
+    "sacremoses>=0.1.0",
+    "protobuf>=4.0.0,<6.0.0",
+    "core-lib",
+    "gitlab-registry-lib",
+    #"vllm>=0.6.0",  # Not currently used
+    #"tf-keras>=2.18.0",  # Not currently used
+    "websockets>=17.1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx[http2]>=0.27",
+    "ruff>=0.14.3",
+    "pytest>=8.0.0",
+    "pytest-cov>=6.0.0",
+    "mypy>=1.14.0",
+    "bandit>=1.7.0",
+    "cyclonedx-bom>=7.2.1",
+    "notebook>=7.4.7",
+]
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+
+[tool.uv.sources]
+torch = [
+    # Use CUDA wheels by default, fall back to PyPI on macOS
+    { index = "pytorch", marker = "sys_platform != 'darwin'" },
+]
+torchaudio = [
+    # Use CUDA wheels by default, fall back to PyPI on macOS
+    { index = "pytorch", marker = "sys_platform != 'darwin'" },
+]
+core-lib = { path = "../core-lib", editable = true }
+# gitlab-registry-lib (model download from a GitLab model registry) is a private library and
+# not published; the models are on Hugging Face (see the root README).
+gitlab-registry-lib = { git = "ssh://git@gitlab.example.org/example/gitlab-registry-lib.git" }
+
+# Linter configuration
+[tool.ruff.lint]
+extend-select = ["E", "W", "I", "N", "UP", "B", "C4", "SIM"]
+
+# Mypy configuration
+[tool.mypy]
+strict = true
+
+# Static Application Security Testing (SAST)
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
+severity = "high"
+confidence = "high"
+
+# Test with coverage configuration
+[tool.pytest.ini_options]
+addopts = "--strict-markers --cov=src --cov-report=term-missing"
+pythonpath = ["src"]
+# Warnings that are about where the suite runs, not about this code:
+filterwarnings = [
+    # the CI runner has no GPU, so torch cannot reach NVML when it asks how
+    # many cards there are -- the tests that load models run on CPU there
+    "ignore:Can't initialize NVML:UserWarning",
+    # sentencepiece 0.2.1 (XLM-R's slow tokenizer; its latest release) is
+    # SWIG-generated, and Python 3.13 deprecates SWIG's types at import
+    "ignore:builtin type SwigPy.* has no __module__ attribute:DeprecationWarning",
+]
+[tool.coverage.run]
+omit = ["tests/*"]

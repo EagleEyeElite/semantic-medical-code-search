@@ -1,0 +1,658 @@
+{
+  "components" : {
+    "schemas" : {
+      "Match" : {
+        "description" : "A matched concept.",
+        "properties" : {
+          "code" : {
+            "example" : "G03.9",
+            "type" : "string"
+          },
+          "display" : {
+            "example" : "Meningitis, nicht näher bezeichnet",
+            "type" : "string"
+          },
+          "lang" : {
+            "description" : "The language of the designation that matched, \"de\" or \"en\": with several languages asked for, the one that scored this concept best.",
+            "example" : "de",
+            "type" : "string"
+          },
+          "rank" : {
+            "description" : "1-based position in this list.",
+            "example" : 1,
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "score" : {
+            "description" : "Raw score from the stage that produced it. See the pipeline's 'score'.",
+            "example" : 0.913,
+            "format" : "float",
+            "type" : "number"
+          },
+          "system" : {
+            "example" : "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+            "type" : "string"
+          },
+          "version" : {
+            "example" : 2026,
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "PipelineResults" : {
+        "description" : "One pipeline's results for one query.",
+        "properties" : {
+          "error" : {
+            "description" : "Set when this pipeline failed for this query.",
+            "type" : "string"
+          },
+          "id" : {
+            "description" : "Canonical id of the pipeline that produced this list.",
+            "example" : "sapbert+qwen3_reranker",
+            "type" : "string"
+          },
+          "matches" : {
+            "description" : "Matches, best first.",
+            "items" : {
+              "$ref" : "#/components/schemas/Match"
+            },
+            "type" : "array"
+          },
+          "provenance" : {
+            "additionalProperties" : { },
+            "description" : "What actually ran — model, variant, vector field, fingerprint. Recorded so a result stays attributable to an index and a model after the fact.",
+            "type" : "object"
+          },
+          "score" : {
+            "description" : "How to read the scores: 'bm25' or 'cosine'. Not comparable across.",
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "PipelineSpec" : {
+        "description" : "A retrieval pipeline. Either a plain retriever id as a string, or an object naming the stages explicitly.",
+        "example" : {
+          "rerank" : {
+            "candidates" : 200,
+            "id" : "qwen3_reranker"
+          },
+          "retrieve" : "sapbert"
+        },
+        "properties" : {
+          "expand" : {
+            "type" : "string"
+          },
+          "query" : {
+            "type" : "string"
+          },
+          "rerank" : {
+            "$ref" : "#/components/schemas/RerankSpec"
+          },
+          "retrieve" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "QueryResults" : {
+        "description" : "Everything returned for a single query.",
+        "properties" : {
+          "error" : {
+            "description" : "Set when this query failed. The other queries in the batch still return normally — one bad term must not cost a whole batch.",
+            "type" : "string"
+          },
+          "query" : {
+            "example" : "Meningitis",
+            "type" : "string"
+          },
+          "retrievers" : {
+            "description" : "One ranked list per pipeline, in request order.",
+            "items" : {
+              "$ref" : "#/components/schemas/PipelineResults"
+            },
+            "type" : "array"
+          }
+        },
+        "type" : "object"
+      },
+      "RerankSpec" : {
+        "description" : "Reranking stage. Either a reranker id as a string, or an object with the id and the candidate pool size.",
+        "example" : {
+          "candidates" : 200,
+          "id" : "qwen3_reranker"
+        },
+        "properties" : {
+          "candidates" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "id" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "RetrieverCatalog" : {
+        "description" : "Pipeline stages this deployment can run.",
+        "properties" : {
+          "expanders" : {
+            "description" : "Query-rewriting stages. Optional in a pipeline.",
+            "items" : {
+              "$ref" : "#/components/schemas/StageInfo"
+            },
+            "type" : "array"
+          },
+          "query_templates" : {
+            "additionalProperties" : { },
+            "description" : "The query templates a pipeline can name (retriever~template), name to text: one string, or one per language. Core-lib's, as the GPU job reports them; empty until it has.",
+            "type" : "object"
+          },
+          "rerankers" : {
+            "description" : "Reranking stages. Optional in a pipeline; omitted means no reranking.",
+            "items" : {
+              "$ref" : "#/components/schemas/StageInfo"
+            },
+            "type" : "array"
+          },
+          "retrievers" : {
+            "description" : "Retrieval stages. Exactly one is required in a pipeline.",
+            "items" : {
+              "$ref" : "#/components/schemas/StageInfo"
+            },
+            "type" : "array"
+          }
+        },
+        "type" : "object"
+      },
+      "SearchRequest" : {
+        "description" : "A batch of search terms run through one or more retrieval pipelines.",
+        "properties" : {
+          "languages" : {
+            "description" : "Designation languages to search: [\"de\"] (the default), [\"en\"], or both. Each language is searched in fields of its own, so a German search is unchanged by the English documents in the index -- same BM25 statistics, same graph. With several, each concept appears once, by its best-scoring designation in any of them; a match's 'lang' says which. BM25 scores of the languages are compared as they are: normalised or rank-fused merges measured worse. GET /api/v1/index lists the languages the index holds.",
+            "example" : [ "de", "en" ],
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "leave_one_out" : {
+            "description" : "Leave-one-out, for a benchmark whose queries are designations the index itself holds: one entry per query (same order), the codes that query belongs to. A document whose text IS the query and whose code is one of these is left out before the documents are collapsed to concepts -- the query finding itself says nothing about finding its concept; the concept's other designations still count. Omit it, or give an empty list for a query, to leave nothing out.",
+            "example" : [ [ "237101004" ], [ ] ],
+            "items" : {
+              "items" : {
+                "type" : "string"
+              },
+              "type" : "array"
+            },
+            "type" : "array"
+          },
+          "limit" : {
+            "default" : 10,
+            "description" : "Concepts returned per query and pipeline.",
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "queries" : {
+            "description" : "Search terms. A single search is a list of one.",
+            "example" : [ "Meningitis", "Beinbruch" ],
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "retrievers" : {
+            "description" : "Pipelines to run. Each entry is a retriever id or a {expand,retrieve,rerank,rerank} object, and each produces its own ranked list.",
+            "example" : [ "bm25_word", {
+              "rerank" : "qwen3_reranker",
+              "retrieve" : "sapbert"
+            } ],
+            "items" : {
+              "$ref" : "#/components/schemas/PipelineSpec"
+            },
+            "type" : "array"
+          },
+          "systems" : {
+            "description" : "CodeSystem filter, FHIR canonical form. Omit to search everything.",
+            "example" : [ "http://fhir.de/CodeSystem/bfarm/icd-10-gm|2025", "http://loinc.org" ],
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "vector_mode" : {
+            "default" : "auto",
+            "description" : "How a vector retriever under a system filter is run when the depth asked for is beyond what the graph's beam covers. `auto` (default): the service scans exhaustively then, so the result is exact. `named`: every retriever runs the way its id says -- an ANN retriever walks the graph whatever the depth, an `_exact` one scans -- which is what a benchmark that wants both numbers side by side asks for.",
+            "enum" : [ "auto", "named" ],
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "SearchResults" : {
+        "description" : "Search results, one entry per query, in request order.",
+        "properties" : {
+          "index" : {
+            "additionalProperties" : { },
+            "description" : "Provenance of the index that served this request.",
+            "type" : "object"
+          },
+          "results" : {
+            "description" : "One entry per query, positionally aligned with the request.",
+            "items" : {
+              "$ref" : "#/components/schemas/QueryResults"
+            },
+            "type" : "array"
+          },
+          "timings" : {
+            "additionalProperties" : {
+              "format" : "double",
+              "type" : "number"
+            },
+            "description" : "Milliseconds spent in each phase of this request, as the service measured it: total, embed, retrieve, rerank. Summed across pipelines and queries.",
+            "example" : {
+              "embed" : 33.8,
+              "retrieve" : 6.1,
+              "total" : 41.2
+            },
+            "type" : "object"
+          }
+        },
+        "type" : "object"
+      },
+      "StageInfo" : {
+        "description" : "A selectable pipeline stage implementation.",
+        "properties" : {
+          "available" : {
+            "type" : "boolean"
+          },
+          "details" : {
+            "additionalProperties" : { },
+            "description" : "Stage-specific provenance: model, fingerprint, vector field, variant.",
+            "type" : "object"
+          },
+          "id" : {
+            "example" : "sapbert",
+            "type" : "string"
+          },
+          "kind" : {
+            "example" : "vector",
+            "type" : "string"
+          },
+          "reason" : {
+            "description" : "Why this stage cannot serve requests. Present only when available=false.",
+            "example" : "embed-service serves a different model than this field was embedded with",
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      }
+    }
+  },
+  "info" : {
+    "description" : "Concept retrieval over a Lucene index of FHIR terminologies (ICD-10-GM, OPS, ICD-O-3, ICF, Orphanet, SNOMED CT, LOINC).\n\nA request names one or more pipelines; each is `expand? -> retrieve -> rerank?` and produces its own ranked list. The available stage ids are published by `GET /api/v1/retrievers` and depend on what the loaded index was built with and what the embed service can serve.",
+    "title" : "Semantic Search Service",
+    "version" : "v1"
+  },
+  "openapi" : "3.1.0",
+  "paths" : {
+    "/api/health" : {
+      "get" : {
+        "operationId" : "health",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "additionalProperties" : {
+                    "type" : "string"
+                  },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "health-controller" ]
+      }
+    },
+    "/api/v1/gpu/latest" : {
+      "get" : {
+        "operationId" : "latest",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "additionalProperties" : { },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "gpu-status-controller" ]
+      }
+    },
+    "/api/v1/index" : {
+      "get" : {
+        "description" : "Index build metadata, document count, the CodeSystem versions actually present, and the fingerprint the embed service currently reports. Benchmark runs record this so a number stays attributable to an index and a model afterwards.",
+        "operationId" : "index",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "additionalProperties" : { },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Provenance of the loaded index",
+        "tags" : [ "Discovery" ]
+      }
+    },
+    "/api/v1/index/ann-recall" : {
+      "get" : {
+        "description" : "Draws `queries` of the index's own vectors for `field` (`embedding`, the legacy default field, when omitted), searches each through the HNSW graph collecting `k` candidates (the service's own floor, ssb.ann-min-k, when omitted) and by an exhaustive scan, and compares the top `top`: recall over documents, recall over distinct vectors (bit-identical twins across terminologies collapsed), top-1 agreement, and the mean time of each way. `systems` (repeatable, a CodeSystem URL) restricts both sides and the sample to those systems -- the filtered case. Every language's vectors share one field and one graph; `language` (`de`, `en`) restricts both sides and the sample to that language's designations, the filter a search in one language walks the graph with, and every language is searched when it is omitted. Needs no embed service; costs one exhaustive scan per query (~0.4 s on 300k documents), so keep `queries` small on a live deployment.",
+        "operationId" : "annRecall",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "field",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "queries",
+          "required" : false,
+          "schema" : {
+            "default" : 50,
+            "format" : "int32",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "k",
+          "required" : false,
+          "schema" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "top",
+          "required" : false,
+          "schema" : {
+            "default" : 10,
+            "format" : "int32",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "seed",
+          "required" : false,
+          "schema" : {
+            "default" : 0,
+            "format" : "int64",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "systems",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          }
+        }, {
+          "in" : "query",
+          "name" : "language",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "additionalProperties" : { },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "How well the ANN graph reproduces an exhaustive scan, measured on this index now",
+        "tags" : [ "Discovery" ]
+      }
+    },
+    "/api/v1/index/identity" : {
+      "get" : {
+        "description" : "The provenance half of /api/v1/index — service build, core-lib, builder commit, document and segment counts — and none of the retriever availability, which cannot be answered without asking the embed service and, where that service is started on demand, submitting a job. Safe to poll on every page load.",
+        "operationId" : "identity",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "additionalProperties" : { },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Which index is loaded, without waking anything",
+        "tags" : [ "Discovery" ]
+      }
+    },
+    "/api/v1/metrics" : {
+      "get" : {
+        "description" : "Process-level resource use as the JVM reports it, plus cumulative per-phase timings from the search path. Monotonic counters, meant to be polled and differenced. Cheap: no allocation beyond the response, no locks on the search path.",
+        "operationId" : "metrics",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "additionalProperties" : { },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "What this process is costing, and where its time has gone",
+        "tags" : [ "Discovery" ]
+      }
+    },
+    "/api/v1/retrievers" : {
+      "get" : {
+        "description" : "Expanders, retrievers and rerankers, each with an availability flag. A stage that cannot currently be served correctly is listed as unavailable with the reason rather than omitted, so a caller can tell 'not built' from 'not working'.",
+        "operationId" : "retrievers",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RetrieverCatalog"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "List the pipeline stages this deployment can run",
+        "tags" : [ "Discovery" ]
+      }
+    },
+    "/api/v1/search" : {
+      "get" : {
+        "description" : "Convenience form of the POST for one query and one pipeline. Returns the identical response envelope, with a single entry in 'results'.",
+        "operationId" : "search",
+        "parameters" : [ {
+          "description" : "The search term.",
+          "example" : "Meningitis",
+          "in" : "query",
+          "name" : "q",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "Retriever id. See GET /api/v1/retrievers. Omit to use the pipeline this deployment configures in ssb.default-pipeline — the same thing an empty 'retrievers' does on the POST.",
+          "example" : "sapbert",
+          "in" : "query",
+          "name" : "retrieve",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "Optional reranker id. Omit to skip reranking.",
+          "in" : "query",
+          "name" : "rerank",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "Optional query-expansion id. Omit to skip expansion.",
+          "in" : "query",
+          "name" : "expand",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "Candidate pool the reranker reorders. Ignored without 'rerank' — on the GET the two are separate flat params, so unlike the body form the invalid pairing is expressible; it is treated as 'no reranking asked for'.",
+          "in" : "query",
+          "name" : "candidates",
+          "required" : false,
+          "schema" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        }, {
+          "description" : "Concepts to return. Defaults to the same value as the POST.",
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        }, {
+          "description" : "CodeSystem filter, FHIR canonical form: <url> or <url>|<version>. Repeatable.",
+          "example" : "http://fhir.de/CodeSystem/bfarm/icd-10-gm|2025",
+          "in" : "query",
+          "name" : "systems",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          }
+        }, {
+          "description" : "Designation languages, as on the POST: de (default), en, or both. Repeatable.",
+          "example" : "de",
+          "in" : "query",
+          "name" : "languages",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SearchResults"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Search a single term",
+        "tags" : [ "Search" ]
+      },
+      "post" : {
+        "description" : "Every entry in 'retrievers' is an independent pipeline and produces its own ranked list, so a retriever with and without reranking can be compared in one request. Results are positionally aligned with 'queries'.",
+        "operationId" : "search_1",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SearchRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SearchResults"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Search many terms through one or more pipelines",
+        "tags" : [ "Search" ]
+      }
+    },
+    "/api/v1/version" : {
+      "get" : {
+        "description" : "Name, version, commit, the core-lib it was built against, and build time of the running artifact. Its own identity, not the index's: a caller comparing two results needs to know whether the code that produced them was the same code.",
+        "operationId" : "version",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "additionalProperties" : { },
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "What build of this service is running",
+        "tags" : [ "Discovery" ]
+      }
+    }
+  },
+  "tags" : [ {
+    "description" : "What this deployment can run, and what it was built from.",
+    "name" : "Discovery"
+  }, {
+    "description" : "Concept retrieval over the terminology index.",
+    "name" : "Search"
+  } ]
+}

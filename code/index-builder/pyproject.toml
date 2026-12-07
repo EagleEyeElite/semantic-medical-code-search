@@ -1,0 +1,83 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lucene_index_builder", "src/semsearch_lib_call"]
+
+[project]
+name = "lucene-index-builder"
+version = "0.2.9"
+requires-python = ">=3.14"
+dependencies = [
+    "torch>=2.9.0",
+    "numpy>=2.2.0",
+    "sympy>=1.13.3",
+    "model2vec>=0.6.0",
+    "pandas>=2.2.0",
+    # Writes the embedded CSVs. Declared rather than leaned on as a transitive
+    # dependency: the write phase is 6x faster through it than through
+    # pandas.to_csv, so its absence would be a silent four-minute regression.
+    "pyarrow>=17.0.0",
+    "tqdm>=4.67.0",
+    "pandas-stubs==2.3.2.250926",
+    "notebook>=7.4.7",
+    "ipywidgets>=8.1.0",
+    "huggingface-hub>=0.34.0,<1.0",
+    "python-dotenv>=1.0.0",
+    "JPype1>=1.5.0",
+    "core-lib",
+    "gitlab-registry-lib",
+    "protobuf>=4.0.0,<6.0.0",
+    "requests>=2.32.5",
+]
+
+[project.scripts]
+lucene-index-builder = "lucene_index_builder.main:main"
+test-core-integration = "semsearch_lib_call.main:main"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.3",
+    "pytest>=8.0.0",
+    "pytest-cov>=6.0.0",
+    "mypy>=1.14.0",
+    "bandit>=1.7.0",
+    "cyclonedx-bom>=7.2.1",
+]
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+# Use CUDA wheels by default, fall back to PyPI on macOS
+torch = [
+    { index = "pytorch", marker = "sys_platform != 'darwin'" },
+]
+core-lib = { path = "../core-lib", editable = true }
+# gitlab-registry-lib (model download from a GitLab model registry) is a private library and
+# not published; the models are on Hugging Face (see the root README).
+gitlab-registry-lib = { git = "ssh://git@gitlab.example.org/example/gitlab-registry-lib.git" }
+
+# Linter configuration
+[tool.ruff.lint]
+extend-select = ["E", "W", "I", "N", "UP", "B", "C4", "SIM"]
+
+# Mypy configuration
+[tool.mypy]
+strict = true
+
+# Static Application Security Testing (SAST)
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
+severity = "high"
+confidence = "high"
+
+# Test with coverage configuration
+[tool.pytest.ini_options]
+addopts = "--strict-markers --cov=src --cov-report=term-missing"
+pythonpath = ["src"]
+[tool.coverage.run]
+omit = ["tests/*"]

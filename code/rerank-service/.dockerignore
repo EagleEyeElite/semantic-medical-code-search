@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+notebooks/
+bruno/
+tests/
+.env
+.git/

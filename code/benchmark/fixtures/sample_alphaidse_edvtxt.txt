@@ -1,0 +1,9 @@
+1|I90016|A00.0||||173|Cholera durch Vibrio cholerae O:1, Biovar cholerae
+1|I30919|A00.0||||173|Klassische Cholera
+1|I11111|G31.8||||58|Alexander-Krankheit
+1|I11112|G31.8||||58|Fibrinoide Leukodystrophie
+1|I22222|G11.3||||100|Louis-Bar-Syndrom
+1|I33333|H35.5||||68366|Seltene erbliche Netzhautdystrophie
+1|I44444|I20.0||||| Crescendo-Angina pectoris
+1|I109254|||U61.2!|||200 bis 499 T-Helferzellen pro Mikroliter Blut bei HIV-Krankheit
+0|I55555|Q87.4||||558|Marfan-Syndrom

@@ -1,0 +1,6 @@
+# Official TU Berlin files (ISIS, TU login): the PowerPoint master, its PDF and the
+# style guide. The images the slides need are committed in assets/tu/.
+tu-master/
+
+# build output
+out/

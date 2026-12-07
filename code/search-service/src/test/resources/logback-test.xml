@@ -1,0 +1,30 @@
+<!--
+  Logging while the tests run. The service's own logback-spring.xml, except for
+  the loggers that report an embed service or a GPU job that is not there.
+
+  The tests run without either, on purpose: they are the unit under test's
+  unreachable, asleep and wrong-token cases, and what the service does about
+  them is asserted by the tests themselves. At WARN those loggers put about a
+  hundred warnings into every CI log (a version fetch, the startup check, each
+  failed rerank, each refused push), none of which is a warning about the code.
+  Anything at ERROR still prints.
+-->
+<configuration>
+
+    <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
+        <target>System.out</target>
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <logger name="de.conradklaus.semanticsearch.clients.embedclient.EmbedAndRerankClient" level="ERROR"/>
+    <logger name="de.conradklaus.semanticsearch.clients.embedclient.EmbeddingVersionChecker" level="ERROR"/>
+    <logger name="de.conradklaus.semanticsearch.api.SearchService" level="ERROR"/>
+    <logger name="de.conradklaus.semanticsearch.controller.GpuStatusSockets" level="ERROR"/>
+
+    <root level="info">
+        <appender-ref ref="console"/>
+    </root>
+
+</configuration>

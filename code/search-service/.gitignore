@@ -1,0 +1,51 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+### Environment variables ###
+.env
+
+### Lucene index (never in the repo) ###
+lucene-index/
+
+### Python dev tools ###
+.venv/
+.python-version
+
+### Jupyter autosaves ###
+.ipynb_checkpoints/
+
+### Release pins (the deployment pipeline writes pins.env; a local copy is never source) ###
+pins.env

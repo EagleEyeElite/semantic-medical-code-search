@@ -1,0 +1,44 @@
+## LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.nav
+*.snm
+*.vrb
+
+## Build output directory (aux files, logs, intermediate output)
+/out/
+expose/out/
+thesis/out/
+/auxil/          ## IntelliJ/TeXiFy auxiliary-files dir (safety net; ideally point the run config at out/ instead)
+
+## Editor files
+.DS_Store
+.idea/
+*.swp
+*.swo
+*~
+
+## Nix build outputs
+result
+result-*
+.direnv/
+
+
+## Built PDFs (the committed ones are the root draft, expose.pdf and the presentation PDF)
+thesis/draft_Abschlussarbeit.pdf
+thesis/Abschlussarbeit.pdf
+
+## Python
+.venv/
+__pycache__/

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  FAITHFUL SAMPLE of a BfArM ICD-10-GM ClaML file (not real BfArM data).
+  Structure mirrors the official "<year>syst_claml" export:
+    <Class kind="chapter|block|category" code="...">
+      <SuperClass code="..."/>      parent link
+      <SubClass code="..."/>        child links (absence => terminal/endstaendig code)
+      <Rubric kind="preferred">     official display / title
+      <Rubric kind="preferredLong"> longer official label (optional)
+      <Rubric kind="inclusion">     Inklusiva  -> Tier-1 queries (clinically validated synonyms)
+      <Rubric kind="exclusion">     Exklusiva  -> hard negatives / analysis (NOT queries)
+  Used only to develop + test the builder; the real file drops in unchanged.
+-->
+<ClaML version="2.0.0">
+  <Meta name="lang" value="de"/>
+  <Title name="ICD-10-GM" version="2025" date="2024-09-20"/>
+
+  <Class kind="chapter" code="IX">
+    <Rubric kind="preferred"><Label xml:lang="de">Krankheiten des Kreislaufsystems</Label></Rubric>
+    <SubClass code="I20-I25"/>
+  </Class>
+
+  <Class kind="block" code="I20-I25">
+    <SuperClass code="IX"/>
+    <Rubric kind="preferred"><Label xml:lang="de">Ischämische Herzkrankheiten</Label></Rubric>
+    <SubClass code="I20"/>
+  </Class>
+
+  <Class kind="category" code="I20">
+    <SuperClass code="I20-I25"/>
+    <Rubric kind="preferred"><Label xml:lang="de">Angina pectoris</Label></Rubric>
+    <SubClass code="I20.0"/>
+    <SubClass code="I20.1"/>
+    <SubClass code="I20.8"/>
+    <SubClass code="I20.9"/>
+  </Class>
+
+  <Class kind="category" code="I20.0">
+    <SuperClass code="I20"/>
+    <Rubric kind="preferred"><Label xml:lang="de">Instabile Angina pectoris</Label></Rubric>
+    <Rubric kind="inclusion"><Label xml:lang="de">Crescendoangina</Label></Rubric>
+    <Rubric kind="inclusion"><Label xml:lang="de">Präinfarktsyndrom</Label></Rubric>
+    <Rubric kind="inclusion"><Label xml:lang="de">Zunehmende Angina pectoris</Label></Rubric>
+    <Rubric kind="exclusion"><Label xml:lang="de">Angina pectoris in Ruhe <Reference class="I20.8">I20.8</Reference></Label></Rubric>
+  </Class>
+
+  <Class kind="category" code="I20.1">
+    <SuperClass code="I20"/>
+    <Rubric kind="preferred"><Label xml:lang="de">Angina pectoris mit nachgewiesenem Koronarspasmus</Label></Rubric>
+    <Rubric kind="inclusion"><Label xml:lang="de">Prinzmetal-Angina</Label></Rubric>
+    <Rubric kind="inclusion"><Label xml:lang="de">Angiospastische Angina pectoris</Label></Rubric>
+  </Class>
+
+  <Class kind="category" code="I20.8">
+    <SuperClass code="I20"/>
+    <Rubric kind="preferred"><Label xml:lang="de">Sonstige Formen der Angina pectoris</Label></Rubric>
+    <Rubric kind="inclusion"><Label xml:lang="de">Belastungsangina</Label></Rubric>
+    <Rubric kind="inclusion"><Label xml:lang="de">Stabile Angina pectoris</Label></Rubric>
+  </Class>
+
+  <Class kind="category" code="I20.9">
+    <SuperClass code="I20"/>
+    <Rubric kind="preferred"><Label xml:lang="de">Angina pectoris, nicht näher bezeichnet</Label></Rubric>
+    <Rubric kind="inclusion"><Label xml:lang="de">Angina pectoris o.n.A.</Label></Rubric>
+    <Rubric kind="inclusion"><Label xml:lang="de">Stenokardie</Label></Rubric>
+  </Class>
+
+  <Class kind="block" code="E10-E14">
+    <Rubric kind="preferred"><Label xml:lang="de">Diabetes mellitus</Label></Rubric>
+    <SubClass code="E11"/>
+  </Class>
+
+  <Class kind="category" code="E11">
+    <SuperClass code="E10-E14"/>
+    <Rubric kind="preferred"><Label xml:lang="de">Diabetes mellitus, Typ 2</Label></Rubric>
+    <SubClass code="E11.9"/>
+  </Class>
+
+  <Class kind="category" code="E11.9">
+    <SuperClass code="E11"/>
+    <Rubric kind="preferred"><Label xml:lang="de">Diabetes mellitus, Typ 2, ohne Komplikationen</Label></Rubric>
+    <Rubric kind="preferredLong"><Label xml:lang="de">Nicht primär insulinabhängiger Diabetes mellitus [Typ-2-Diabetes], ohne Komplikationen</Label></Rubric>
+    <Rubric kind="inclusion"><Label xml:lang="de">Altersdiabetes</Label></Rubric>
+    <Rubric kind="inclusion"><Label xml:lang="de">Alterszucker</Label></Rubric>
+  </Class>
+
+  <Class kind="block" code="S70-S79">
+    <Rubric kind="preferred"><Label xml:lang="de">Verletzungen der Hüfte und des Oberschenkels</Label></Rubric>
+    <SubClass code="S72"/>
+  </Class>
+
+  <Class kind="category" code="S72">
+    <SuperClass code="S70-S79"/>
+    <Rubric kind="preferred"><Label xml:lang="de">Fraktur des Femurs</Label></Rubric>
+    <SubClass code="S72.0"/>
+  </Class>
+
+  <Class kind="category" code="S72.0">
+    <SuperClass code="S72"/>
+    <Rubric kind="preferred"><Label xml:lang="de">Schenkelhalsfraktur</Label></Rubric>
+    <Rubric kind="inclusion"><Label xml:lang="de">Oberschenkelhalsbruch</Label></Rubric>
+    <Rubric kind="inclusion"><Label xml:lang="de">Femurhalsfraktur</Label></Rubric>
+    <Rubric kind="inclusion"><Label xml:lang="de">Fraktur des Schenkelhalses</Label></Rubric>
+  </Class>
+
+</ClaML>

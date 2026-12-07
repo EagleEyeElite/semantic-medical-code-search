@@ -1,0 +1,16 @@
+{
+  "what": "one-off measurement: shared ICD-10-GM + SNOMED CT search vs filtered search (Ch. 6 sec:per-coding-system)",
+  "made": "2026-11-18, local dev stack (dev-stack.sh up --env stage), GPU RTX 6000 Ada",
+  "pins": {"index": "dbbaef96", "core_lib": "a7f3b7ec", "builder": "89f8bd36", "search_service": "c23592c6",
+           "rerank_service": "6301c102", "retrieval_benchmark": "bb850401", "datasets": "2026.11.04-fb2b29a1"},
+  "splits": ["icd10gm-de/lookup", "snomed-de/synonym"],
+  "queries_per_split": 5000,
+  "sanity": "filtered mode = the local run of the stage pins (dev machine ~/measurements/2026-11-18/local), 0 rank differences in all 10 rows",
+  "jh_path": "~/measurements/2026-11-18/shared-icd-snomed/",
+  "copied": "2026-11-18 (README.md, measure.py, conditional.py, report.py copied beside the data for provenance)",
+  "sha256": {
+    "summary.json": "c851dfba06fb6875859083352b59b8321413b2802d4c641a8099b5edd4c891a5",
+    "conditional.json": "86314a9a80a19950ba4bfa0a4d4f588b118240c039272e3054d0a8a2a4fae4bd",
+    "per-query.jsonl (dev machine only, 105 MB)": "d0dae7d7b742b4802798848acfadafbd4400e26b5798ed8f8b510c8d329c40b8"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "what": "resmon samples of the index build of the reported run (lucene-index dbbaef96)",
+  "release": "v0.2.11",
+  "index": "dbbaef96",
+  "commit": "89f8bd36",
+  "pipeline": 632613,
+  "ci_job": 1747715,
+  "ci_job_name": "build-and-run",
+  "slurm_job": "14421",
+  "host": "gpu-node-1",
+  "allocation": "64 CPU cores, 8x GTX 1080 Ti",
+  "artifact_expires": "2026-12-10",
+  "fetched": "2026-11-21",
+  "fetched_with": "the CI job's artifacts",
+  "sha256": {
+    "samples.jsonl": "8df9b5b4fcc1731bda1d4c2f6df2c2641e7d4ef1a7af39a044330e403afe5996",
+    "events.jsonl": "c48034af41e9276538f0cf83931773af994301c0c355a3c639f891862b768bc8",
+    "performance.json": "0862384a14a37503fab66571cf534738f784d2344892fec078d26753b0c6f0be",
+    "summary.txt": "b995f4f040cc7eb5ddb24a4ff5f425f9fdf3e08cb4d9d9e3e31535d19158c795"
+  }
+}

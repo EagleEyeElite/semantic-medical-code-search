@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Build the reproducible thesis PDF via Nix, WITHOUT leaving a ./result symlink.
+#
+# `nix build` always drops a ./result symlink in the repo root; there is no
+# flake.nix or nix.conf setting to disable that — it is a nix-build CLI default.
+# This wrapper passes --no-link (suppress the symlink) and --print-out-paths
+# (report where the finished PDF landed in the Nix store). Extra args pass through.
+#
+# Usage:  bin/build-pdf
+set -euo pipefail
+cd "$(dirname "$0")/.."
+out=$(nix build --no-link --print-out-paths "$@")
+echo "Thesis PDF: ${out}/Abschlussarbeit.pdf"

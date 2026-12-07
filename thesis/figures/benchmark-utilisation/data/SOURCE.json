@@ -1,0 +1,25 @@
+{
+  "what": "resmon samples of the benchmark sweep of the reported run",
+  "release": "v0.2.11 pins (benchmark 39b15768 adds the shared search)",
+  "run": "idbbaef96-b39b15768-sc23592c6-r6301c102",
+  "index": "dbbaef96",
+  "commit": "39b15768",
+  "pipeline": 642907,
+  "ci_job": 1767494,
+  "ci_job_name": "benchmark-slurm",
+  "slurm_job": "14657",
+  "host": "gpu-node-1",
+  "allocation": "64 CPU cores, 1x GTX 1080 Ti",
+  "artifact_expires": "2027-02-16",
+  "fetched": "2026-11-21",
+  "fetched_with": "the CI job's artifacts (results/resources/ + results/manifest.json)",
+  "sha256": {
+    "samples.jsonl": "be201641ca35ef090b27492c118e26433d1280d3816eb81e2a4a9160719a7e1c",
+    "events.jsonl": "8480f0a6b8a72df9a15a22d5fa88d7a8f32fdef5bf1af111932aaa7f91f979ff",
+    "series.jsonl": "fdeee2aade6507f83366a3213345f2ef2e13a485b32b4668c2705e80ab78d7bf",
+    "services.jsonl": "da6eb9783ba5ebed4ae40835a702b8aa64910ded5f9408b61437124de6b127ed",
+    "performance.json": "8cf93d0f25154916a502127077c6ccde23db1085ac37742caba69ed8511677e6",
+    "summary.txt": "659452712255fb1b949877aaff468f12e3a84163de2ed4b25a31ab6f52034c4f",
+    "manifest.json": "855e572bccaf6e5eb75879d2b2e28e54e176637d10211f8ed9e98247282e078a"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "version": "2026.11.04-fb2b29a1",
+  "name": "ops-de",
+  "code_system": "http://fhir.de/CodeSystem/bfarm/ops",
+  "terminology_version": "2026",
+  "corpus_documents": 39195,
+  "content_sha256": "165fde7bcb206386781d80dd658943457eab328f07d0bccca9b7c2116a0fad4d"
+}

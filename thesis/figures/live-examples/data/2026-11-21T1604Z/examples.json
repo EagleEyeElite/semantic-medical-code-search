@@ -1,0 +1,5135 @@
+[
+ {
+  "id": "star",
+  "table": "live-star",
+  "queries": [
+   "Grauer Star",
+   "Grüner Star"
+  ],
+  "retrievers": [
+   "biolord_bare"
+  ],
+  "systems": [
+   "http://fhir.de/CodeSystem/bfarm/icd-10-gm|2026"
+  ],
+  "limit": 4,
+  "expected": null,
+  "path": "/?q=Grauer+Star&q=Grüner+Star&p=biolord_bare&limit=4&sys=icd-10-gm|2026&v=10ynm7",
+  "results": {
+   "Grauer Star": {
+    "biolord_bare": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.93719935,
+       "code": "H26.9",
+       "display": "Katarakt, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.9312918,
+       "code": "H25.2",
+       "display": "Cataracta senilis, Morgagni-Typ",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9282299,
+       "code": "H26.88",
+       "display": "Sonstige näher bezeichnete Kataraktformen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.9282299,
+       "code": "H26.8",
+       "display": "Sonstige näher bezeichnete Kataraktformen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ]
+    }
+   },
+   "Grüner Star": {
+    "biolord_bare": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.90724456,
+       "code": "H40.9",
+       "display": "Glaukom, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.9070746,
+       "code": "H40-H42",
+       "display": "Glaukom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9070746,
+       "code": "H40",
+       "display": "Glaukom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.90529007,
+       "code": "H26.9",
+       "display": "Katarakt, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "bruch",
+  "table": "live-bruch",
+  "queries": [
+   "Bruch in der Leistengegend"
+  ],
+  "retrievers": [
+   "bm25_3gram_wb",
+   "arctic_bare~arctic_query",
+   "biolord_bare"
+  ],
+  "systems": [
+   "http://fhir.de/CodeSystem/bfarm/icd-10-gm|2026"
+  ],
+  "limit": 3,
+  "expected": null,
+  "path": "/?q=Bruch+in+der+Leistengegend&p=bm25_3gram_wb&p=arctic_bare~arctic_query&p=biolord_bare&limit=3&sys=icd-10-gm|2026&v=10ynm7",
+  "results": {
+   "Bruch in der Leistengegend": {
+    "bm25_3gram_wb": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 21.072939,
+       "code": "U83.21",
+       "display": "Candida auris mit Resistenz gegen Antimykotika aus der Gruppe der Echinocandine und auch Triazole, mit Resistenz gegen Fluconazol",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 19.20692,
+       "code": "Z26.0",
+       "display": "Notwendigkeit der Impfung gegen Leishmaniose",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 18.60249,
+       "code": "U80.31",
+       "display": "Enterococcus faecium mit Resistenz gegen Oxazolidinone oder Streptogramine oder mit High-Level-Aminoglykosid-Resistenz und ohne Resistenz gegen Glykopeptid-Antibiotika",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ]
+    },
+    "arctic_bare~arctic_query": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.68089,
+       "code": "S83.53",
+       "display": "Verstauchung und Zerrung des Kniegelenkes: Riss des vorderen Kreuzbandes",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.6798757,
+       "code": "S32.04",
+       "display": "Fraktur eines Lendenwirbels: L4",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.6781752,
+       "code": "S32.05",
+       "display": "Fraktur eines Lendenwirbels: L5",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ]
+    },
+    "biolord_bare": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.9591205,
+       "code": "K40",
+       "display": "Hernia inguinalis",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.9074384,
+       "code": "K41",
+       "display": "Hernia femoralis",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9074116,
+       "code": "K40.4",
+       "display": "Hernia inguinalis, einseitig oder ohne Seitenangabe, mit Gangrän",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "semantic",
+  "table": null,
+  "queries": [
+   "Bluthochdruck"
+  ],
+  "retrievers": [
+   "bm25_word",
+   "bm25_3gram_wb",
+   "e5_large_label~e5_instruct",
+   "arctic_bare~arctic_query",
+   "biolord_bare"
+  ],
+  "systems": [
+   "http://fhir.de/CodeSystem/bfarm/icd-10-gm|2026"
+  ],
+  "limit": 10,
+  "expected": [
+   "I10"
+  ],
+  "path": "/?q=Bluthochdruck&p=bm25_word&p=bm25_3gram_wb&p=e5_large_label~e5_instruct&p=arctic_bare~arctic_query&p=biolord_bare&limit=10&sys=icd-10-gm|2026&v=10ynm7",
+  "results": {
+   "Bluthochdruck": {
+    "bm25_word": {
+     "matches": [],
+     "rank": null
+    },
+    "bm25_3gram_wb": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 46.835167,
+       "code": "R03.0",
+       "display": "Erhöhter Blutdruckwert ohne Diagnose eines Bluthochdrucks",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 28.939188,
+       "code": "I10-I15",
+       "display": "Hypertonie [Hochdruckkrankheit]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 28.534002,
+       "code": "T70.4",
+       "display": "Schäden durch Hochdruckflüssigkeiten",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 18.44815,
+       "code": "Z01.3",
+       "display": "Messung des Blutdrucks",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 18.44815,
+       "code": "R03.1",
+       "display": "Unspezifischer niedriger Blutdruckwert",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 18.193417,
+       "code": "R03",
+       "display": "Abnormer Blutdruckwert ohne Diagnose",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 15.22518,
+       "code": "W94",
+       "display": "Exposition gegenüber hohem oder niedrigem Luftdruck oder Luftdruckwechsel",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 14.101912,
+       "code": "M70.8",
+       "display": "Sonstige Krankheiten des Weichteilgewebes durch Beanspruchung, Überbeanspruchung und Druck",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 14.016253,
+       "code": "T70",
+       "display": "Schäden durch Luft- und Wasserdruck",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 13.949812,
+       "code": "M70",
+       "display": "Krankheiten des Weichteilgewebes im Zusammenhang mit Beanspruchung, Überbeanspruchung und Druck",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null
+    },
+    "e5_large_label~e5_instruct": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.9640069,
+       "code": "I10-I15",
+       "display": "Hypertonie [Hochdruckkrankheit]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.96052635,
+       "code": "Z01.3",
+       "display": "Messung des Blutdrucks",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.95938396,
+       "code": "I10.01",
+       "display": "Benigne essentielle Hypertonie: Mit Angabe einer hypertensiven Krise",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.9587967,
+       "code": "I11",
+       "display": "Hypertensive Herzkrankheit",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.9584707,
+       "code": "I13",
+       "display": "Hypertensive Herz- und Nierenkrankheit",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.95750403,
+       "code": "I10",
+       "display": "Essentielle (primäre) Hypertonie",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.9570775,
+       "code": "I13.9",
+       "display": "Hypertensive Herz- und Nierenkrankheit, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.9553912,
+       "code": "I11.0",
+       "display": "Hypertensive Herzkrankheit mit (kongestiver) Herzinsuffizienz",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.95528394,
+       "code": "I10.9",
+       "display": "Essentielle Hypertonie, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.9547038,
+       "code": "I10.11",
+       "display": "Maligne essentielle Hypertonie: Mit Angabe einer hypertensiven Krise",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 6,
+     "hnsw_eq_exact": true
+    },
+    "arctic_bare~arctic_query": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.74550194,
+       "code": "R03.0",
+       "display": "Erhöhter Blutdruckwert ohne Diagnose eines Bluthochdrucks",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.71397203,
+       "code": "I10-I15",
+       "display": "Hypertonie [Hochdruckkrankheit]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.69948876,
+       "code": "Z01.3",
+       "display": "Messung des Blutdrucks",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.6812882,
+       "code": "R03",
+       "display": "Abnormer Blutdruckwert ohne Diagnose",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.6778485,
+       "code": "I13.9",
+       "display": "Hypertensive Herz- und Nierenkrankheit, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.66887903,
+       "code": "R03.1",
+       "display": "Unspezifischer niedriger Blutdruckwert",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.66260654,
+       "code": "I11",
+       "display": "Hypertensive Herzkrankheit",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.655044,
+       "code": "I13.90",
+       "display": "Hypertensive Herz- und Nierenkrankheit, nicht näher bezeichnet: Ohne Angabe einer hypertensiven Krise",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.6544322,
+       "code": "I13.91",
+       "display": "Hypertensive Herz- und Nierenkrankheit, nicht näher bezeichnet: Mit Angabe einer hypertensiven Krise",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.6511678,
+       "code": "I13",
+       "display": "Hypertensive Herz- und Nierenkrankheit",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    },
+    "biolord_bare": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.97751987,
+       "code": "I10-I15",
+       "display": "Hypertonie [Hochdruckkrankheit]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.9397576,
+       "code": "I15",
+       "display": "Sekundäre Hypertonie",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9364809,
+       "code": "I15.9",
+       "display": "Sekundäre Hypertonie, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.92791927,
+       "code": "I15.8",
+       "display": "Sonstige sekundäre Hypertonie",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.9113656,
+       "code": "I15.91",
+       "display": "Sekundäre Hypertonie, nicht näher bezeichnet: Mit Angabe einer hypertensiven Krise",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.897572,
+       "code": "R03.0",
+       "display": "Erhöhter Blutdruckwert ohne Diagnose eines Bluthochdrucks",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.8970803,
+       "code": "I10.9",
+       "display": "Essentielle Hypertonie, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.8967979,
+       "code": "I10",
+       "display": "Essentielle (primäre) Hypertonie",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.8958638,
+       "code": "I15.90",
+       "display": "Sekundäre Hypertonie, nicht näher bezeichnet: Ohne Angabe einer hypertensiven Krise",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.8713223,
+       "code": "I15.81",
+       "display": "Sonstige sekundäre Hypertonie: Mit Angabe einer hypertensiven Krise",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 8,
+     "hnsw_eq_exact": true
+    }
+   }
+  }
+ },
+ {
+  "id": "language",
+  "table": null,
+  "queries": [
+   "back pain"
+  ],
+  "retrievers": [
+   "bm25_word",
+   "bm25_3gram_wb",
+   "e5_large_label~e5_instruct",
+   "arctic_bare~arctic_query",
+   "biolord_bare"
+  ],
+  "systems": [
+   "http://fhir.de/CodeSystem/bfarm/icd-10-gm|2026"
+  ],
+  "limit": 10,
+  "expected": [
+   "M54"
+  ],
+  "path": "/?q=back+pain&p=bm25_word&p=bm25_3gram_wb&p=e5_large_label~e5_instruct&p=arctic_bare~arctic_query&p=biolord_bare&limit=10&sys=icd-10-gm|2026&v=10ynm7",
+  "results": {
+   "back pain": {
+    "bm25_word": {
+     "matches": [],
+     "rank": null
+    },
+    "bm25_3gram_wb": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 8.457981,
+       "code": "T15.1",
+       "display": "Fremdkörper im Konjunktivalsack",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 8.212783,
+       "code": "G61.0",
+       "display": "Guillain-Barré-Syndrom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 7.6841383,
+       "code": "M54.0",
+       "display": "Pannikulitis in der Nacken- und Rückenregion",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 7.5822563,
+       "code": "M54.02",
+       "display": "Pannikulitis in der Nacken- und Rückenregion: Zervikalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 7.5822563,
+       "code": "M54.04",
+       "display": "Pannikulitis in der Nacken- und Rückenregion: Thorakalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 7.5822563,
+       "code": "M54.03",
+       "display": "Pannikulitis in der Nacken- und Rückenregion: Zervikothorakalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 7.5822563,
+       "code": "M54.06",
+       "display": "Pannikulitis in der Nacken- und Rückenregion: Lumbalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 7.5822563,
+       "code": "M54.05",
+       "display": "Pannikulitis in der Nacken- und Rückenregion: Thorakolumbalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 7.5822563,
+       "code": "M54.07",
+       "display": "Pannikulitis in der Nacken- und Rückenregion: Lumbosakralbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 7.386389,
+       "code": "M54.01",
+       "display": "Pannikulitis in der Nacken- und Rückenregion: Okzipito-Atlanto-Axialbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null
+    },
+    "e5_large_label~e5_instruct": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.9578402,
+       "code": "M54",
+       "display": "Rückenschmerzen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.95437527,
+       "code": "M54.96",
+       "display": "Rückenschmerzen, nicht näher bezeichnet: Lumbalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9538223,
+       "code": "M54.9",
+       "display": "Rückenschmerzen, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.9524822,
+       "code": "M54.8",
+       "display": "Sonstige Rückenschmerzen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.95204955,
+       "code": "M54.97",
+       "display": "Rückenschmerzen, nicht näher bezeichnet: Lumbosakralbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.951364,
+       "code": "M54.94",
+       "display": "Rückenschmerzen, nicht näher bezeichnet: Thorakalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.95132864,
+       "code": "M54.86",
+       "display": "Sonstige Rückenschmerzen: Lumbalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.9500083,
+       "code": "M54.95",
+       "display": "Rückenschmerzen, nicht näher bezeichnet: Thorakolumbalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.9499776,
+       "code": "M54.92",
+       "display": "Rückenschmerzen, nicht näher bezeichnet: Zervikalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.9482548,
+       "code": "M54.84",
+       "display": "Sonstige Rückenschmerzen: Thorakalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 1,
+     "hnsw_eq_exact": true
+    },
+    "arctic_bare~arctic_query": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.7200396,
+       "code": "M54",
+       "display": "Rückenschmerzen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.6996047,
+       "code": "M54.9",
+       "display": "Rückenschmerzen, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.68990755,
+       "code": "M54.96",
+       "display": "Rückenschmerzen, nicht näher bezeichnet: Lumbalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.68422437,
+       "code": "M54.90",
+       "display": "Rückenschmerzen, nicht näher bezeichnet: Mehrere Lokalisationen der Wirbelsäule",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.68203896,
+       "code": "M54.92",
+       "display": "Rückenschmerzen, nicht näher bezeichnet: Zervikalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.678811,
+       "code": "M54.97",
+       "display": "Rückenschmerzen, nicht näher bezeichnet: Lumbosakralbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.67611897,
+       "code": "M54.95",
+       "display": "Rückenschmerzen, nicht näher bezeichnet: Thorakolumbalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.6703597,
+       "code": "M54.94",
+       "display": "Rückenschmerzen, nicht näher bezeichnet: Thorakalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.6699532,
+       "code": "M54.86",
+       "display": "Sonstige Rückenschmerzen: Lumbalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.6680387,
+       "code": "M54.98",
+       "display": "Rückenschmerzen, nicht näher bezeichnet: Sakral- und Sakrokokzygealbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 1,
+     "hnsw_eq_exact": true
+    },
+    "biolord_bare": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.9987297,
+       "code": "M54",
+       "display": "Rückenschmerzen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.98883325,
+       "code": "M54.5",
+       "display": "Kreuzschmerz",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9872145,
+       "code": "M54.9",
+       "display": "Rückenschmerzen, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.9823214,
+       "code": "M54.8",
+       "display": "Sonstige Rückenschmerzen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.9765489,
+       "code": "M54.99",
+       "display": "Rückenschmerzen, nicht näher bezeichnet: Nicht näher bezeichnete Lokalisation",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.9723195,
+       "code": "M54.89",
+       "display": "Sonstige Rückenschmerzen: Nicht näher bezeichnete Lokalisation",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.9418384,
+       "code": "M54.4",
+       "display": "Lumboischialgie",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.93638045,
+       "code": "M54.97",
+       "display": "Rückenschmerzen, nicht näher bezeichnet: Lumbosakralbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.93030894,
+       "code": "M54.96",
+       "display": "Rückenschmerzen, nicht näher bezeichnet: Lumbalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.9148959,
+       "code": "M54.98",
+       "display": "Rückenschmerzen, nicht näher bezeichnet: Sakral- und Sakrokokzygealbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 1,
+     "hnsw_eq_exact": true
+    }
+   }
+  }
+ },
+ {
+  "id": "code",
+  "table": null,
+  "queries": [
+   "I20.0"
+  ],
+  "retrievers": [
+   "bm25_word",
+   "bm25_3gram_wb",
+   "e5_large_label~e5_instruct",
+   "arctic_bare~arctic_query",
+   "biolord_bare"
+  ],
+  "systems": [
+   "http://fhir.de/CodeSystem/bfarm/icd-10-gm|2026"
+  ],
+  "limit": 10,
+  "expected": [
+   "I20.0"
+  ],
+  "path": "/?q=I20.0&p=bm25_word&p=bm25_3gram_wb&p=e5_large_label~e5_instruct&p=arctic_bare~arctic_query&p=biolord_bare&limit=10&sys=icd-10-gm|2026&v=10ynm7",
+  "results": {
+   "I20.0": {
+    "bm25_word": {
+     "matches": [],
+     "rank": null
+    },
+    "bm25_3gram_wb": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 16.878246,
+       "code": "U20.0",
+       "display": "Nicht belegte Schlüsselnummer U20.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 11.108949,
+       "code": "U40.0",
+       "display": "Nicht belegte Schlüsselnummer U40.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 11.108949,
+       "code": "U30.0",
+       "display": "Nicht belegte Schlüsselnummer U30.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 6.296259,
+       "code": "U46.0",
+       "display": "Nicht belegte Schlüsselnummer U46.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 6.296259,
+       "code": "U23.0",
+       "display": "Nicht belegte Schlüsselnummer U23.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 6.296259,
+       "code": "U22.0",
+       "display": "Nicht belegte Schlüsselnummer U22.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 6.296259,
+       "code": "U47.0",
+       "display": "Nicht belegte Schlüsselnummer U47.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 6.296259,
+       "code": "U48.0",
+       "display": "Nicht belegte Schlüsselnummer U48.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 6.296259,
+       "code": "U21.0",
+       "display": "Nicht belegte Schlüsselnummer U21.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 6.296259,
+       "code": "U49.0",
+       "display": "Nicht belegte Schlüsselnummer U49.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null
+    },
+    "e5_large_label~e5_instruct": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.9531925,
+       "code": "U20.0",
+       "display": "Nicht belegte Schlüsselnummer U20.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.9504914,
+       "code": "U20.5",
+       "display": "Nicht belegte Schlüsselnummer U20.5",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9503807,
+       "code": "U22.0",
+       "display": "Nicht belegte Schlüsselnummer U22.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.95024395,
+       "code": "U21.0",
+       "display": "Nicht belegte Schlüsselnummer U21.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.94996643,
+       "code": "U25.0",
+       "display": "Nicht belegte Schlüsselnummer U25.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.9498745,
+       "code": "U20.8",
+       "display": "Nicht belegte Schlüsselnummer U20.8",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.94982195,
+       "code": "U20.6",
+       "display": "Nicht belegte Schlüsselnummer U20.6",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.9497475,
+       "code": "U20.2",
+       "display": "Nicht belegte Schlüsselnummer U20.2",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.94969124,
+       "code": "U20.1",
+       "display": "Nicht belegte Schlüsselnummer U20.1",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.94957954,
+       "code": "U23.0",
+       "display": "Nicht belegte Schlüsselnummer U23.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    },
+    "arctic_bare~arctic_query": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.7027416,
+       "code": "U20.0",
+       "display": "Nicht belegte Schlüsselnummer U20.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.6643234,
+       "code": "U21.0",
+       "display": "Nicht belegte Schlüsselnummer U21.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.65266556,
+       "code": "U30.0",
+       "display": "Nicht belegte Schlüsselnummer U30.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.65039474,
+       "code": "U20.1",
+       "display": "Nicht belegte Schlüsselnummer U20.1",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.64586866,
+       "code": "U27.0",
+       "display": "Nicht belegte Schlüsselnummer U27.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.64487946,
+       "code": "U22.0",
+       "display": "Nicht belegte Schlüsselnummer U22.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.6436063,
+       "code": "U20.2",
+       "display": "Nicht belegte Schlüsselnummer U20.2",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.6416126,
+       "code": "U40.0",
+       "display": "Nicht belegte Schlüsselnummer U40.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.64047456,
+       "code": "U23.0",
+       "display": "Nicht belegte Schlüsselnummer U23.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.63920915,
+       "code": "U25.0",
+       "display": "Nicht belegte Schlüsselnummer U25.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    },
+    "biolord_bare": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.7755761,
+       "code": "U22.5",
+       "display": "Nicht belegte Schlüsselnummer U22.5",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.77076185,
+       "code": "U20.2",
+       "display": "Nicht belegte Schlüsselnummer U20.2",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.76851976,
+       "code": "U19.2",
+       "display": "Nicht belegte Schlüsselnummer U19.2",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.7665584,
+       "code": "U21.5",
+       "display": "Nicht belegte Schlüsselnummer U21.5",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.7637107,
+       "code": "U32.5",
+       "display": "Nicht belegte Schlüsselnummer U32.5",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.76324433,
+       "code": "U18.2",
+       "display": "Nicht belegte Schlüsselnummer U18.2",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.7632104,
+       "code": "U22.0",
+       "display": "Nicht belegte Schlüsselnummer U22.0",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.7615935,
+       "code": "U20.5",
+       "display": "Nicht belegte Schlüsselnummer U20.5",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.7603754,
+       "code": "U99.2",
+       "display": "Nicht belegte Schlüsselnummer U99.2!",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.75959253,
+       "code": "U22.2",
+       "display": "Nicht belegte Schlüsselnummer U22.2",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    }
+   }
+  }
+ },
+ {
+  "id": "lexical",
+  "table": null,
+  "queries": [
+   "Angina pectoris"
+  ],
+  "retrievers": [
+   "bm25_word",
+   "bm25_3gram_wb",
+   "e5_large_label~e5_instruct",
+   "arctic_bare~arctic_query",
+   "biolord_bare"
+  ],
+  "systems": [
+   "http://fhir.de/CodeSystem/bfarm/icd-10-gm|2026"
+  ],
+  "limit": 10,
+  "expected": [
+   "I20"
+  ],
+  "path": "/?q=Angina+pectoris&p=bm25_word&p=bm25_3gram_wb&p=e5_large_label~e5_instruct&p=arctic_bare~arctic_query&p=biolord_bare&limit=10&sys=icd-10-gm|2026&v=10ynm7",
+  "results": {
+   "Angina pectoris": {
+    "bm25_word": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 10.747183,
+       "code": "I20",
+       "display": "Angina pectoris",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 9.807804,
+       "code": "I20.0",
+       "display": "Instabile Angina pectoris",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 8.348389,
+       "code": "I20.1",
+       "display": "Angina pectoris mit nachgewiesenem Koronarspasmus",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 8.348389,
+       "code": "I20.8",
+       "display": "Sonstige Formen der Angina pectoris",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 8.348389,
+       "code": "I20.9",
+       "display": "Angina pectoris, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 1
+    },
+    "bm25_3gram_wb": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 40.450306,
+       "code": "I20",
+       "display": "Angina pectoris",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 39.88395,
+       "code": "I20.0",
+       "display": "Instabile Angina pectoris",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 38.79752,
+       "code": "I20.1",
+       "display": "Angina pectoris mit nachgewiesenem Koronarspasmus",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 38.79752,
+       "code": "I20.8",
+       "display": "Sonstige Formen der Angina pectoris",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 38.79752,
+       "code": "I20.9",
+       "display": "Angina pectoris, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 17.149817,
+       "code": "N80.4",
+       "display": "Endometriose des Septum rectovaginale und der Vagina",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 13.386116,
+       "code": "Q67.7",
+       "display": "Pectus carinatum",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 12.890803,
+       "code": "Q52.6",
+       "display": "Angeborene Fehlbildungen der Klitoris",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 11.965309,
+       "code": "M67.33",
+       "display": "Transitorische Synovitis: Unterarm [Radius, Ulna, Handgelenk]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 11.519489,
+       "code": "Q52.0",
+       "display": "Angeborenes Fehlen der Vagina",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 1
+    },
+    "e5_large_label~e5_instruct": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.9686532,
+       "code": "I20",
+       "display": "Angina pectoris",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.968249,
+       "code": "I20.9",
+       "display": "Angina pectoris, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.966276,
+       "code": "I20.1",
+       "display": "Angina pectoris mit nachgewiesenem Koronarspasmus",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.96317184,
+       "code": "I20.0",
+       "display": "Instabile Angina pectoris",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.96249545,
+       "code": "I20.8",
+       "display": "Sonstige Formen der Angina pectoris",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.95229304,
+       "code": "I24.9",
+       "display": "Akute ischämische Herzkrankheit, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.9519824,
+       "code": "I25.0",
+       "display": "Atherosklerotische Herz-Kreislauf-Krankheit, so beschrieben",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.95085645,
+       "code": "I25",
+       "display": "Chronische ischämische Herzkrankheit",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.9503684,
+       "code": "I25.1",
+       "display": "Atherosklerotische Herzkrankheit",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.94994533,
+       "code": "I51.6",
+       "display": "Herz-Kreislauf-Krankheit, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 1,
+     "hnsw_eq_exact": true
+    },
+    "arctic_bare~arctic_query": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.84668726,
+       "code": "I20",
+       "display": "Angina pectoris",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.8268337,
+       "code": "I20.9",
+       "display": "Angina pectoris, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.78990483,
+       "code": "I20.0",
+       "display": "Instabile Angina pectoris",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.78394043,
+       "code": "I20.1",
+       "display": "Angina pectoris mit nachgewiesenem Koronarspasmus",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.7768608,
+       "code": "I20.8",
+       "display": "Sonstige Formen der Angina pectoris",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.6663395,
+       "code": "I01.9",
+       "display": "Akute rheumatische Herzkrankheit, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.6661647,
+       "code": "Q24.9",
+       "display": "Angeborene Fehlbildung des Herzens, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.66386014,
+       "code": "I25.1",
+       "display": "Atherosklerotische Herzkrankheit",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.6615249,
+       "code": "I24.9",
+       "display": "Akute ischämische Herzkrankheit, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.6614094,
+       "code": "I30.9",
+       "display": "Akute Perikarditis, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 1,
+     "hnsw_eq_exact": true
+    },
+    "biolord_bare": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 1.0,
+       "code": "I20",
+       "display": "Angina pectoris",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.99544144,
+       "code": "I20.9",
+       "display": "Angina pectoris, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.97425234,
+       "code": "I20.8",
+       "display": "Sonstige Formen der Angina pectoris",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.9521872,
+       "code": "I20.0",
+       "display": "Instabile Angina pectoris",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.9318426,
+       "code": "R07.3",
+       "display": "Sonstige Brustschmerzen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.92747074,
+       "code": "R07.4",
+       "display": "Brustschmerzen, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.9041897,
+       "code": "I20.1",
+       "display": "Angina pectoris mit nachgewiesenem Koronarspasmus",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.9013953,
+       "code": "R07.1",
+       "display": "Brustschmerzen bei der Atmung",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.8940648,
+       "code": "R07.2",
+       "display": "Präkordiale Schmerzen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.8517066,
+       "code": "R07",
+       "display": "Hals- und Brustschmerzen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 1,
+     "hnsw_eq_exact": true
+    }
+   }
+  }
+ },
+ {
+  "id": "star-grey",
+  "table": null,
+  "queries": [
+   "Grauer Star"
+  ],
+  "retrievers": [
+   "bm25_word",
+   "bm25_3gram_wb",
+   "e5_large_label~e5_instruct",
+   "arctic_bare~arctic_query",
+   "biolord_bare"
+  ],
+  "systems": [
+   "http://fhir.de/CodeSystem/bfarm/icd-10-gm|2026"
+  ],
+  "limit": 10,
+  "expected": [
+   "H26.9"
+  ],
+  "path": "/?q=Grauer+Star&p=bm25_word&p=bm25_3gram_wb&p=e5_large_label~e5_instruct&p=arctic_bare~arctic_query&p=biolord_bare&limit=10&sys=icd-10-gm|2026&v=10ynm7",
+  "results": {
+   "Grauer Star": {
+    "bm25_word": {
+     "matches": [],
+     "rank": null
+    },
+    "bm25_3gram_wb": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 11.254949,
+       "code": "S06.79",
+       "display": "Bewusstlosigkeit bei Schädel-Hirn-Trauma: Dauer nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 10.743082,
+       "code": "O08.1",
+       "display": "Spätblutung oder verstärkte Blutung nach Abort, Extrauteringravidität und Molenschwangerschaft",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 10.351642,
+       "code": "P08",
+       "display": "Störungen im Zusammenhang mit langer Schwangerschaftsdauer und hohem Geburtsgewicht",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 10.323097,
+       "code": "C95.8",
+       "display": "Leukämie, refraktär auf Standard-Induktionstherapie",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 10.223791,
+       "code": "P05-P08",
+       "display": "Störungen im Zusammenhang mit der Schwangerschaftsdauer und dem fetalen Wachstum",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 10.221904,
+       "code": "T65.5",
+       "display": "Toxische Wirkung: Glyzeroltrinitrat, Sauerstoffsäuren des Stickstoffs und deren Ester",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 9.97745,
+       "code": "P07",
+       "display": "Störungen im Zusammenhang mit kurzer Schwangerschaftsdauer und niedrigem Geburtsgewicht, anderenorts nicht klassifiziert",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 9.793225,
+       "code": "K77.22",
+       "display": "Stadium 2 der chronischen Leber-Graft-versus-Host-Krankheit",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 9.793225,
+       "code": "K77.23",
+       "display": "Stadium 3 der chronischen Leber-Graft-versus-Host-Krankheit",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 9.793225,
+       "code": "K77.21",
+       "display": "Stadium 1 der chronischen Leber-Graft-versus-Host-Krankheit",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null
+    },
+    "e5_large_label~e5_instruct": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.94622993,
+       "code": "O92.6",
+       "display": "Galaktorrhoe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.9460206,
+       "code": "L57.5",
+       "display": "Strahlengranulom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9442855,
+       "code": "H47.1",
+       "display": "Stauungspapille, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.94362694,
+       "code": "Q13.5",
+       "display": "Blaue Sklera",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.94254476,
+       "code": "K56.3",
+       "display": "Gallensteinileus",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.94216096,
+       "code": "G41.0",
+       "display": "Grand-Mal-Status",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.94205856,
+       "code": "L59.9",
+       "display": "Krankheit der Haut und der Unterhaut durch Strahleneinwirkung, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.9417039,
+       "code": "H44.6",
+       "display": "Verbliebener (alter) magnetischer intraokularer Fremdkörper",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.9415678,
+       "code": "E61.4",
+       "display": "Chrommangel",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.941555,
+       "code": "B94.0",
+       "display": "Folgezustände des Trachoms",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    },
+    "arctic_bare~arctic_query": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.6207715,
+       "code": "L11.1",
+       "display": "Transitorische akantholytische Dermatose [Grover]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.6199449,
+       "code": "L57.5",
+       "display": "Strahlengranulom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.61482203,
+       "code": "B95.91",
+       "display": "Sonstige näher bezeichnete grampositive anaerobe, nicht sporenbildende Erreger als Ursache von Krankheiten, die in anderen Kapiteln klassifiziert sind",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.6136707,
+       "code": "B36.3",
+       "display": "Piedra nigra [schwarze Piedra]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.61335266,
+       "code": "H58.21",
+       "display": "Stadium 1 der chronischen Augen-Graft-versus-Host-Krankheit",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.61052895,
+       "code": "H44.7",
+       "display": "Verbliebener (alter) amagnetischer intraokularer Fremdkörper",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.6100257,
+       "code": "B36.1",
+       "display": "Tinea nigra",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.6098671,
+       "code": "R06.1",
+       "display": "Stridor",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.6089374,
+       "code": "H58.23",
+       "display": "Stadium 3 der chronischen Augen-Graft-versus-Host-Krankheit",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.60868496,
+       "code": "H44.6",
+       "display": "Verbliebener (alter) magnetischer intraokularer Fremdkörper",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    },
+    "biolord_bare": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.93719935,
+       "code": "H26.9",
+       "display": "Katarakt, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.9312918,
+       "code": "H25.2",
+       "display": "Cataracta senilis, Morgagni-Typ",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9282299,
+       "code": "H26.8",
+       "display": "Sonstige näher bezeichnete Kataraktformen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.9282299,
+       "code": "H26.88",
+       "display": "Sonstige näher bezeichnete Kataraktformen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.92553234,
+       "code": "H26",
+       "display": "Sonstige Kataraktformen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.9186554,
+       "code": "H25",
+       "display": "Cataracta senilis",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.91835165,
+       "code": "H26.2",
+       "display": "Cataracta complicata",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.9126226,
+       "code": "H25.9",
+       "display": "Senile Katarakt, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.9102991,
+       "code": "H25.0",
+       "display": "Cataracta senilis incipiens",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.90136576,
+       "code": "H25.8",
+       "display": "Sonstige senile Kataraktformen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 1,
+     "hnsw_eq_exact": true
+    }
+   }
+  }
+ },
+ {
+  "id": "star-green",
+  "table": null,
+  "queries": [
+   "Grüner Star"
+  ],
+  "retrievers": [
+   "bm25_word",
+   "bm25_3gram_wb",
+   "e5_large_label~e5_instruct",
+   "arctic_bare~arctic_query",
+   "biolord_bare"
+  ],
+  "systems": [
+   "http://fhir.de/CodeSystem/bfarm/icd-10-gm|2026"
+  ],
+  "limit": 10,
+  "expected": [
+   "H40.9"
+  ],
+  "path": "/?q=Grüner+Star&p=bm25_word&p=bm25_3gram_wb&p=e5_large_label~e5_instruct&p=arctic_bare~arctic_query&p=biolord_bare&limit=10&sys=icd-10-gm|2026&v=10ynm7",
+  "results": {
+   "Grüner Star": {
+    "bm25_word": {
+     "matches": [],
+     "rank": null
+    },
+    "bm25_3gram_wb": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 13.176745,
+       "code": "M07.61",
+       "display": "Sonstige Arthritiden bei gastrointestinalen Grundkrankheiten: Schulterregion [Klavikula, Skapula, Akromioklavikular-, Schulter-, Sternoklavikulargelenk]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 10.535992,
+       "code": "R46.7",
+       "display": "Wortschwall oder umständliche Detailschilderung, die die Gründe für eine Konsultation oder Inanspruchnahme verschleiern",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 10.514851,
+       "code": "Z41",
+       "display": "Maßnahmen aus anderen Gründen als der Wiederherstellung des Gesundheitszustandes",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 10.38077,
+       "code": "Z41.8",
+       "display": "Sonstige Maßnahmen aus anderen Gründen als der Wiederherstellung des Gesundheitszustandes",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 10.323097,
+       "code": "C95.8",
+       "display": "Leukämie, refraktär auf Standard-Induktionstherapie",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 10.259468,
+       "code": "Z41.9",
+       "display": "Maßnahme aus anderen Gründen als der Wiederherstellung des Gesundheitszustandes, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 10.001188,
+       "code": "F06",
+       "display": "Andere psychische Störungen aufgrund einer Schädigung oder Funktionsstörung des Gehirns oder einer körperlichen Krankheit",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 9.862189,
+       "code": "M14.11",
+       "display": "Kristall-Arthropathie bei sonstigen Stoffwechselstörungen: Schulterregion [Klavikula, Skapula, Akromioklavikular-, Schulter-, Sternoklavikulargelenk]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 9.765253,
+       "code": "F06.9",
+       "display": "Nicht näher bezeichnete organische psychische Störung aufgrund einer Schädigung oder Funktionsstörung des Gehirns oder einer körperlichen Krankheit",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 9.765253,
+       "code": "F06.8",
+       "display": "Sonstige näher bezeichnete organische psychische Störungen aufgrund einer Schädigung oder Funktionsstörung des Gehirns oder einer körperlichen Krankheit",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null
+    },
+    "e5_large_label~e5_instruct": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.94008446,
+       "code": "L57.5",
+       "display": "Strahlengranulom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.93975496,
+       "code": "Q13.5",
+       "display": "Blaue Sklera",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9381285,
+       "code": "H47.1",
+       "display": "Stauungspapille, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.9379043,
+       "code": "O92.6",
+       "display": "Galaktorrhoe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.9376676,
+       "code": "L59.9",
+       "display": "Krankheit der Haut und der Unterhaut durch Strahleneinwirkung, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.9371013,
+       "code": "E61.4",
+       "display": "Chrommangel",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.936975,
+       "code": "D11",
+       "display": "Gutartige Neubildung der großen Speicheldrüsen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.9362521,
+       "code": "A95.1",
+       "display": "Urbanes Gelbfieber",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.9362218,
+       "code": "D27",
+       "display": "Gutartige Neubildung des Ovars",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.93596387,
+       "code": "H16.4",
+       "display": "Neovaskularisation der Hornhaut",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    },
+    "arctic_bare~arctic_query": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.6070497,
+       "code": "D16.71",
+       "display": "Gutartige Neubildung des Knochens und des Gelenkknorpels: Sternum",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.60169834,
+       "code": "L57.5",
+       "display": "Strahlengranulom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.5998842,
+       "code": "Q13.5",
+       "display": "Blaue Sklera",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.59987736,
+       "code": "Z76.3",
+       "display": "Gesunde Begleitperson einer kranken Person",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.5910293,
+       "code": "A95.1",
+       "display": "Urbanes Gelbfieber",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.5904039,
+       "code": "M96.80",
+       "display": "Elektiv offen belassenes Sternum nach thoraxchirurgischem Eingriff",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.58980286,
+       "code": "U81.8",
+       "display": "Sonstige gramnegative Bakterien mit Multiresistenz gegen Antibiotika",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.5879817,
+       "code": "U80.8",
+       "display": "Sonstige grampositive Bakterien mit Multiresistenz gegen Antibiotika",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.58613294,
+       "code": "D44.6",
+       "display": "Neubildung unsicheren oder unbekannten Verhaltens: Glomus caroticum",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.5850382,
+       "code": "C41.31",
+       "display": "Bösartige Neubildung des Knochens und des Gelenkknorpels: Sternum",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    },
+    "biolord_bare": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.90724456,
+       "code": "H40.9",
+       "display": "Glaukom, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.9070746,
+       "code": "H40",
+       "display": "Glaukom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9070746,
+       "code": "H40-H42",
+       "display": "Glaukom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.90529007,
+       "code": "H26.9",
+       "display": "Katarakt, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.89843524,
+       "code": "H40.8",
+       "display": "Sonstiges Glaukom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.8959265,
+       "code": "H25.2",
+       "display": "Cataracta senilis, Morgagni-Typ",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.8915818,
+       "code": "H26.8",
+       "display": "Sonstige näher bezeichnete Kataraktformen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.8915818,
+       "code": "H26.88",
+       "display": "Sonstige näher bezeichnete Kataraktformen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.88949966,
+       "code": "H26",
+       "display": "Sonstige Kataraktformen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.88599646,
+       "code": "H40.10",
+       "display": "Pseudoexfoliationsglaukom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 1,
+     "hnsw_eq_exact": true
+    }
+   }
+  }
+ },
+ {
+  "id": "bruch-femur",
+  "table": null,
+  "queries": [
+   "Bruch des Oberschenkelknochens"
+  ],
+  "retrievers": [
+   "bm25_word",
+   "bm25_3gram_wb",
+   "e5_large_label~e5_instruct",
+   "arctic_bare~arctic_query",
+   "biolord_bare"
+  ],
+  "systems": [
+   "http://fhir.de/CodeSystem/bfarm/icd-10-gm|2026"
+  ],
+  "limit": 10,
+  "expected": [
+   "S72"
+  ],
+  "path": "/?q=Bruch+des+Oberschenkelknochens&p=bm25_word&p=bm25_3gram_wb&p=e5_large_label~e5_instruct&p=arctic_bare~arctic_query&p=biolord_bare&limit=10&sys=icd-10-gm|2026&v=10ynm7",
+  "results": {
+   "Bruch des Oberschenkelknochens": {
+    "bm25_word": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 1.4379311,
+       "code": "Q10-Q18",
+       "display": "Angeborene Fehlbildungen des Auges, des Ohres, des Gesichtes und des Halses",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 1.4379311,
+       "code": "D12",
+       "display": "Gutartige Neubildung des Kolons, des Rektums, des Analkanals und des Anus",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 1.4263515,
+       "code": "K20-K31",
+       "display": "Krankheiten des Ösophagus, des Magens und des Duodenums",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 1.4263515,
+       "code": "U69.50",
+       "display": "Lymphknoten des Kopfes, des Gesichtes und des Halses",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 1.379473,
+       "code": "D20",
+       "display": "Gutartige Neubildung des Weichteilgewebes des Retroperitoneums und des Peritoneums",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 1.3366866,
+       "code": "K62.4",
+       "display": "Stenose des Anus und des Rektums",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 1.3366866,
+       "code": "K62.5",
+       "display": "Hämorrhagie des Anus und des Rektums",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 1.3366866,
+       "code": "K62.6",
+       "display": "Ulkus des Anus und des Rektums",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 1.3366866,
+       "code": "S80-S89",
+       "display": "Verletzungen des Knies und des Unterschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 1.3366866,
+       "code": "H43-H45",
+       "display": "Affektionen des Glaskörpers und des Augapfels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null
+    },
+    "bm25_3gram_wb": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 34.9343,
+       "code": "M89.35",
+       "display": "Hypertrophie des Knochens: Beckenregion und Oberschenkel [Becken, Femur, Gesäß, Hüfte, Hüftgelenk, Iliosakralgelenk]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 31.63541,
+       "code": "M89.25",
+       "display": "Sonstige Störungen der Knochenentwicklung und des Knochenwachstums: Beckenregion und Oberschenkel [Becken, Femur, Gesäß, Hüfte, Hüftgelenk, Iliosakralgelenk]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 30.580809,
+       "code": "M88.85",
+       "display": "Osteodystrophia deformans sonstiger Knochen: Beckenregion und Oberschenkel [Becken, Femur, Gesäß, Hüfte, Hüftgelenk, Iliosakralgelenk]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 30.298832,
+       "code": "M89.36",
+       "display": "Hypertrophie des Knochens: Unterschenkel [Fibula, Tibia, Kniegelenk]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 29.867682,
+       "code": "M87.25",
+       "display": "Knochennekrose durch vorangegangenes Trauma: Beckenregion und Oberschenkel [Becken, Femur, Gesäß, Hüfte, Hüftgelenk, Iliosakralgelenk]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 29.686834,
+       "code": "T84.14",
+       "display": "Mechanische Komplikation durch eine interne Osteosynthesevorrichtung an Extremitätenknochen: Beckenregion und Oberschenkel",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 29.22864,
+       "code": "M87.15",
+       "display": "Knochennekrose durch Arzneimittel: Beckenregion und Oberschenkel [Becken, Femur, Gesäß, Hüfte, Hüftgelenk, Iliosakralgelenk]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 29.22864,
+       "code": "M90.45",
+       "display": "Knochennekrose durch Hämoglobinopathie: Beckenregion und Oberschenkel [Becken, Femur, Gesäß, Hüfte, Hüftgelenk, Iliosakralgelenk]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 28.905094,
+       "code": "M90.05",
+       "display": "Knochentuberkulose: Beckenregion und Oberschenkel [Becken, Femur, Gesäß, Hüfte, Hüftgelenk, Iliosakralgelenk]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 28.554455,
+       "code": "M84.85",
+       "display": "Sonstige Veränderungen der Knochenkontinuität: Beckenregion und Oberschenkel [Becken, Femur, Gesäß, Hüfte, Hüftgelenk, Iliosakralgelenk]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null
+    },
+    "e5_large_label~e5_instruct": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.9707315,
+       "code": "S77.1",
+       "display": "Zerquetschung des Oberschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.9687141,
+       "code": "S70.1",
+       "display": "Prellung des Oberschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9658013,
+       "code": "S82",
+       "display": "Fraktur des Unterschenkels, einschließlich des oberen Sprunggelenkes",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.9630195,
+       "code": "S77",
+       "display": "Zerquetschung der Hüfte und des Oberschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.96297103,
+       "code": "S77.2",
+       "display": "Zerquetschung mit Beteiligung der Hüfte und des Oberschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.9616599,
+       "code": "S87",
+       "display": "Zerquetschung des Unterschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.9611423,
+       "code": "S76.2",
+       "display": "Verletzung von Muskeln und Sehnen der Adduktorengruppe des Oberschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.96074057,
+       "code": "S82.9",
+       "display": "Fraktur des Unterschenkels, Teil nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.95981073,
+       "code": "S97.0",
+       "display": "Zerquetschung des oberen Sprunggelenkes",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.95960355,
+       "code": "S71.1",
+       "display": "Offene Wunde des Oberschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    },
+    "arctic_bare~arctic_query": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.7837183,
+       "code": "S82",
+       "display": "Fraktur des Unterschenkels, einschließlich des oberen Sprunggelenkes",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.7690916,
+       "code": "S77.1",
+       "display": "Zerquetschung des Oberschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.7455303,
+       "code": "M90.75",
+       "display": "Knochenfraktur bei Neubildungen: Beckenregion und Oberschenkel [Becken, Femur, Gesäß, Hüfte, Hüftgelenk, Iliosakralgelenk]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.74487746,
+       "code": "S80",
+       "display": "Oberflächliche Verletzung des Unterschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.7409871,
+       "code": "S71.1",
+       "display": "Offene Wunde des Oberschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.73695546,
+       "code": "S77",
+       "display": "Zerquetschung der Hüfte und des Oberschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.7361899,
+       "code": "S82.9",
+       "display": "Fraktur des Unterschenkels, Teil nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.7328754,
+       "code": "S77.2",
+       "display": "Zerquetschung mit Beteiligung der Hüfte und des Oberschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.73219967,
+       "code": "S80.84",
+       "display": "Sonstige oberflächliche Verletzungen des Unterschenkels: Oberflächlicher Fremdkörper (Splitter)",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.7306082,
+       "code": "S80.82",
+       "display": "Sonstige oberflächliche Verletzungen des Unterschenkels: Blasenbildung (nichtthermisch)",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    },
+    "biolord_bare": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.99912703,
+       "code": "S72",
+       "display": "Fraktur des Femurs",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.98267233,
+       "code": "S72.9",
+       "display": "Fraktur des Femurs, Teil nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.97632957,
+       "code": "S72.8",
+       "display": "Frakturen sonstiger Teile des Femurs",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.96049106,
+       "code": "T93.1",
+       "display": "Folgen einer Fraktur des Femurs",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.9600721,
+       "code": "S72.3",
+       "display": "Fraktur des Femurschaftes",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.95015705,
+       "code": "S72.7",
+       "display": "Multiple Frakturen des Femurs",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.9446995,
+       "code": "S77.1",
+       "display": "Zerquetschung des Oberschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.93174326,
+       "code": "S72.0",
+       "display": "Schenkelhalsfraktur",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.91335154,
+       "code": "S77",
+       "display": "Zerquetschung der Hüfte und des Oberschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.9121113,
+       "code": "S72.4",
+       "display": "Distale Fraktur des Femurs",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 1,
+     "hnsw_eq_exact": true
+    }
+   }
+  }
+ },
+ {
+  "id": "bruch-hernia",
+  "table": null,
+  "queries": [
+   "Bruch in der Leistengegend"
+  ],
+  "retrievers": [
+   "bm25_word",
+   "bm25_3gram_wb",
+   "e5_large_label~e5_instruct",
+   "arctic_bare~arctic_query",
+   "biolord_bare"
+  ],
+  "systems": [
+   "http://fhir.de/CodeSystem/bfarm/icd-10-gm|2026"
+  ],
+  "limit": 10,
+  "expected": [
+   "K40"
+  ],
+  "path": "/?q=Bruch+in+der+Leistengegend&p=bm25_word&p=bm25_3gram_wb&p=e5_large_label~e5_instruct&p=arctic_bare~arctic_query&p=biolord_bare&limit=10&sys=icd-10-gm|2026&v=10ynm7",
+  "results": {
+   "Bruch in der Leistengegend": {
+    "bm25_word": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 2.5253277,
+       "code": "T19.2",
+       "display": "Fremdkörper in der Vulva und in der Vagina",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 2.4198139,
+       "code": "Z87.6",
+       "display": "Bestimmte in der Perinatalperiode entstandene Zustände in der Eigenanamnese",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 2.3586712,
+       "code": "Z83.6",
+       "display": "Krankheiten der Atemwege in der Familienanamnese",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 2.3586712,
+       "code": "O23.1",
+       "display": "Infektionen der Harnblase in der Schwangerschaft",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 2.3586712,
+       "code": "O23.2",
+       "display": "Infektionen der Urethra in der Schwangerschaft",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 2.3586712,
+       "code": "O23.0",
+       "display": "Infektionen der Niere in der Schwangerschaft",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 2.3586712,
+       "code": "O22.1",
+       "display": "Varizen der Genitalorgane in der Schwangerschaft",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 2.3276308,
+       "code": "Z80.6",
+       "display": "Leukämie in der Familienanamnese",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 2.3276308,
+       "code": "K00.4",
+       "display": "Störungen in der Zahnbildung",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 2.3276308,
+       "code": "Z84.3",
+       "display": "Konsanguinität in der Familienanamnese",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null
+    },
+    "bm25_3gram_wb": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 21.072939,
+       "code": "U83.21",
+       "display": "Candida auris mit Resistenz gegen Antimykotika aus der Gruppe der Echinocandine und auch Triazole, mit Resistenz gegen Fluconazol",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 19.20692,
+       "code": "Z26.0",
+       "display": "Notwendigkeit der Impfung gegen Leishmaniose",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 18.60249,
+       "code": "U80.31",
+       "display": "Enterococcus faecium mit Resistenz gegen Oxazolidinone oder Streptogramine oder mit High-Level-Aminoglykosid-Resistenz und ohne Resistenz gegen Glykopeptid-Antibiotika",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 18.49828,
+       "code": "U80.21",
+       "display": "Enterococcus faecalis mit Resistenz gegen Oxazolidinone oder mit High-Level-Aminoglykosid-Resistenz und ohne Resistenz gegen Glykopeptid-Antibiotika",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 18.165594,
+       "code": "S30.83",
+       "display": "Sonstige oberflächliche Verletzungen des Abdomens, der Lumbosakralgegend und des Beckens: Insektenbiss oder -stich (ungiftig)",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 17.989567,
+       "code": "U80.11",
+       "display": "Streptococcus pneumoniae mit Resistenz gegen Makrolid-Antibiotika, Oxazolidinone oder Streptogramine und ohne Resistenz gegen Penicillin oder Oxacillin",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 17.855038,
+       "code": "U80.01",
+       "display": "Staphylococcus aureus mit Resistenz gegen Glykopeptid-Antibiotika, Chinolone, Streptogramine oder Oxazolidinone und ohne Resistenz gegen Oxacillin oder Methicillin",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 17.818113,
+       "code": "S34",
+       "display": "Verletzung der Nerven und des lumbalen Rückenmarkes in Höhe des Abdomens, der Lumbosakralgegend und des Beckens",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 17.75262,
+       "code": "S30-S39",
+       "display": "Verletzungen des Abdomens, der Lumbosakralgegend, der Lendenwirbelsäule und des Beckens",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 17.29988,
+       "code": "U83.22",
+       "display": "Candida auris mit Resistenz gegen Fluconazol und weitere Antimykotika aus der Gruppe der Triazole, ohne Resistenz gegen Echinocandine",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null
+    },
+    "e5_large_label~e5_instruct": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.9586149,
+       "code": "S32.0",
+       "display": "Fraktur eines Lendenwirbels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.95688695,
+       "code": "S32.01",
+       "display": "Fraktur eines Lendenwirbels: L1",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9558742,
+       "code": "S33.5",
+       "display": "Verstauchung und Zerrung der Lendenwirbelsäule",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.9557049,
+       "code": "S32.02",
+       "display": "Fraktur eines Lendenwirbels: L2",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.9554343,
+       "code": "S32",
+       "display": "Fraktur der Lendenwirbelsäule und des Beckens",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.9550536,
+       "code": "S33.1",
+       "display": "Luxation eines Lendenwirbels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.9549396,
+       "code": "T14.3",
+       "display": "Luxation, Verstauchung und Zerrung an einer nicht näher bezeichneten Körperregion",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.9548944,
+       "code": "S36.15",
+       "display": "Schwere Rissverletzung der Leber",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.9548657,
+       "code": "S32.03",
+       "display": "Fraktur eines Lendenwirbels: L3",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.95486367,
+       "code": "S36.12",
+       "display": "Rissverletzung der Leber, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    },
+    "arctic_bare~arctic_query": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.68089,
+       "code": "S83.53",
+       "display": "Verstauchung und Zerrung des Kniegelenkes: Riss des vorderen Kreuzbandes",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.6798757,
+       "code": "S32.04",
+       "display": "Fraktur eines Lendenwirbels: L4",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.6781752,
+       "code": "S32.05",
+       "display": "Fraktur eines Lendenwirbels: L5",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.67780346,
+       "code": "S32.01",
+       "display": "Fraktur eines Lendenwirbels: L1",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.6757786,
+       "code": "S83.54",
+       "display": "Verstauchung und Zerrung des Kniegelenkes: Riss des hinteren Kreuzbandes",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.6747943,
+       "code": "S93.41",
+       "display": "Verstauchung und Zerrung des oberen Sprunggelenkes: Lig. deltoideum",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.6744236,
+       "code": "S35.3",
+       "display": "Verletzung der V. portae oder der V. lienalis",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.6715697,
+       "code": "S36.13",
+       "display": "Leichte Rissverletzung der Leber",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.6712179,
+       "code": "M23.91",
+       "display": "Binnenschädigung des Kniegelenkes, nicht näher bezeichnet: Vorderes Kreuzband oder Vorderhorn des Innenmeniskus",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.6696369,
+       "code": "S31.87",
+       "display": "Weichteilschaden I. Grades bei offener Fraktur oder Luxation der Lendenwirbelsäule und des Beckens",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    },
+    "biolord_bare": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.9591205,
+       "code": "K40",
+       "display": "Hernia inguinalis",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.9074384,
+       "code": "K41",
+       "display": "Hernia femoralis",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9074116,
+       "code": "K40.4",
+       "display": "Hernia inguinalis, einseitig oder ohne Seitenangabe, mit Gangrän",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.8971096,
+       "code": "K40.40",
+       "display": "Hernia inguinalis, einseitig oder ohne Seitenangabe, mit Gangrän: Nicht als Rezidivhernie bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.8838995,
+       "code": "K40.1",
+       "display": "Doppelseitige Hernia inguinalis mit Gangrän",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.87725306,
+       "code": "K40.41",
+       "display": "Hernia inguinalis, einseitig oder ohne Seitenangabe, mit Gangrän: Rezidivhernie",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.8764324,
+       "code": "K40.10",
+       "display": "Doppelseitige Hernia inguinalis mit Gangrän: Nicht als Rezidivhernie bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.8722304,
+       "code": "K40.9",
+       "display": "Hernia inguinalis, einseitig oder ohne Seitenangabe, ohne Einklemmung und ohne Gangrän",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.86602867,
+       "code": "K40.3",
+       "display": "Hernia inguinalis, einseitig oder ohne Seitenangabe, mit Einklemmung, ohne Gangrän",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.8650471,
+       "code": "K40.90",
+       "display": "Hernia inguinalis, einseitig oder ohne Seitenangabe, ohne Einklemmung und ohne Gangrän: Nicht als Rezidivhernie bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 1,
+     "hnsw_eq_exact": true
+    }
+   }
+  }
+ },
+ {
+  "id": "bruch-disc",
+  "table": null,
+  "queries": [
+   "Bruch der Bandscheibe"
+  ],
+  "retrievers": [
+   "bm25_word",
+   "bm25_3gram_wb",
+   "e5_large_label~e5_instruct",
+   "arctic_bare~arctic_query",
+   "biolord_bare"
+  ],
+  "systems": [
+   "http://fhir.de/CodeSystem/bfarm/icd-10-gm|2026"
+  ],
+  "limit": 10,
+  "expected": [
+   "M51"
+  ],
+  "path": "/?q=Bruch+der+Bandscheibe&p=bm25_word&p=bm25_3gram_wb&p=e5_large_label~e5_instruct&p=arctic_bare~arctic_query&p=biolord_bare&limit=10&sys=icd-10-gm|2026&v=10ynm7",
+  "results": {
+   "Bruch der Bandscheibe": {
+    "bm25_word": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 3.6671863,
+       "code": "S13.0",
+       "display": "Traumatische Ruptur einer zervikalen Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 3.6671863,
+       "code": "S33.0",
+       "display": "Traumatische Ruptur einer lumbalen Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 3.6671863,
+       "code": "S23.0",
+       "display": "Traumatische Ruptur einer thorakalen Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 3.413239,
+       "code": "T84.07",
+       "display": "Mechanische Komplikation durch eine Gelenkendoprothese: Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 1.3703938,
+       "code": "K00-K14",
+       "display": "Krankheiten der Mundhöhle, der Speicheldrüsen und der Kiefer",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 1.3703938,
+       "code": "S46.0",
+       "display": "Verletzung der Muskeln und der Sehnen der Rotatorenmanschette",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 1.3469111,
+       "code": "Z85.1",
+       "display": "Bösartige Neubildung der Trachea, der Bronchien oder der Lunge in der Eigenanamnese",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 1.3469111,
+       "code": "Z80.1",
+       "display": "Bösartige Neubildung der Trachea, der Bronchien oder der Lunge in der Familienanamnese",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 1.3253543,
+       "code": "Z87.2",
+       "display": "Krankheiten der Haut und der Unterhaut in der Eigenanamnese",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 1.3253543,
+       "code": "Z84.0",
+       "display": "Krankheiten der Haut und der Unterhaut in der Familienanamnese",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null
+    },
+    "bm25_3gram_wb": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 32.641403,
+       "code": "T84.07",
+       "display": "Mechanische Komplikation durch eine Gelenkendoprothese: Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 32.33109,
+       "code": "S13.0",
+       "display": "Traumatische Ruptur einer zervikalen Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 32.33109,
+       "code": "S33.0",
+       "display": "Traumatische Ruptur einer lumbalen Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 32.33109,
+       "code": "S23.0",
+       "display": "Traumatische Ruptur einer thorakalen Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 31.823753,
+       "code": "M99.7",
+       "display": "Stenose der Foramina intervertebralia, bindegewebig oder durch Bandscheiben",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 31.302061,
+       "code": "M99.70",
+       "display": "Stenose der Foramina intervertebralia, bindegewebig oder durch Bandscheiben: Kopfbereich [okzipitozervikal]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 31.302061,
+       "code": "M99.73",
+       "display": "Stenose der Foramina intervertebralia, bindegewebig oder durch Bandscheiben: Lumbalbereich [lumbosakral]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 31.302061,
+       "code": "M99.72",
+       "display": "Stenose der Foramina intervertebralia, bindegewebig oder durch Bandscheiben: Thorakalbereich [thorakolumbal]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 31.302061,
+       "code": "M99.71",
+       "display": "Stenose der Foramina intervertebralia, bindegewebig oder durch Bandscheiben: Zervikalbereich [zervikothorakal]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 30.965189,
+       "code": "M99.5",
+       "display": "Stenose des Spinalkanals durch Bandscheiben",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null
+    },
+    "e5_large_label~e5_instruct": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.9665098,
+       "code": "S13.0",
+       "display": "Traumatische Ruptur einer zervikalen Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.9648974,
+       "code": "S23.0",
+       "display": "Traumatische Ruptur einer thorakalen Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9628154,
+       "code": "S33.0",
+       "display": "Traumatische Ruptur einer lumbalen Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.9594564,
+       "code": "M51",
+       "display": "Sonstige Bandscheibenschäden",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.9588365,
+       "code": "M50",
+       "display": "Zervikale Bandscheibenschäden",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.9584274,
+       "code": "M51.9",
+       "display": "Bandscheibenschaden, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.9573376,
+       "code": "M51.8",
+       "display": "Sonstige näher bezeichnete Bandscheibenschäden",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.95719415,
+       "code": "M50.9",
+       "display": "Zervikaler Bandscheibenschaden, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.9570191,
+       "code": "M50.8",
+       "display": "Sonstige zervikale Bandscheibenschäden",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.9548931,
+       "code": "T84.07",
+       "display": "Mechanische Komplikation durch eine Gelenkendoprothese: Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 4,
+     "hnsw_eq_exact": true
+    },
+    "arctic_bare~arctic_query": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.75535727,
+       "code": "S23.0",
+       "display": "Traumatische Ruptur einer thorakalen Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.7543068,
+       "code": "S33.0",
+       "display": "Traumatische Ruptur einer lumbalen Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.75404763,
+       "code": "S13.0",
+       "display": "Traumatische Ruptur einer zervikalen Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.726096,
+       "code": "M51.9",
+       "display": "Bandscheibenschaden, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.7138621,
+       "code": "M51",
+       "display": "Sonstige Bandscheibenschäden",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.71303433,
+       "code": "T84.07",
+       "display": "Mechanische Komplikation durch eine Gelenkendoprothese: Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.6951002,
+       "code": "M51.8",
+       "display": "Sonstige näher bezeichnete Bandscheibenschäden",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.6857387,
+       "code": "M50",
+       "display": "Zervikale Bandscheibenschäden",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.6825589,
+       "code": "M50.9",
+       "display": "Zervikaler Bandscheibenschaden, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.68147826,
+       "code": "M51.3",
+       "display": "Sonstige näher bezeichnete Bandscheibendegeneration",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 5,
+     "hnsw_eq_exact": true
+    },
+    "biolord_bare": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.94986343,
+       "code": "M51",
+       "display": "Sonstige Bandscheibenschäden",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.92394704,
+       "code": "M51.8",
+       "display": "Sonstige näher bezeichnete Bandscheibenschäden",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9179046,
+       "code": "M51.9",
+       "display": "Bandscheibenschaden, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.90351313,
+       "code": "S33.0",
+       "display": "Traumatische Ruptur einer lumbalen Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.9015192,
+       "code": "M51.2",
+       "display": "Sonstige näher bezeichnete Bandscheibenverlagerung",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.89679515,
+       "code": "S13.0",
+       "display": "Traumatische Ruptur einer zervikalen Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.8876882,
+       "code": "S23.0",
+       "display": "Traumatische Ruptur einer thorakalen Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.88525844,
+       "code": "M51.3",
+       "display": "Sonstige näher bezeichnete Bandscheibendegeneration",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.87609595,
+       "code": "M99.5",
+       "display": "Stenose des Spinalkanals durch Bandscheiben",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.87185365,
+       "code": "T84.07",
+       "display": "Mechanische Komplikation durch eine Gelenkendoprothese: Bandscheibe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 1,
+     "hnsw_eq_exact": true
+    }
+   }
+  }
+ },
+ {
+  "id": "bruch-sentence",
+  "table": null,
+  "queries": [
+   "Der Patient hat einen Bruch, der beim schweren Heben in der Leiste aufgetreten ist"
+  ],
+  "retrievers": [
+   "bm25_word",
+   "bm25_3gram_wb",
+   "e5_large_label~e5_instruct",
+   "arctic_bare~arctic_query",
+   "biolord_bare"
+  ],
+  "systems": [
+   "http://fhir.de/CodeSystem/bfarm/icd-10-gm|2026"
+  ],
+  "limit": 10,
+  "expected": [
+   "K40"
+  ],
+  "path": "/?q=Der+Patient+hat+einen+Bruch,+der+beim+schweren+Heben+in+der+Leiste+aufgetreten+ist&p=bm25_word&p=bm25_3gram_wb&p=e5_large_label~e5_instruct&p=arctic_bare~arctic_query&p=biolord_bare&limit=10&sys=icd-10-gm|2026&v=10ynm7",
+  "results": {
+   "Der Patient hat einen Bruch, der beim schweren Heben in der Leiste aufgetreten ist": {
+    "bm25_word": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 4.9339743,
+       "code": "D82",
+       "display": "Immundefekt in Verbindung mit anderen schweren Defekten",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 4.695233,
+       "code": "P96.9",
+       "display": "Zustand, der seinen Ursprung in der Perinatalperiode hat, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 4.368175,
+       "code": "D82.8",
+       "display": "Immundefekte in Verbindung mit anderen näher bezeichneten schweren Defekten",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 4.2331257,
+       "code": "O15.9",
+       "display": "Eklampsie, bei der der zeitliche Bezug nicht angegeben ist",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 3.880259,
+       "code": "T81.5",
+       "display": "Fremdkörper, der versehentlich nach einem Eingriff in einer Körperhöhle oder Operationswunde zurückgeblieben ist",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 3.5889766,
+       "code": "M42.1",
+       "display": "Osteochondrose der Wirbelsäule beim Erwachsenen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 3.3404453,
+       "code": "M42.17",
+       "display": "Osteochondrose der Wirbelsäule beim Erwachsenen: Lumbosakralbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 3.3404453,
+       "code": "M42.15",
+       "display": "Osteochondrose der Wirbelsäule beim Erwachsenen: Thorakolumbalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 3.3404453,
+       "code": "M42.16",
+       "display": "Osteochondrose der Wirbelsäule beim Erwachsenen: Lumbalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 3.3404453,
+       "code": "M42.13",
+       "display": "Osteochondrose der Wirbelsäule beim Erwachsenen: Zervikothorakalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null
+    },
+    "bm25_3gram_wb": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 31.047863,
+       "code": "Z76.4",
+       "display": "Andere in eine Gesundheitsbetreuungseinrichtung aufgenommene Person",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 29.994162,
+       "code": "L27.9",
+       "display": "Dermatitis durch nicht näher bezeichnete oral, enteral oder parenteral aufgenommene Substanz",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 29.664515,
+       "code": "T81.5",
+       "display": "Fremdkörper, der versehentlich nach einem Eingriff in einer Körperhöhle oder Operationswunde zurückgeblieben ist",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 29.053694,
+       "code": "R89.2",
+       "display": "Abnorme Befunde in Untersuchungsmaterialien aus anderen Körperorganen, -systemen und -geweben: Abnormer Wert für sonstige Drogen, Arzneimittel und biologisch aktive Substanzen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 28.638668,
+       "code": "Z74.2",
+       "display": "Probleme mit Bezug auf: Notwendigkeit der Hilfeleistung im Haushalt, wenn kein anderer Haushaltsangehöriger die Betreuung übernehmen kann",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 28.246473,
+       "code": "R89.3",
+       "display": "Abnorme Befunde in Untersuchungsmaterialien aus anderen Körperorganen, -systemen und -geweben: Abnormer Wert für Substanzen vorwiegend nichtmedizinischer Herkunft",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 27.62296,
+       "code": "T88.6",
+       "display": "Anaphylaktischer Schock als unerwünschte Nebenwirkung eines indikationsgerechten Arzneimittels oder einer indikationsgerechten Droge bei ordnungsgemäßer Verabreichung",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 27.58912,
+       "code": "Z53",
+       "display": "Personen, die Einrichtungen des Gesundheitswesens wegen spezifischer Maßnahmen aufgesucht haben, die aber nicht durchgeführt wurden",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 27.563894,
+       "code": "P92.5",
+       "display": "Schwierigkeit beim Neugeborenen bei Brusternährung",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 27.48245,
+       "code": "B09",
+       "display": "Nicht näher bezeichnete Virusinfektion, die durch Haut- und Schleimhautläsionen gekennzeichnet ist",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null
+    },
+    "e5_large_label~e5_instruct": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.9498224,
+       "code": "S29.0",
+       "display": "Verletzung von Muskeln und Sehnen in Thoraxhöhe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.9471481,
+       "code": "S32.0",
+       "display": "Fraktur eines Lendenwirbels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9471257,
+       "code": "S56",
+       "display": "Verletzung von Muskeln und Sehnen in Höhe des Unterarmes",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.94694376,
+       "code": "T92.3",
+       "display": "Folgen einer Luxation, Verstauchung oder Zerrung der oberen Extremität",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.9468796,
+       "code": "S56.7",
+       "display": "Verletzung mehrerer Muskeln und Sehnen in Höhe des Unterarmes",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.94686705,
+       "code": "S76.7",
+       "display": "Verletzung mehrerer Muskeln und Sehnen in Höhe der Hüfte und des Oberschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.94678986,
+       "code": "S76",
+       "display": "Verletzung von Muskeln und Sehnen in Höhe der Hüfte und des Oberschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.9467735,
+       "code": "S86.7",
+       "display": "Verletzung mehrerer Muskeln und Sehnen in Höhe des Unterschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.9467205,
+       "code": "M48.47",
+       "display": "Ermüdungsbruch eines Wirbels: Lumbosakralbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.94667983,
+       "code": "S86",
+       "display": "Verletzung von Muskeln und Sehnen in Höhe des Unterschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    },
+    "arctic_bare~arctic_query": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.7016206,
+       "code": "S36.15",
+       "display": "Schwere Rissverletzung der Leber",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.7003017,
+       "code": "S76.7",
+       "display": "Verletzung mehrerer Muskeln und Sehnen in Höhe der Hüfte und des Oberschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.6966022,
+       "code": "S32",
+       "display": "Fraktur der Lendenwirbelsäule und des Beckens",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.695156,
+       "code": "S36.13",
+       "display": "Leichte Rissverletzung der Leber",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.6939809,
+       "code": "S76",
+       "display": "Verletzung von Muskeln und Sehnen in Höhe der Hüfte und des Oberschenkels",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.6918371,
+       "code": "S36.14",
+       "display": "Mittelschwere Rissverletzung der Leber",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.6900999,
+       "code": "S37.82",
+       "display": "Verletzung: Prostata",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.6895388,
+       "code": "M66.22",
+       "display": "Spontanruptur von Strecksehnen: Oberarm [Humerus, Ellenbogengelenk]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.6854729,
+       "code": "S32.04",
+       "display": "Fraktur eines Lendenwirbels: L4",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.68475014,
+       "code": "S32.05",
+       "display": "Fraktur eines Lendenwirbels: L5",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    },
+    "biolord_bare": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.8682058,
+       "code": "M84.3",
+       "display": "Stressfraktur, anderenorts nicht klassifiziert",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.8611495,
+       "code": "M84.39",
+       "display": "Stressfraktur, anderenorts nicht klassifiziert: Nicht näher bezeichnete Lokalisation",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.8562273,
+       "code": "T12",
+       "display": "Fraktur der unteren Extremität, Höhe nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.8546529,
+       "code": "T08",
+       "display": "Fraktur der Wirbelsäule, Höhe nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.84119046,
+       "code": "M84.29",
+       "display": "Verzögerte Frakturheilung: Nicht näher bezeichnete Lokalisation",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.8411199,
+       "code": "M87.2",
+       "display": "Knochennekrose durch vorangegangenes Trauma",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.8402189,
+       "code": "M84.2",
+       "display": "Verzögerte Frakturheilung",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.8373776,
+       "code": "T93.2",
+       "display": "Folgen sonstiger Frakturen der unteren Extremität",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.83728564,
+       "code": "M84.38",
+       "display": "Stressfraktur, anderenorts nicht klassifiziert: Sonstige [Hals, Kopf, Rippen, Rumpf, Schädel, Wirbelsäule]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.83608925,
+       "code": "T12.1",
+       "display": "Fraktur der unteren Extremität, Höhe nicht näher bezeichnet: offen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    }
+   }
+  }
+ },
+ {
+  "id": "angina-sentence",
+  "table": null,
+  "queries": [
+   "Druck auf der Brust beim Treppensteigen"
+  ],
+  "retrievers": [
+   "bm25_word",
+   "bm25_3gram_wb",
+   "e5_large_label~e5_instruct",
+   "arctic_bare~arctic_query",
+   "biolord_bare"
+  ],
+  "systems": [
+   "http://fhir.de/CodeSystem/bfarm/icd-10-gm|2026"
+  ],
+  "limit": 10,
+  "expected": [
+   "I20"
+  ],
+  "path": "/?q=Druck+auf+der+Brust+beim+Treppensteigen&p=bm25_word&p=bm25_3gram_wb&p=e5_large_label~e5_instruct&p=arctic_bare~arctic_query&p=biolord_bare&limit=10&sys=icd-10-gm|2026&v=10ynm7",
+  "results": {
+   "Druck auf der Brust beim Treppensteigen": {
+    "bm25_word": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 4.596838,
+       "code": "O35.1",
+       "display": "Betreuung der Mutter bei (Verdacht auf) Chromosomenanomalie beim Fetus",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 4.4373136,
+       "code": "Q83.80",
+       "display": "Tubuläre Brust",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 4.3475614,
+       "code": "O35.2",
+       "display": "Betreuung der Mutter bei (Verdacht auf) hereditäre Krankheit beim Fetus",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 4.1239305,
+       "code": "O35.0",
+       "display": "Betreuung der Mutter bei (Verdacht auf) Fehlbildung des Zentralnervensystems beim Fetus",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 3.5889766,
+       "code": "M42.1",
+       "display": "Osteochondrose der Wirbelsäule beim Erwachsenen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 3.3404453,
+       "code": "M42.17",
+       "display": "Osteochondrose der Wirbelsäule beim Erwachsenen: Lumbosakralbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 3.3404453,
+       "code": "M42.15",
+       "display": "Osteochondrose der Wirbelsäule beim Erwachsenen: Thorakolumbalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 3.3404453,
+       "code": "M42.16",
+       "display": "Osteochondrose der Wirbelsäule beim Erwachsenen: Lumbalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 3.3404453,
+       "code": "M42.13",
+       "display": "Osteochondrose der Wirbelsäule beim Erwachsenen: Zervikothorakalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 3.3404453,
+       "code": "M42.14",
+       "display": "Osteochondrose der Wirbelsäule beim Erwachsenen: Thorakalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null
+    },
+    "bm25_3gram_wb": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 28.280613,
+       "code": "P83.4",
+       "display": "Brustdrüsenschwellung beim Neugeborenen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 26.035686,
+       "code": "Z12.3",
+       "display": "Spezielle Verfahren zur Untersuchung auf Neubildung der Mamma [Brustdrüse]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 25.960276,
+       "code": "O35.0",
+       "display": "Betreuung der Mutter bei (Verdacht auf) Fehlbildung des Zentralnervensystems beim Fetus",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 25.864565,
+       "code": "M70.8",
+       "display": "Sonstige Krankheiten des Weichteilgewebes durch Beanspruchung, Überbeanspruchung und Druck",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 24.909758,
+       "code": "M70",
+       "display": "Krankheiten des Weichteilgewebes im Zusammenhang mit Beanspruchung, Überbeanspruchung und Druck",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 24.72012,
+       "code": "O92",
+       "display": "Sonstige Krankheiten der Mamma [Brustdrüse] im Zusammenhang mit der Gestation und Laktationsstörungen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 24.675987,
+       "code": "Z85.3",
+       "display": "Bösartige Neubildung der Brustdrüse [Mamma] in der Eigenanamnese",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 24.437563,
+       "code": "O35.5",
+       "display": "Betreuung der Mutter bei (Verdacht auf) Schädigung des Fetus durch Arzneimittel oder Drogen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 24.371616,
+       "code": "O92.10",
+       "display": "Rhagade der Brustwarze im Zusammenhang mit der Gestation: Ohne Angabe von Schwierigkeiten beim Anlegen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 24.371616,
+       "code": "O92.11",
+       "display": "Rhagade der Brustwarze im Zusammenhang mit der Gestation: Mit Angabe von Schwierigkeiten beim Anlegen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null
+    },
+    "e5_large_label~e5_instruct": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.94260585,
+       "code": "J93.0",
+       "display": "Spontaner Spannungspneumothorax",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.9420742,
+       "code": "R07.1",
+       "display": "Brustschmerzen bei der Atmung",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9413023,
+       "code": "I27.20",
+       "display": "Pulmonale Hypertonie bei chronischer Thromboembolie",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.9407979,
+       "code": "M70.9",
+       "display": "Nicht näher bezeichnete Krankheit des Weichteilgewebes durch Beanspruchung, Überbeanspruchung und Druck",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.9402274,
+       "code": "S25.80",
+       "display": "Verletzung epiduraler Blutgefäße in Höhe des Thorax",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.94019747,
+       "code": "M70",
+       "display": "Krankheiten des Weichteilgewebes im Zusammenhang mit Beanspruchung, Überbeanspruchung und Druck",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.9394167,
+       "code": "I27.22",
+       "display": "Pulmonale Hypertonie bei Lungenkrankheit und Hypoxie",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.93921417,
+       "code": "I27.0",
+       "display": "Primäre pulmonale Hypertonie",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.939113,
+       "code": "M70.8",
+       "display": "Sonstige Krankheiten des Weichteilgewebes durch Beanspruchung, Überbeanspruchung und Druck",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.939103,
+       "code": "I05.0",
+       "display": "Mitralklappenstenose",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    },
+    "arctic_bare~arctic_query": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.6896672,
+       "code": "R07.1",
+       "display": "Brustschmerzen bei der Atmung",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.6832017,
+       "code": "R07.3",
+       "display": "Sonstige Brustschmerzen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.67650133,
+       "code": "T21.71",
+       "display": "Verätzung 3. Grades des Rumpfes: Brustdrüse [Mamma]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.67627317,
+       "code": "T21.91",
+       "display": "Verätzung Grad 2b des Rumpfes: Brustdrüse [Mamma]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.6756151,
+       "code": "T21.61",
+       "display": "Verätzung Grad 2a des Rumpfes: Brustdrüse [Mamma]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.675578,
+       "code": "T21.51",
+       "display": "Verätzung 1. Grades des Rumpfes: Brustdrüse [Mamma]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.67118466,
+       "code": "S20.0",
+       "display": "Prellung der Mamma [Brustdrüse]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.66919947,
+       "code": "S25.80",
+       "display": "Verletzung epiduraler Blutgefäße in Höhe des Thorax",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.66209877,
+       "code": "S20.2",
+       "display": "Prellung des Thorax",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.66142863,
+       "code": "S29.0",
+       "display": "Verletzung von Muskeln und Sehnen in Thoraxhöhe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    },
+    "biolord_bare": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.74657905,
+       "code": "R07.1",
+       "display": "Brustschmerzen bei der Atmung",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.74535286,
+       "code": "M99.88",
+       "display": "Sonstige biomechanische Funktionsstörungen: Brustkorb [kostochondral, kostovertebral, sternochondral]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.7452253,
+       "code": "R06.2",
+       "display": "Ziehende Atmung",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.7403693,
+       "code": "S28.0",
+       "display": "Brustkorbzerquetschung",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.7371129,
+       "code": "S22.5",
+       "display": "Instabiler Thorax",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.72882015,
+       "code": "M99.98",
+       "display": "Biomechanische Funktionsstörung, nicht näher bezeichnet: Brustkorb [kostochondral, kostovertebral, sternochondral]",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.72406375,
+       "code": "S29.0",
+       "display": "Verletzung von Muskeln und Sehnen in Thoraxhöhe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.7211628,
+       "code": "M48.24",
+       "display": "Baastrup-Syndrom: Thorakalbereich",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.7194838,
+       "code": "Q67.6",
+       "display": "Pectus excavatum",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.71790594,
+       "code": "R06.0",
+       "display": "Dyspnoe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null,
+     "hnsw_eq_exact": true
+    }
+   }
+  }
+ },
+ {
+  "id": "apnoe",
+  "table": null,
+  "queries": [
+   "apnoe"
+  ],
+  "retrievers": [
+   "bm25_word",
+   "bm25_3gram_wb",
+   "e5_large_label~e5_instruct",
+   "arctic_bare~arctic_query",
+   "biolord_bare"
+  ],
+  "systems": [
+   "http://fhir.de/CodeSystem/bfarm/ops|2026",
+   "http://fhir.de/CodeSystem/bfarm/icd-10-gm|2026"
+  ],
+  "limit": 10,
+  "expected": [
+   "G47.3"
+  ],
+  "path": "/?q=apnoe&p=bm25_word&p=bm25_3gram_wb&p=e5_large_label~e5_instruct&p=arctic_bare~arctic_query&p=biolord_bare&limit=10&sys=ops|2026&sys=icd-10-gm|2026&v=10ynm7",
+  "results": {
+   "apnoe": {
+    "bm25_word": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 4.626325,
+       "code": "P28.4",
+       "display": "Sonstige Apnoe beim Neugeborenen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": null
+    },
+    "bm25_3gram_wb": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 23.921825,
+       "code": "P28.4",
+       "display": "Sonstige Apnoe beim Neugeborenen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 21.975998,
+       "code": "G47.3",
+       "display": "Schlafapnoe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 21.663937,
+       "code": "G47.38",
+       "display": "Sonstige Schlafapnoe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 21.360615,
+       "code": "G47.31",
+       "display": "Obstruktives Schlafapnoe-Syndrom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 21.360615,
+       "code": "G47.30",
+       "display": "Zentrales Schlafapnoe-Syndrom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 21.065668,
+       "code": "P28.3",
+       "display": "Primäre Schlafapnoe beim Neugeborenen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 21.065668,
+       "code": "G47.39",
+       "display": "Schlafapnoe, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 16.266378,
+       "code": "R06.0",
+       "display": "Dyspnoe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 15.592562,
+       "code": "P22.1",
+       "display": "Transitorische Tachypnoe beim Neugeborenen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 5.4731054,
+       "code": "J12.3",
+       "display": "Pneumonie durch humanes Metapneumovirus",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 2
+    },
+    "e5_large_label~e5_instruct": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.9577707,
+       "code": "G47.3",
+       "display": "Schlafapnoe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.95667446,
+       "code": "R06.0",
+       "display": "Dyspnoe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9564574,
+       "code": "G47.39",
+       "display": "Schlafapnoe, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.9515921,
+       "code": "G47.31",
+       "display": "Obstruktives Schlafapnoe-Syndrom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.9507457,
+       "code": "R09.2",
+       "display": "Atemstillstand",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.9506874,
+       "code": "G47.38",
+       "display": "Sonstige Schlafapnoe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.9504477,
+       "code": "G47.30",
+       "display": "Zentrales Schlafapnoe-Syndrom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.94907355,
+       "code": "G47.32",
+       "display": "Schlafbezogenes Hypoventilations-Syndrom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.94865775,
+       "code": "P28.4",
+       "display": "Sonstige Apnoe beim Neugeborenen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.9475192,
+       "code": "R06",
+       "display": "Störungen der Atmung",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 1,
+     "hnsw_eq_exact": true
+    },
+    "arctic_bare~arctic_query": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.71461964,
+       "code": "R06.0",
+       "display": "Dyspnoe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.7126546,
+       "code": "G47.39",
+       "display": "Schlafapnoe, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.7113398,
+       "code": "G47.3",
+       "display": "Schlafapnoe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.68071795,
+       "code": "R49.1",
+       "display": "Aphonie",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.6785835,
+       "code": "P28.4",
+       "display": "Sonstige Apnoe beim Neugeborenen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.6684312,
+       "code": "G47.38",
+       "display": "Sonstige Schlafapnoe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.6612142,
+       "code": "P23.9",
+       "display": "Angeborene Pneumonie, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.6588118,
+       "code": "J85.1",
+       "display": "Abszess der Lunge mit Pneumonie",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.6579629,
+       "code": "8-90",
+       "display": "Anästhesie",
+       "system": "http://fhir.de/CodeSystem/bfarm/ops",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.6563959,
+       "code": "8-700.y",
+       "display": "Offenhalten der oberen Atemwege: N.n.bez.",
+       "system": "http://fhir.de/CodeSystem/bfarm/ops",
+       "version": "2026"
+      }
+     ],
+     "rank": 3,
+     "hnsw_eq_exact": true
+    },
+    "biolord_bare": {
+     "matches": [
+      {
+       "rank": 1,
+       "score": 0.93915236,
+       "code": "G47.39",
+       "display": "Schlafapnoe, nicht näher bezeichnet",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 2,
+       "score": 0.9354991,
+       "code": "G47.3",
+       "display": "Schlafapnoe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 3,
+       "score": 0.9262368,
+       "code": "R09.2",
+       "display": "Atemstillstand",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 4,
+       "score": 0.90427125,
+       "code": "G47.38",
+       "display": "Sonstige Schlafapnoe",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 5,
+       "score": 0.8628634,
+       "code": "G47.30",
+       "display": "Zentrales Schlafapnoe-Syndrom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 6,
+       "score": 0.8345625,
+       "code": "P28.4",
+       "display": "Sonstige Apnoe beim Neugeborenen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 7,
+       "score": 0.82614756,
+       "code": "G47.31",
+       "display": "Obstruktives Schlafapnoe-Syndrom",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 8,
+       "score": 0.80393267,
+       "code": "P28.3",
+       "display": "Primäre Schlafapnoe beim Neugeborenen",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 9,
+       "score": 0.8036825,
+       "code": "R06.2",
+       "display": "Ziehende Atmung",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      },
+      {
+       "rank": 10,
+       "score": 0.7993728,
+       "code": "T71",
+       "display": "Erstickung",
+       "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+       "version": "2026"
+      }
+     ],
+     "rank": 2,
+     "hnsw_eq_exact": true
+    }
+   }
+  }
+ }
+]

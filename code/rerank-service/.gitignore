@@ -1,0 +1,13 @@
+.idea
+.venv
+/.coverage
+/sbom.json
+
+# local dev env
+.env
+
+# Python bytecode. These were tracked until now: 16 .pyc files across three
+# interpreter versions, which meant `git status` was dirty after any test run
+# and a rebuild could show up as a diff.
+__pycache__/
+*.py[cod]

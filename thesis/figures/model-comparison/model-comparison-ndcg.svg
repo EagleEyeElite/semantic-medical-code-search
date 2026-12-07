@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396.85pt" height="302pt" viewBox="0 0 396.85 302">
+<polygon points="10.32,5.45 14.41,5.45 14.41,9.55 10.32,9.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<text x="18.86" y="10" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">BM25 words</text>
+<polygon points="76.44,5.45 80.54,5.45 80.54,9.55 76.44,9.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<text x="84.99" y="10" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">BM25 3-grams</text>
+<polygon points="150.48,4.74 153.24,7.5 150.48,10.26 147.72,7.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<text x="156.98" y="10" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">e5-large-instruct</text>
+<polygon points="228.87,4.62 231.6,9.28 226.14,9.28" fill="#eb6834" stroke="#fff" stroke-width="0.6"/>
+<text x="235.37" y="10" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">Arctic Embed L v2.0</text>
+<circle cx="320.28" cy="7.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6"/>
+<text x="326.78" y="10" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">BioLORD-2023-M</text>
+<rect x="0" y="24.5" width="396.85" height="25" fill="#f5f5f5"/>
+<text x="0" y="34.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#000000">ICD-10-GM</text>
+<text x="51.7" y="34.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">de, lookup</text>
+<text x="51.7" y="45.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">de, synonym</text>
+<text x="0" y="61.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#000000">OPS</text>
+<text x="51.7" y="61.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">de, lookup</text>
+<text x="51.7" y="72.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">de, synonym</text>
+<rect x="0" y="78.5" width="396.85" height="14" fill="#f5f5f5"/>
+<text x="0" y="88.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#000000">ICD-O-3</text>
+<text x="51.7" y="88.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">de, synonym</text>
+<text x="0" y="104.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#000000">ICF</text>
+<text x="51.7" y="104.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">de, synonym</text>
+<rect x="0" y="110.5" width="396.85" height="69" fill="#f5f5f5"/>
+<text x="0" y="120.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#000000">Orphanet</text>
+<text x="51.7" y="120.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">de, lookup</text>
+<text x="51.7" y="131.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">de, synonym</text>
+<text x="51.7" y="142.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">en, synonym</text>
+<text x="51.7" y="153.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">de→en, lookup</text>
+<text x="51.7" y="164.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">de→en, synonym</text>
+<text x="51.7" y="175.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">en→de, synonym</text>
+<text x="0" y="191.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#000000">SNOMED CT</text>
+<text x="51.7" y="191.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">de, synonym</text>
+<text x="51.7" y="202.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">en, synonym</text>
+<text x="51.7" y="213.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">de→en, synonym</text>
+<text x="51.7" y="224.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">en→de, synonym</text>
+<rect x="0" y="230.5" width="396.85" height="47" fill="#f5f5f5"/>
+<text x="0" y="240.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#000000">LOINC</text>
+<text x="51.7" y="240.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">de, synonym</text>
+<text x="51.7" y="251.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">en, synonym</text>
+<text x="51.7" y="262.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">de→en, synonym</text>
+<text x="51.7" y="273.1" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#000000">en→de, synonym</text>
+<line x1="117.45" y1="24" x2="117.45" y2="278" stroke="#000000" stroke-width="0.6" stroke-linecap="butt"/>
+<text x="117.45" y="287" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#737373">0</text>
+<line x1="170.16" y1="24" x2="170.16" y2="278" stroke="#e0e0e0" stroke-width="0.5" stroke-linecap="butt"/>
+<text x="170.16" y="287" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#737373">.2</text>
+<line x1="222.86" y1="24" x2="222.86" y2="278" stroke="#e0e0e0" stroke-width="0.5" stroke-linecap="butt"/>
+<text x="222.86" y="287" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#737373">.4</text>
+<line x1="275.57" y1="24" x2="275.57" y2="278" stroke="#e0e0e0" stroke-width="0.5" stroke-linecap="butt"/>
+<text x="275.57" y="287" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#737373">.6</text>
+<line x1="328.27" y1="24" x2="328.27" y2="278" stroke="#e0e0e0" stroke-width="0.5" stroke-linecap="butt"/>
+<text x="328.27" y="287" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#737373">.8</text>
+<line x1="380.98" y1="24" x2="380.98" y2="278" stroke="#e0e0e0" stroke-width="0.5" stroke-linecap="butt"/>
+<text x="380.98" y="287" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#737373">1</text>
+<text x="249.21" y="298" font-family="'TeX Gyre Pagella'" font-size="7.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#000000">nDCG@10 (zero-shot, higher is better)</text>
+<line x1="159.69" y1="31.5" x2="258.09" y2="31.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="157.65,29.45 161.74,29.45 161.74,33.55 157.65,33.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="187.11,29.45 191.2,29.45 191.2,33.55 187.11,33.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="214.11,28.74 216.87,31.5 214.11,34.26 211.35,31.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="212.37,28.62 215.1,33.28 209.64,33.28" fill="#eb6834" stroke="#fff" stroke-width="0.6" fill-opacity="0.85" stroke-opacity="0.85"/>
+<circle cx="258.09" cy="31.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6"/>
+<text x="262.59" y="33.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.534</text>
+<line x1="172.61" y1="42.5" x2="246.29" y2="42.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="170.56,40.45 174.65,40.45 174.65,44.55 170.56,44.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="186.71,40.45 190.81,40.45 190.81,44.55 186.71,44.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="218.22,39.74 220.98,42.5 218.22,45.26 215.46,42.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="213.24,39.62 215.97,44.28 210.51,44.28" fill="#eb6834" stroke="#fff" stroke-width="0.6"/>
+<circle cx="246.29" cy="42.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6"/>
+<text x="250.79" y="44.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.489</text>
+<line x1="283.66" y1="58.5" x2="344.29" y2="58.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="281.61,56.45 285.7,56.45 285.7,60.55 281.61,60.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="342.25,56.45 346.34,56.45 346.34,60.55 342.25,60.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="335.44,55.74 338.2,58.5 335.44,61.26 332.68,58.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="342.18,55.62 344.92,60.28 339.45,60.28" fill="#eb6834" stroke="#fff" stroke-width="0.6" fill-opacity="0.85" stroke-opacity="0.85"/>
+<circle cx="332.64" cy="58.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6" fill-opacity="0.85" stroke-opacity="0.85"/>
+<text x="348.79" y="60.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.861</text>
+<line x1="155.13" y1="69.5" x2="175.53" y2="69.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="153.09,67.45 157.18,67.45 157.18,71.55 153.09,71.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="155.91,67.45 160,67.45 160,71.55 155.91,71.55" fill="#000000" stroke="#fff" stroke-width="0.6" fill-opacity="0.85" stroke-opacity="0.85"/>
+<polygon points="175.53,66.74 178.29,69.5 175.53,72.26 172.77,69.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="169.15,66.62 171.88,71.28 166.42,71.28" fill="#eb6834" stroke="#fff" stroke-width="0.6"/>
+<circle cx="174.42" cy="69.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6" fill-opacity="0.85" stroke-opacity="0.85"/>
+<text x="180.03" y="71.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.220</text>
+<line x1="185.41" y1="85.5" x2="275.14" y2="85.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="183.37,83.45 187.46,83.45 187.46,87.55 183.37,87.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="202.52,83.45 206.62,83.45 206.62,87.55 202.52,87.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="228.97,82.74 231.73,85.5 228.97,88.26 226.21,85.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="221.09,82.62 223.83,87.28 218.36,87.28" fill="#eb6834" stroke="#fff" stroke-width="0.6"/>
+<circle cx="275.14" cy="85.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6"/>
+<text x="279.64" y="87.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.598</text>
+<line x1="178.27" y1="101.5" x2="235.56" y2="101.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="176.22,99.45 180.32,99.45 180.32,103.55 176.22,103.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="178.62,99.45 182.72,99.45 182.72,103.55 178.62,103.55" fill="#000000" stroke="#fff" stroke-width="0.6" fill-opacity="0.85" stroke-opacity="0.85"/>
+<polygon points="228.53,98.74 231.29,101.5 228.53,104.26 225.77,101.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="235.56,98.62 238.29,103.28 232.83,103.28" fill="#eb6834" stroke="#fff" stroke-width="0.6"/>
+<circle cx="222.07" cy="101.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6"/>
+<text x="240.06" y="103.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.448</text>
+<line x1="250.24" y1="117.5" x2="303.79" y2="117.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="248.19,115.45 252.29,115.45 252.29,119.55 248.19,119.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="266.64,115.45 270.73,115.45 270.73,119.55 266.64,119.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="286.84,114.74 289.6,117.5 286.84,120.26 284.08,117.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="296.86,114.62 299.59,119.28 294.13,119.28" fill="#eb6834" stroke="#fff" stroke-width="0.6"/>
+<circle cx="303.79" cy="117.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6"/>
+<text x="308.29" y="119.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.707</text>
+<line x1="190.42" y1="128.5" x2="238.38" y2="128.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="188.37,126.45 192.47,126.45 192.47,130.55 188.37,130.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="200.52,126.45 204.62,126.45 204.62,130.55 200.52,130.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="214.77,125.74 217.53,128.5 214.77,131.26 212.01,128.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="226.15,125.62 228.89,130.28 223.42,130.28" fill="#eb6834" stroke="#fff" stroke-width="0.6"/>
+<circle cx="238.38" cy="128.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6"/>
+<text x="242.88" y="130.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.459</text>
+<line x1="206.5" y1="139.5" x2="247.18" y2="139.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="204.45,137.45 208.54,137.45 208.54,141.55 204.45,141.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="213.14,137.45 217.24,137.45 217.24,141.55 213.14,141.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="240.04,136.74 242.8,139.5 240.04,142.26 237.28,139.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="246.13,136.62 248.86,141.28 243.4,141.28" fill="#eb6834" stroke="#fff" stroke-width="0.6"/>
+<circle cx="247.18" cy="139.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6" fill-opacity="0.85" stroke-opacity="0.85"/>
+<text x="251.68" y="141.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.492</text>
+<line x1="182.04" y1="150.5" x2="313.38" y2="150.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="179.99,148.45 184.09,148.45 184.09,152.55 179.99,152.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="272.67,148.45 276.77,148.45 276.77,152.55 272.67,152.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="295.04,147.74 297.8,150.5 295.04,153.26 292.28,150.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="303.87,147.62 306.6,152.28 301.14,152.28" fill="#eb6834" stroke="#fff" stroke-width="0.6"/>
+<circle cx="313.38" cy="150.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6"/>
+<text x="317.88" y="152.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.744</text>
+<line x1="179.98" y1="161.5" x2="297.44" y2="161.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="177.94,159.45 182.03,159.45 182.03,163.55 177.94,163.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="260.16,159.45 264.25,159.45 264.25,163.55 260.16,163.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="279.23,158.74 281.99,161.5 279.23,164.26 276.47,161.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="295.88,158.62 298.61,163.28 293.15,163.28" fill="#eb6834" stroke="#fff" stroke-width="0.6"/>
+<circle cx="297.44" cy="161.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6" fill-opacity="0.85" stroke-opacity="0.85"/>
+<text x="301.94" y="163.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.683</text>
+<line x1="170.71" y1="172.5" x2="297.91" y2="172.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="168.66,170.45 172.76,170.45 172.76,174.55 168.66,174.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="249.96,170.45 254.05,170.45 254.05,174.55 249.96,174.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="280.89,169.74 283.65,172.5 280.89,175.26 278.13,172.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="289.9,169.62 292.63,174.28 287.17,174.28" fill="#eb6834" stroke="#fff" stroke-width="0.6"/>
+<circle cx="297.91" cy="172.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6"/>
+<text x="302.41" y="174.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.685</text>
+<line x1="225.1" y1="188.5" x2="347.93" y2="188.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="223.05,186.45 227.15,186.45 227.15,190.55 223.05,190.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="263.98,186.45 268.07,186.45 268.07,190.55 263.98,190.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="305.69,185.74 308.45,188.5 305.69,191.26 302.93,188.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="308.56,185.62 311.29,190.28 305.83,190.28" fill="#eb6834" stroke="#fff" stroke-width="0.6" fill-opacity="0.85" stroke-opacity="0.85"/>
+<circle cx="347.93" cy="188.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6"/>
+<text x="352.43" y="190.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.875</text>
+<line x1="252.74" y1="199.5" x2="323.66" y2="199.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="250.7,197.45 254.79,197.45 254.79,201.55 250.7,201.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="262.24,197.45 266.33,197.45 266.33,201.55 262.24,201.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="305.92,196.74 308.68,199.5 305.92,202.26 303.16,199.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="302.63,196.62 305.36,201.28 299.9,201.28" fill="#eb6834" stroke="#fff" stroke-width="0.6" fill-opacity="0.85" stroke-opacity="0.85"/>
+<circle cx="323.66" cy="199.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6"/>
+<text x="328.16" y="201.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.782</text>
+<line x1="145.81" y1="210.5" x2="356.68" y2="210.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="143.76,208.45 147.85,208.45 147.85,212.55 143.76,212.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="229.85,208.45 233.95,208.45 233.95,212.55 229.85,212.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="296.86,207.74 299.62,210.5 296.86,213.26 294.1,210.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="321.29,207.62 324.02,212.28 318.56,212.28" fill="#eb6834" stroke="#fff" stroke-width="0.6"/>
+<circle cx="356.68" cy="210.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6"/>
+<text x="361.18" y="212.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.908</text>
+<line x1="159.96" y1="221.5" x2="346.48" y2="221.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="157.91,219.45 162,219.45 162,223.55 157.91,223.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="235.33,219.45 239.43,219.45 239.43,223.55 235.33,223.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="312.17,218.74 314.93,221.5 312.17,224.26 309.41,221.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="317.81,218.62 320.54,223.28 315.08,223.28" fill="#eb6834" stroke="#fff" stroke-width="0.6"/>
+<circle cx="346.48" cy="221.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6"/>
+<text x="350.98" y="223.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.869</text>
+<line x1="333.88" y1="237.5" x2="360.53" y2="237.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="331.84,235.45 335.93,235.45 335.93,239.55 331.84,239.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="342.48,235.45 346.58,235.45 346.58,239.55 342.48,239.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="357.81,234.74 360.57,237.5 357.81,240.26 355.05,237.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="360.53,234.62 363.26,239.28 357.79,239.28" fill="#eb6834" stroke="#fff" stroke-width="0.6" fill-opacity="0.85" stroke-opacity="0.85"/>
+<circle cx="347.43" cy="237.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6" fill-opacity="0.85" stroke-opacity="0.85"/>
+<text x="365.03" y="239.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.922</text>
+<line x1="286.13" y1="248.5" x2="338.1" y2="248.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="284.09,246.45 288.18,246.45 288.18,250.55 284.09,250.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="321.64,246.45 325.73,246.45 325.73,250.55 321.64,250.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="327.74,245.74 330.5,248.5 327.74,251.26 324.98,248.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="338.1,245.62 340.83,250.28 335.37,250.28" fill="#eb6834" stroke="#fff" stroke-width="0.6"/>
+<circle cx="335.41" cy="248.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6" fill-opacity="0.85" stroke-opacity="0.85"/>
+<text x="342.6" y="250.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.837</text>
+<line x1="197.56" y1="259.5" x2="333.57" y2="259.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="195.51,257.45 199.61,257.45 199.61,261.55 195.51,261.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="279.29,257.45 283.38,257.45 283.38,261.55 279.29,261.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="304.37,256.74 307.13,259.5 304.37,262.26 301.61,259.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="324.82,256.62 327.55,261.28 322.09,261.28" fill="#eb6834" stroke="#fff" stroke-width="0.6"/>
+<circle cx="333.57" cy="259.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6"/>
+<text x="338.07" y="261.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.820</text>
+<line x1="205.49" y1="270.5" x2="342.21" y2="270.5" stroke="#bdbdbd" stroke-width="0.9" stroke-linecap="round"/>
+<polygon points="203.45,268.45 207.54,268.45 207.54,272.55 203.45,272.55" fill="#9a9a9a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="300.77,268.45 304.86,268.45 304.86,272.55 300.77,272.55" fill="#000000" stroke="#fff" stroke-width="0.6"/>
+<polygon points="326.21,267.74 328.97,270.5 326.21,273.26 323.45,270.5" fill="#1baf7a" stroke="#fff" stroke-width="0.6"/>
+<polygon points="330.51,267.62 333.24,272.28 327.78,272.28" fill="#eb6834" stroke="#fff" stroke-width="0.6"/>
+<circle cx="342.21" cy="270.5" r="2.3" fill="#6250d6" stroke="#fff" stroke-width="0.6"/>
+<text x="346.71" y="272.7" font-family="'TeX Gyre Pagella'" font-size="6.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#737373">.853</text>
+</svg>

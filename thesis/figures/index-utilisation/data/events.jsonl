@@ -1,0 +1,40 @@
+{"t": 1794320388.1770663, "label": "java: FHIR packages -> CSV", "kind": "phase-start"}
+{"t": 1794320406.1023803, "label": "java: FHIR packages -> CSV", "kind": "phase-end"}
+{"t": 1794320406.1028306, "label": "install terminology snapshot", "kind": "phase-start"}
+{"t": 1794320413.4714634, "label": "install terminology snapshot", "kind": "phase-end"}
+{"t": 1794320413.4724214, "label": "read java CSVs", "kind": "phase-start"}
+{"t": 1794320416.2608228, "label": "read java CSVs", "kind": "phase-end"}
+{"t": 1794320416.9516637, "label": "render templated", "kind": "phase-start"}
+{"t": 1794320433.2344246, "label": "render templated", "kind": "phase-end"}
+{"t": 1794320433.2348666, "label": "render label", "kind": "phase-start"}
+{"t": 1794320447.8008738, "label": "render label", "kind": "phase-end"}
+{"t": 1794320447.823116, "label": "embed: FremyCompany-BioLORD-2023-M", "kind": "phase-start"}
+{"t": 1794320447.9040236, "label": "embed FremyCompany-BioLORD-2023-M/templated", "kind": "phase-start"}
+{"t": 1794320718.025343, "label": "embed FremyCompany-BioLORD-2023-M/templated", "kind": "phase-end"}
+{"t": 1794320718.0621107, "label": "embed FremyCompany-BioLORD-2023-M/bare", "kind": "phase-start"}
+{"t": 1794320912.0135574, "label": "embed FremyCompany-BioLORD-2023-M/bare", "kind": "phase-end"}
+{"t": 1794320912.0247316, "label": "embed FremyCompany-BioLORD-2023-M/label", "kind": "phase-start"}
+{"t": 1794321111.2567627, "label": "embed FremyCompany-BioLORD-2023-M/label", "kind": "phase-end"}
+{"t": 1794321112.201159, "label": "embed: FremyCompany-BioLORD-2023-M", "kind": "phase-end"}
+{"t": 1794321113.8686209, "label": "embed: intfloat-multilingual-e5-large-instruct", "kind": "phase-start"}
+{"t": 1794321113.8708272, "label": "embed intfloat-multilingual-e5-large-instruct/templated", "kind": "phase-start"}
+{"t": 1794321848.3448262, "label": "embed intfloat-multilingual-e5-large-instruct/templated", "kind": "phase-end"}
+{"t": 1794321848.3729403, "label": "embed intfloat-multilingual-e5-large-instruct/bare", "kind": "phase-start"}
+{"t": 1794322200.0189304, "label": "embed intfloat-multilingual-e5-large-instruct/bare", "kind": "phase-end"}
+{"t": 1794322200.0281959, "label": "embed intfloat-multilingual-e5-large-instruct/label", "kind": "phase-start"}
+{"t": 1794322600.1848426, "label": "embed intfloat-multilingual-e5-large-instruct/label", "kind": "phase-end"}
+{"t": 1794322600.946073, "label": "embed: intfloat-multilingual-e5-large-instruct", "kind": "phase-end"}
+{"t": 1794322602.2586637, "label": "embed: Snowflake-snowflake-arctic-embed-l-v2.0", "kind": "phase-start"}
+{"t": 1794322602.2594986, "label": "embed Snowflake-snowflake-arctic-embed-l-v2.0/templated", "kind": "phase-start"}
+{"t": 1794323221.0709212, "label": "embed Snowflake-snowflake-arctic-embed-l-v2.0/templated", "kind": "phase-end"}
+{"t": 1794323221.0958548, "label": "embed Snowflake-snowflake-arctic-embed-l-v2.0/bare", "kind": "phase-start"}
+{"t": 1794323510.149712, "label": "embed Snowflake-snowflake-arctic-embed-l-v2.0/bare", "kind": "phase-end"}
+{"t": 1794323510.1582456, "label": "embed Snowflake-snowflake-arctic-embed-l-v2.0/label", "kind": "phase-start"}
+{"t": 1794323847.4914734, "label": "embed Snowflake-snowflake-arctic-embed-l-v2.0/label", "kind": "phase-end"}
+{"t": 1794323848.252139, "label": "embed: Snowflake-snowflake-arctic-embed-l-v2.0", "kind": "phase-end"}
+{"t": 1794323849.2952752, "label": "write embedded CSVs", "kind": "phase-start"}
+{"t": 1794323934.3743157, "label": "write embedded CSVs", "kind": "phase-end"}
+{"t": 1794323934.542295, "label": "lucene: build index", "kind": "phase-start"}
+{"t": 1794325751.2483354, "label": "lucene: build index", "kind": "phase-end"}
+{"t": 1794325751.249026, "label": "tar + gzip the index", "kind": "phase-start"}
+{"t": 1794325976.5193143, "label": "tar + gzip the index", "kind": "phase-end"}

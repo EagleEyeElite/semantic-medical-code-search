@@ -1,0 +1,20 @@
+<configuration>
+
+    <!-- Define the log file location -->
+    <property name="PROXY_LOG_FILE" value="${PROXY_LOG_FILE:-/tmp/app.log}"/>
+    <property name="PROXY_FILE_LOGGING_ENABLED" value="${PROXY_FILE_LOGGING_ENABLED:-false}"/>
+
+    <!-- Console appender for logging to the console (STDOUT) -->
+    <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
+        <target>System.out</target>
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="info">
+        <appender-ref ref="console"/>
+    </root>
+
+
+</configuration>

@@ -1,0 +1,17 @@
+{
+  "what": "one-off measurement: query embedding on one CPU thread vs the GPU, model forward pass only (Ch. 6 sec:cost-latency, tab:cpu-latency)",
+  "made": "2026-11-19T11:33Z on the dev machine (Xeon E5-2695 v4 + GTX 1080 Ti = the CPU and GPU model of prod's rerank job on gpu-node-2, SLURM 14682)",
+  "command": "deployment/deployment experiments/cpu-embedding/scripts/run.sh --out ~/measurements/2026-11-19/cpu-embedding",
+  "deployment_commit": "476619a (run.sh and embed_latency.py as committed = as run; same sha256 as the copies here; env.json records 32cdbfe2 + 2 dirty files because the commit came after the run)",
+  "models": "values/prod.yaml rerank.embedModels, registry @1.0.1, each in its own query format of core-lib's best profile (BioLORD bare, Arctic query:, e5 instruction)",
+  "query": "akuter Myokardinfarkt mit ST-Hebung (tokens: BioLORD 13, Arctic 16, e5 39)",
+  "protocol": "CPU: taskset to core 71, torch/OMP/MKL/OpenBLAS threads = 1, 5 warm-ups + 30 runs; GPU: 5 warm-ups + 100 runs, cuda.synchronize around each encode",
+  "stability": "three CPU-only repeats the same hour: BioLORD 89-94 ms, Arctic 327-335 ms, e5 472-478 ms",
+  "jh_path": "~/measurements/2026-11-19/cpu-embedding/",
+  "sha256": {
+    "env.json": "b42374418d3cb9175456164a8317c015627fd303a0cc69af2b16a6c594f6570e",
+    "latency.jsonl": "24b2368d9bf5b815278cb43bea2da870775668d223f8c08a7b1001596eb5387f",
+    "run.sh": "32613932135296384ce39d30a82e8dac18ab40ffec51e19b275d66bf2267dc32",
+    "embed_latency.py": "7b67997d4011a0831ad9b0650326a4add9f140f85a7a6e1629119946784371ae"
+  }
+}

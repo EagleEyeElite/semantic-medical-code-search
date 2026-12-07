@@ -1,0 +1,72 @@
+
+\chapter{Conclusion and Future Work}
+\label{ch:conclusion}
+
+This chapter sums up the results of this thesis at a high level and gives an outlook for potential future work on this topic.
+
+\section{Conclusion}
+\label{sec:summary}
+
+This thesis built a \gls{beir} benchmark, that is constructed from expert-written terminology structures.
+It uses 7 different terminologies and leverages query-concept pairs in two languages, and across both languages (e.g.\ a German query for an English title).
+No synthetic \gls{llm}-generated queries were written.
+The whole search system is also deployed, tested and measured through the benchmark itself.
+
+The first research question, regarding dense vs lexical search, focuses strongly on recall.
+The \gls{biolord} model performs best on 15 of 20 splits by \gls{ndcg}@10 and on 17 of 20 by Recall@100.
+The mean for the \gls{biolord} model on \gls{ndcg}@10 is .681.
+The other general dense models perform .628 and .604, against the lexical search with results of .502 and .336.
+Despite \gls{biolord} being the smallest model, it clearly outperforms the general retrievers, highlighting, that medical knowledge beats general retrieval strength.
+
+The second research question discusses the semantic and language gap.
+While for the lexical search approach, the results collapse, the dense search approach is able to close the gap well.
+Yet again, the \gls{biolord} model performs best on both tasks.
+For the semantic gap, it finds 40\,\% of the \gls{icd10gm} queries without any lexical overlap in the top 10, where the general models only find 2--7\,\% (\gls{bm25} finds none by construction).
+For the language gap, it scores .908 \gls{ndcg}@10 on German \gls{snomedct} queries for English titles, where \gls{bm25} on words only scores .108.
+The dense search approach still lags slightly behind the lexical search on near-verbatim queries, where sibling concepts are closely related, and, like the lexical search, it cannot find bare codes (e.g.\ ``I20.0''), as the codes are not stored in the indexed titles.
+
+Last but not least, the third research question, is about, using one model, to search across all terminologies.
+It is possible, to use the same model, across all terminologies.
+However, when searching for one particular terminology, it is still advised, to use the appropriate filters.
+Searching \gls{icd10gm} and \gls{snomedct} together, costs every dense model 26--38\,\% of its Hits@10 on \gls{icd10gm} (\cref{sec:per-coding-system}).
+
+All other requirements for the system hold as well.
+A search answers within about 140\,ms on the deployed system, when a \gls{gpu} is present.
+Without a \gls{gpu} it still stays well under one second on one CPU thread (\cref{tab:cpu-latency}).
+
+The returned numbers are from a zero-shot setup.
+The dense retriever can likely be further improved by fine-tuning the models themselves.
+
+\section{Future Work}
+\label{sec:future-work}
+
+This thesis does not fine-tune models in any way.
+However, the benchmark is purposefully set up such, that it can be used directly as a training dataset to fine-tune other models in the future.
+The dataset is large enough (1,157,711 queries across all dataset splits), to be used as a strong dataset.
+Furthermore, it is easy to split the whole dataset into an 80/20 split, such that one part can be used for training, and the other smaller split can be easily used to evaluate the training process.
+The dataset could be also further expanded, to parse the sibling and Exkl.\ relations from the concepts to further get hard negatives from the terminologies.
+The \gls{biolord} model, highlights this as a promising lever to further improve the search results.
+
+The current setup, evaluates either the lexical or the dense approach in isolation.
+The system, could further be expanded, to make use of multiple stages.
+For example, the candidates of both the \gls{bm25} and the dense results, could be fed into another stage, that evaluates all candidates, and picks the best.
+This added stage, can often be realised by a reranker (\cref{subsec:spectrum}).
+The advantages of both the lexical and dense approach could potentially be leveraged this way.
+This thesis, focused on evaluating the dense and lexical retriever in isolation, to understand and evaluate, how well those approaches are able to find relevant documents at all.
+The reranker in an added stage, cannot return relevant documents, when no relevant documents are found in the first stage anyway.
+First informal tests with a few rerankers suggest, that the reranker models still struggle with the medical context and its subtleties (just as the general dense retrievers did).
+For this reason, this thesis did not evaluate any reranker models further.
+This gap however, could be addressed in future work.
+
+The deployed system has not yet been evaluated with queries of real users.
+This as well, could be done in the future.
+
+The deployed system, lets the user already filter by whole coding systems.
+Future work, could leverage value sets, which combine and filter across multiple coding systems (e.g.\ all diagnoses of a certain surgery, when planning an operation), to give the user finer search filters.
+The dense retrieval approach could also be leveraged to extend such value sets in future work.
+
+As of writing this thesis, newer and stronger performing models are released more often.
+In the future, better performing models are expected to be released.
+This thesis, is built to be usable with newer models by design.
+Evaluating and testing those newer models is simplified with the results of this thesis.
+

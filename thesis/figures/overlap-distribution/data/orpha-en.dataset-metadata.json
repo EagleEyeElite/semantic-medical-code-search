@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "version": "2026.11.04-fb2b29a1",
+  "name": "orpha-en",
+  "code_system": "http://www.orpha.net",
+  "terminology_version": "2025",
+  "corpus_documents": 9784,
+  "content_sha256": "ddb68d5896b9d1f5d6f9750de965317d1b2d3021f36f383e29e83b000dffaf9b"
+}

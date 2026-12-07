@@ -1,0 +1,45 @@
+
+============================================================================================
+resource summary  gpu-node-1  SLURM job 14421  (64 CPU, 8 GPU allocated)
+============================================================================================
+phase                                          wall     cpu    gpu% peak RSS peak MB/s
+--------------------------------------------------------------------------------------------
+java: FHIR packages -> CSV                     0:18    3.6c      0     4.1G        76
+install terminology snapshot                   0:07    1.3c      0     4.5G        32
+read java CSVs                                 0:03    1.4c      0     5.0G        41
+render templated                               0:16    1.2c      0     3.6G         0
+render label                                   0:15    1.2c      0     3.6G         0
+embed: FremyCompany-BioLORD-2023-M            11:04   11.5c     47    20.1G         0
+embed FremyCompany-BioLORD-2023-M/template     4:30   11.4c     58    14.8G         0
+embed FremyCompany-BioLORD-2023-M/bare         3:14   11.4c     37    17.5G         0
+embed FremyCompany-BioLORD-2023-M/label        3:19   11.6c     44    20.1G         0
+embed: intfloat-multilingual-e5-large-inst    24:47   10.5c     88    28.4G         0
+embed intfloat-multilingual-e5-large-instr    12:14    9.8c     91    23.4G         0
+embed intfloat-multilingual-e5-large-instr     5:52   11.2c     83    25.8G         0
+embed intfloat-multilingual-e5-large-instr     6:40   11.0c     87    28.4G         0
+embed: Snowflake-snowflake-arctic-embed-l-    20:46   10.7c     85    38.5G         0
+embed Snowflake-snowflake-arctic-embed-l-v    10:19   10.0c     90    31.5G         0
+embed Snowflake-snowflake-arctic-embed-l-v     4:49   11.6c     78    35.0G         0
+embed Snowflake-snowflake-arctic-embed-l-v     5:37   11.2c     82    38.5G         0
+write embedded CSVs                            1:25    1.2c      0    64.0G      1048
+lucene: build index                           30:17   27.7c      0    87.1G       803
+tar + gzip the index                           3:45   18.8c      0    84.3G       347
+--------------------------------------------------------------------------------------------
+TOTAL                                       1:50:06   13.8c     41    87.1G    148957
+unattributed (between phases)                  0:00
+
+GPUs idle (<5%) for 58:05 of 1:50:06 -- 53% of the run
+CPU below half the allocation for 1:29:15 -- 81% of the run
+GPU-seconds delivered: 21423 of 52851 allocated (41%)
+core-seconds delivered: 91399 of 422809 allocated (22%)
+
+top CPU consumers (core-seconds):
+  python                           85671
+  pigz                              4097
+  nvidia-smi                        1578
+  python3                             27
+  rm                                   6
+  fuse-overlayfs                       4
+  buildctl                             1
+  slurmstepd                           1
+============================================================================================

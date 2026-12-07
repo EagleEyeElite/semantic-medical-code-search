@@ -1,0 +1,62 @@
+
+\section{Methodology}
+\label{sec:methodology}
+
+\paragraph{Benchmark construction.}
+The primary data source is the official German ClaML classification files for
+ICD-10-GM and OPS, published by BfArM~\citep{bfarm2024}, with the approach being
+extensible to additional coding systems such as SNOMED~CT.
+Unlike the FHIR terminology packages---which contain only the display name per
+code---the ClaML~XML files preserve the full classification structure, including
+\emph{inclusion terms} (Inkl.: clinically validated synonyms),
+\emph{exclusion terms} (Exkl.: related but explicitly different codes with
+cross-references)\footnote{Exclusion references can mark either semantic
+non-equivalence or coding/billing redirection; their role is examined in
+the thesis.},
+\emph{notes} (Hinw.), and \emph{preferredLong} descriptions
+(self-explanatory titles that concatenate parent labels).
+
+\paragraph{Signals investigated.}
+The thesis investigates several signals that can be turned into query--code
+pairs and combines them into a benchmark in BEIR format
+(\texttt{corpus.jsonl}, \texttt{queries.jsonl}, \texttt{qrels.tsv}).
+Candidates include:
+\begin{itemize}
+  \item positive synonym pairs from inclusion terms (each maps to exactly one
+        code, forming a natural query--answer pair with binary relevance);
+  \item hard-negative pairs from exclusion references and sibling codes in the
+        ICD/OPS hierarchy;
+  \item alpha-id mappings for everyday-language synonyms;
+  \item cross-mappings between coding systems available from prior work
+        (e.g.\ ICD-10~$\leftrightarrow$~ICD-11).
+\end{itemize}
+The final mix is determined during the thesis based on data quality and
+coverage.
+
+\paragraph{Zero-shot evaluation.}
+Three pre-trained embedding models are downloaded from HuggingFace and evaluated
+without any fine-tuning on the benchmark:
+Arctic Embed~L~v2.0~\citep{merrick2024arctic} (568\,M~parameters),
+BioLORD-2023-M~\citep{remy2024biolord} (110\,M), and
+multilingual-e5-large-instruct~\citep{wang2024e5multilingual} (560\,M).
+Each model encodes the corpus and queries into dense vectors; retrieval is
+performed via cosine similarity.
+BM25~\citep{robertson2009bm25} serves as the lexical baseline.
+Evaluation metrics follow the BEIR protocol~\citep{thakur2021beir}:
+Hits@1, Hits@5, Hits@10, MRR@10, and nDCG@10.
+
+Results are broken down by coding system (ICD-10-GM vs.\ OPS) and by
+lexical overlap between query and correct answer, following the analysis of
+Ngo et al.~\citep{ngo2022semantic}:
+at high overlap, BM25 is expected to perform well; at low or zero overlap,
+dense retrieval should provide the most value.
+
+\paragraph{System architecture and infrastructure (side contributions).}
+The thesis main body summarises the system architecture---an Apache~Lucene index
+holding dense vectors and text, served via a Spring~Boot REST endpoint that
+embeds the query and retrieves candidates by approximate nearest-neighbour
+search---and the supporting infrastructure for connecting GPU-based embedding
+workloads to a stack not originally designed around GPUs (CI/CD integration,
+OpenShift extension, CPU-only deployment).
+The full description, including measured query latency and resource use, is
+provided in the appendix.

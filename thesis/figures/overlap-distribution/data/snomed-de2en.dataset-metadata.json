@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "version": "2026.11.04-fb2b29a1",
+  "name": "snomed-de2en",
+  "code_system": "http://snomed.info/sct",
+  "terminology_version": "20260515",
+  "corpus_documents": 379989,
+  "content_sha256": "15f2e65c92e259bdece6c24cd7e5c5a60712807c0a1a57d79c2c69bea6aef402"
+}

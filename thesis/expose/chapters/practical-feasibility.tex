@@ -1,0 +1,25 @@
+
+\section{Practical Feasibility of Encoder-Based Search}
+\label{sec:practical-feasibility}
+
+All three evaluated models fit comfortably on commodity GPUs with
+12\,GB of VRAM:
+Arctic Embed~L~v2.0 (568\,M parameters, ${\sim}$1.1\,GB for inference),
+multilingual-e5-large-instruct (560\,M, ${\sim}$1.1\,GB inference /
+${\sim}$6--8\,GB fine-tuning in FP16), and
+BioLORD-2023-M (110\,M, ${\sim}$0.4\,GB).
+The zero-shot evaluation requires only inference; optional fine-tuning
+also fits within the available GPU memory.
+
+Decoder-based embedding models such as
+E5-Mistral (7~billion parameters) are impractical for
+this setting: at ${\sim}$14\,GB, inference alone exceeds the available GPU memory;
+query latency is 10--20$\times$ higher; and the model is not truly multilingual.
+By contrast, the largest generative models today exceed 600~billion dense
+parameters, requiring well over 1\,TB of VRAM\@.
+The encoder-based approach keeps both evaluation and deployment at moderate cost
+on commodity GPU hardware.
+
+Evaluation and experimentation are carried out on GPU nodes
+available through the collaboration with Fraunhofer FOKUS.
+The thesis reports concrete resource measurements for each pipeline stage.

@@ -1,0 +1,6 @@
+0|6595|||4/5-Resektion des Magens - s. subtotale Magenresektion
+1|10573|1-100||Klinische Untersuchung in Allgemeinanästhesie
+1|60006|1-202.00||Diagnostik zur Feststellung des irreversiblen Hirnfunktionsausfalls
+1|60009|1-202.01||Erweiterte apparative Diagnostik des Hirnfunktionsausfalls
+2|77001|1-202.1||Zusatzuntersuchung Hirnfunktion
+0|43006|||Abszess - s.a. jeweiliger durchgeführter Eingriff

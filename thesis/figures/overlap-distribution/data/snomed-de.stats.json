@@ -1,0 +1,48 @@
+{
+  "corpus": 118790,
+  "primary_split": "synonym",
+  "queries": {
+    "lookup": 0,
+    "synonym": 77278
+  },
+  "rel_per_query": {
+    "lookup": 0.0,
+    "synonym": 1.0
+  },
+  "exact_title_dropped": {
+    "lookup": 0,
+    "synonym": 11
+  },
+  "ancestor_mapped": {
+    "lookup": 0,
+    "synonym": 0
+  },
+  "dropped_no_target": {
+    "lookup": 0,
+    "synonym": 0
+  },
+  "overlap_hist": {
+    "lookup": {},
+    "synonym": {
+      "1.0 (full overlap)": 2199,
+      "[0.5,1)": 44134,
+      "(0,0.5)": 13119,
+      "0.0 (no lexical overlap)": 17826
+    }
+  },
+  "codes_covered": {
+    "lookup": 0,
+    "synonym": 48502
+  },
+  "shared_query_strings": 0,
+  "terminology_version": "20260515",
+  "terminology_version_evidence": {
+    "method": "every corpus code and title matched the published release",
+    "package": "terminology-snapshot/2026.08.18-snomed20260515-loinc2.82",
+    "code_system": "terminology-snapshot/2026.08.18-snomed20260515-loinc2.82",
+    "release_version": "20260515",
+    "concepts_in_release": 118790,
+    "corpus_documents": 118790,
+    "normalisation": "NFC, non-breaking spaces folded, whitespace runs collapsed"
+  }
+}

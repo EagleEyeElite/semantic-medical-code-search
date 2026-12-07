@@ -1,0 +1,672 @@
+
+\chapter{Theoretical Background}
+\label{ch:background}
+
+The introduced benchmark is used to shed light on the pros and cons of different aspects of the new general approach of using models for searching within the German terminology.
+The different general approaches within the \gls{ir} spectrum are introduced first in \cref{sec:ir}, to give an overview of the general mechanics and therefore the advantages or disadvantages of those broad approaches.
+This thesis examines and evaluates the dense retrieval approach with the benchmark in detail.
+Next, the general building recipe behind those dense retrieval models is introduced in \cref{sec:models}, to show the general framework conditions that the models are tested in.
+For \gls{ir} tasks in general, different specific metrics are often used to evaluate the performance.
+Those metrics are explained in more detail in \cref{sec:evaluating-retrieval} and are needed to understand the construction of the benchmark and the evaluation of the models.
+Last but not least, \cref{sec:coding-systems} shows the general domain of the medical terminologies, which the benchmark is built for.
+
+\section{Information Retrieval and the Retrieval Spectrum}
+\label{sec:ir}
+
+\gls{ir} systems in general allow a system or an end user to find relevant topics or documents given a query or a context.
+Those systems can be used for fact checking, finding duplicate questions (e.g.\ on Stack Overflow), finding citations and many other use cases.
+Traditionally the lexical \gls{bm25} is used, but recently more model driven approaches are also used.
+This thesis uses \gls{ir} to find relevant medical concepts, where each concept is one document of the corpus.
+
+\subsection{Lexical Retrieval and BM25}
+\label{subsec:bm25}
+
+The lexical approach uses substring matching to find relevant documents.
+A naive implementation, would take a query input and would search through the whole document corpus to find a match.
+This approach however would scale poorly with the size of the searchable document corpus.
+The whole corpus would need to be processed for every query.
+The consumed runtime would scale with a time factor $O(n)$ in respect to the corpus size, resulting in slow searches over a large corpus.
+
+Therefore, the lexical approach is usually implemented through an inverted index.
+The whole document corpus is preprocessed once and a table is built.
+All the different words in the corpus become keys in that table and each key lists all the documents, that contain that word.
+During the search, this implementation needs to only look up the table to find the documents that include the words in the query.
+
+In practice, during preprocessing the indexed units are not necessarily whole words, but rather substrings to keep the index small.
+Techniques such as stemming, lemmatization, and character n-grams reduce words to normalized substrings.
+This can reduce the index size, match subwords, and tolerate typos (misspellings) in the query.
+
+During preprocessing, multiple different attributes are stored.
+To name some examples: the \gls{tf} represents how often the word appears in a document.
+The \gls{idf} shows how often the word appears across the whole corpus, or rather how rare it is (since it's the inverse).
+The document-length normalization accounts for document length, it is measured relative to the average document length.
+The document-length normalization is used to reflect that a match in a short, focused (probably more specific) document can be weighed more than a match in a long document.
+
+When a search term is queried, multiple attributes are used to score and rank the found documents against each other, such that the most relevant and important documents can be listed in order.
+Various ranking functions exist, but the ranking function \gls{bm25} is widely used in many systems.
+The \gls{bm25} function combines the three signals above into a single relevance score.
+The weighting of those attributes can also be tuned manually in the \gls{bm25}~\autocite{robertson2009bm25}.
+\textcite{manning2008ir} cover these lexical retrieval fundamentals in depth.
+
+This approach is still a strong baseline, and still hard for other search methods to beat~\autocite{thakur2021beir}.
+It is especially strong, when the query, e.g.\ ``I20.0'' (from \gls{icd10gm}) itself, is a code.
+In this case the only overlap, between the query and the document, \emph{is} that matched string.
+The code itself, carries no real further obvious information, that could be used.
+
+The weaknesses behind lexical search are shown and compared with semantic matching in the next \cref{subsec:lexical-semantic}.
+
+\subsection{Lexical versus Semantic Matching}
+\label{subsec:lexical-semantic}
+
+The lexical substring matching is fundamentally limited to exact verbal overlap.
+With the introduction of advancements in \gls{nlp}, semantic matching is not only becoming possible but also feasible and practical.
+It is possible to take the semantic context of both the query and the documents in the whole corpus.
+This enables a broader, more human-intuitive search.
+
+Whenever the query itself holds lots of semantic context, this context can be used to refine and sharpen the returned list of documents.
+This provides a huge advantage over the traditional lexical matching.
+For example, take the \gls{icd10gm} concept with the code ``I10'', whose official title is ``Essentielle (primäre) Hypertonie''.
+A query for the synonym ``Bluthochdruck'' shares no verbal overlap with that title, and is therefore impossible for the \gls{bm25} ranking function to find.
+The semantic matching however is able to take the context into consideration, and still return the correct concept~\autocite{ngo2022semantic}.
+The same limitation appears across languages: the English query ``back pain'' shares no token with the German title ``Rückenschmerzen'' (\gls{icd10gm} code ``M54'').
+The semantic matching is still able to relate those two.
+
+However, whenever the query itself, or the searched document, holds no semantic context on its own, it gets hard for the semantic matching, to relate those to each other.
+For example the bare \gls{icd10gm} code ``I10'' has no semantic meaning on its own, as there is no context, but just an identifier.
+When the code is used as the query, then for example the document with the title ``Essentielle (primäre) Hypertonie'' would not be found by semantic matching, as there is no semantic overlap with the query (which has no real semantic meaning in the first place).
+For the lexical approach, which matches the code identifier directly, this is trivial.
+
+In practice, both approaches are often combined.
+
+\subsection{The Retrieval Spectrum}
+\label{subsec:spectrum}
+
+Searching by semantic meaning, is generally enabled through letting a model access and process a given context.
+However, multiple approaches exist to process this context.
+Fundamentally, they differ at the time, when the context is processed, e.g.\ how much gets computed during preprocessing vs at runtime.
+They are also distinguished in the way the processed data gets compared.
+Some approaches are more accurate, but are fundamentally limited in the search speed, while other approaches are generally much faster, but balance the traits between an excessively larger inverted index size or less accurate results or how much they fundamentally limit the semantic searching in itself.
+
+The general approaches are split up into the following categories: Lexical (e.g.\ \glsxtrshort{bm25}), Sparse (\glsxtrshort{splade}), Dense (\glsxtrshort{sbert}), Late-Interaction (\glsxtrshort{colbert}) and Re-ranking (Cross-Encoder).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \newcommand{\arrowmargin}{0.55cm}
+  \newcommand{\arrowheight}{0.35cm}
+  \newcommand{\thinheight}{0.06cm}
+  \newcommand{\headlen}{0.35cm}
+  \pgfmathsetlengthmacro{\spanW}{\linewidth-1.4cm}
+  \pgfmathsetlengthmacro{\ly}{-\arrowheight-0.15cm}
+  \coordinate (O) at (0,0);
+
+  \begin{scope}[overlay]
+  \foreach \i/\name/\sub [remember=\i as \pv (initially -1)] in {
+    0/Lexical/(BM25), 1/Sparse/(SPLADE), 2/Dense/(SBERT),
+    3/Late-Interaction/(ColBERT), 4/Re-ranking/(Cross-Encoder)} {
+    \ifnum\i=0
+      \node[opacity=0, anchor=north west, align=center, font=\normalsize] (m\i) at (0,\ly) {\name\\\sub};
+    \else
+      \node[opacity=0, anchor=north west, align=center, font=\normalsize] (m\i) at (m\pv.north east) {\name\\\sub};
+    \fi
+  }
+  \end{scope}
+  \pgfextractx{\dimen0}{\pgfpointanchor{m4}{east}}
+  \edef\packedW{\the\dimen0}
+  \pgfmathsetlengthmacro{\gap}{(\spanW-\packedW)/4}
+
+  \begin{scope}[local bounding box=labels]
+  \foreach \i/\name/\sub [remember=\i as \pv (initially -1)] in {
+    0/Lexical/(BM25), 1/Sparse/(SPLADE), 2/Dense/(SBERT),
+    3/Late-Interaction/(ColBERT), 4/Re-ranking/(Cross-Encoder)} {
+    \ifnum\i=0
+      \node[anchor=north west, align=center, font=\normalsize] (lbl\i) at (0,\ly)
+        {\name\\{\color{thesisgray}\sub}};
+    \else
+      \node[anchor=north west, align=center, font=\normalsize] (lbl\i)
+        at ($(lbl\pv.north east)+(\gap,0)$) {\name\\{\color{thesisgray}\sub}};
+    \fi
+  }
+  \end{scope}
+
+  \fill[thesisgray]
+    let \p1 = (labels.west), \p2 = (labels.east),
+        \n1 = {\x1+\arrowmargin}, \n2 = {\x2-\arrowmargin} in
+    (\n1, \thinheight/2)
+    -- (\n2-\headlen, \arrowheight)
+    -- (\n2, 0)
+    -- (\n2-\headlen, -\arrowheight)
+    -- (\n1, -\thinheight/2) -- cycle;
+
+  \node[anchor=south west, font=\normalsize]
+    at ($(labels.west |- O)+(\arrowmargin, \arrowheight+0.15cm)$) {Fast \& coarse};
+  \node[anchor=south east, font=\normalsize]
+    at ($(labels.east |- O)+(-\arrowmargin, \arrowheight+0.15cm)$) {Slow \& accurate};
+\end{tikzpicture}
+\caption[The retrieval spectrum]{The retrieval spectrum, from lexical matching to neural re-ranking}
+\label{fig:retrieval-spectrum}
+\end{figure}
+
+\cref{fig:retrieval-spectrum} shows the balance of the different approaches.
+On the left, the approaches are generally faster, but are limited by accuracy and how much the semantic context is really used.
+On the right, the approaches are generally more accurate, but also slower and require more compute power.
+
+\paragraph{Lexical (e.g.\ BM25)}
+The lexical retrieval was already introduced in detail in \cref{subsec:bm25}.
+In summary, it relies on substring matching and achieves fast runtime results due to leveraging the inverted index~\autocite{robertson2009bm25}.
+The inverted index allows this approach to answer a query in logarithmic time, $O(\log n)$, in respect to the corpus size.
+However, the lexical retrieval can fundamentally not cross the gap of semantic meaning.
+
+\paragraph{Sparse (SPLADE)}
+The sparse retrieval is fundamentally built upon the lexical approach.
+However, during preprocessing \gls{splade} uses a \gls{bert} model to predict similar words, matching the general context of the document~\autocite{formal2021splade}.
+The appended words, are also fed into the inverted index.
+During runtime, the extended inverted index can be used without further architectural changes.
+This approach is fundamentally limited, in which semantic gaps it can cross.
+When the searched query terms differ fundamentally from the predicted words at preprocessing, the semantic gap cannot be closed.
+For example, when the \gls{bert} model, is only trained to predict words, in the same language the document is in, a query at runtime in another language can never find the right relevant documents in the corpus.
+Further, when the \gls{bert} model was not trained on the same domain as the document corpus and the runtime queries, the predicted words can potentially be even wrong and water down the general results~\autocite{thakur2021beir}.
+This could even result in weaker results, than just the plain lexical approach.
+While this holds strongly for different language queries, the sparse approach however still generalizes comparatively well for \gls{ood} applications~\autocite{thakur2023sprint}.
+This expansion adds more terms per document, which increases the size of the inverted index and raises query costs~\autocite{formal2021splade}.
+
+\paragraph{Dense (SBERT)}
+The dense retrieval approach leverages vectors to power a semantic search~\autocite{karpukhin2020dpr}.
+During preprocessing, every document in the whole corpus gets mapped to an embedding vector.
+The direction of the vector represents its semantic meaning.
+During runtime, the query gets also mapped to a vector, and then compared to all the stored vectors of the document corpus.
+If the direction of the query vector and of a document vector match closely, it's considered to be a strong match.
+If a model was trained to understand different languages in general, it can easily match across multiple languages, because the vectors align naturally.
+The whole document however is compressed into a single dense vector.
+Details could be lost in the compression, resulting in potential loss of details.
+Long documents are therefore usually split up into smaller chunks, that each get embedded on their own.
+This weakness of compression is primarily a problem only for large documents anyways, but mild for short documents, like the concepts of the German medical terminologies~\autocite{luan2021sparse}.
+Short documents, like those concepts, naturally don't lose much detail from that compression step.
+A document that is compressed into a single vector learned on one domain, generalizes less reliably to unseen domains~\autocite{thakur2021beir}.
+In the past, models sometimes struggled to beat \gls{bm25}~\autocite{thakur2021beir}.
+Modern off-the-shelf embedding models however are narrowing that gap substantially, because they are specifically trained for that \gls{ood} zero-shot robustness~\autocite{muennighoff2023mteb}.
+Languages that heavily use compounding words (multiple words are chained together into one word to form a semantic context), like the German language are hard to search for the exact lexical matching approach.
+The dense approach can leverage the semantic context to match those searches effectively.
+Dense retrieval is widely used and is the foundation of many modern semantic searches and many \gls{ir} tasks~\autocite{reimers2019sentence,muennighoff2023mteb}.
+The combined results are then often processed through a reranker.
+In practice, the dense and rerank approaches are usually chained together, and those results can also be tested via the benchmark.
+However, when they are chained together, the rerank approach requires good results from the dense retrieval in the first place to start with.
+The preprocessed dense vectors can be searched efficiently during runtime via \gls{ann} search.
+The dense retrieval approach for example can search a document corpus in $O(\log n)$ time in respect to the corpus size and can therefore match the lexical approach.
+
+\paragraph{Late-Interaction (ColBERT)}
+The late-interaction approach uses a similar mechanism to the dense approach.
+In contrast to dense retrieval, the late-interaction approach does not compress each document into one dense vector, but rather processes each token into its own vector~\autocite{khattab2020colbert}.
+During runtime, the query is turned into one vector per token in the same way.
+This approach then uses MaxSim to take the highest similarities between the document token vectors and the query token vectors.
+In contrast to dense retrieval, all the tokens of the document and of the query do interact directly with each other.
+However the tokens only interact at the end, after both the query and the documents are independently encoded.
+Hence the name: late-interaction.
+This results in less compression, and yields therefore better quality search results.
+Especially for long documents, the avoided compression shows better searches.
+For example, \gls{beir} shows that late-interaction performs better for \gls{ood} problems than dense retrieval~\autocite{thakur2021beir}.
+However, this benefit comes at a cost: because every token is saved as a vector, the overall disk space needed to store all token vectors gets way larger.
+The needed storage (to store one vector per token instead of a single vector per document) increases the index by roughly the average number of tokens per document.
+This can result in tens of times increased size in comparison to a dense vector index~\autocite{khattab2020colbert}.
+Progress has been made to reduce the index size and complexity~\autocite{santhanam2022colbertv2}.
+But so far, this remains less common in production systems than single-vector dense retrieval.
+This approach also requires a more complex software architecture and therefore more overhead when implementing, which also results in a constant added latency when querying.
+Like dense retrieval, late-interaction can still be served through \gls{ann}, keeping its query time roughly logarithmic, $O(\log n)$, in respect to the corpus size.
+Late-interaction sits between single-vector dense retrieval and full cross-encoders in both accuracy and cost, placing it in the middle of the retrieval spectrum.
+Currently, it is most prominently used for multimodal retrieval (e.g.\ for visual documents).
+In visual document retrieval for example, late interaction is used to embed each image patch into a vector and leverage late interaction to compare them with the text query~\autocite{faysse2024colpali}.
+
+\paragraph{Re-ranking (Cross-Encoder)}
+The reranking approach uses a different architectural concept again.
+It's a model, which is trained to have two inputs, and it computes a score, how close both inputs are~\autocite{nogueira2019passage}.
+This approach allows the model to compare each token of each input precisely against each other and use the context of both inputs to estimate how close their meaning is.
+This approach could also be described as ``early interaction''.
+The tokens of both query and document do interact with each other, but are not independently processed in advance.
+They therefore interact with each other early.
+Each query, needs to be individually compared against each document in the whole document corpus.
+The earlier introduced approaches preprocessed the whole document corpus to build a structure, that's searchable within $O(\log n)$.
+The reranking approach, does not utilize any preprocessing strategy.
+Instead, it relies on comparing the query against each document at runtime.
+The rerank approach, yields the best quality searches, but has a runtime of $O(n)$, therefore linear to the corpus size.
+For production systems, it's often the case, that \gls{bm25} and a dense approach are run in parallel~\autocite{bruch2023fusion} for the first stage of the search pipeline.
+And the returned results of that first stage are then fed into the reranker (as the second stage) to get good search results.
+The dense approach could also be replaced via the late-interaction, and then still be processed along the \gls{bm25} in the reranker.
+
+This thesis focuses on the dense retrieval approach.
+\chapref{ch:requirements} shows, why we focus on evaluating the dense approach in isolation.
+The exact mechanics behind dense retrieval are described in more detail in \cref{sec:models}.
+
+\section{The Architecture and Training of Dense Retrievers}
+\label{sec:models}
+
+This thesis compares the strengths and weaknesses of selected dense retrieval models.
+The underlying concepts of those models are needed to evaluate, compare and judge their performance.
+Those selected models vary along two independent axes.
+The first axis is the encoder architecture, which has barely changed since the introduction of \gls{bert}.
+And the second axis is the training recipe.
+The field's research focuses primarily on the second axis.
+The selected models differ mostly in their training procedures.
+
+\subsection{The Transformer and Self-Attention}
+\label{subsec:transformer}
+
+Every model, that this thesis compares, is built upon the transformer architecture.
+The biggest strength of the transformer is the self-attention layer, which allows the model to include the whole context of the input.
+It uses that surrounding context to disambiguate the meaning of a word~\autocite{devlin2019bert, vaswani2017attention}.
+For example, this self-attention layer resolves the same bank ambiguity from the introduction: A bank could either be a financial institution, or a place to sit on in a park~\autocite{devlin2019bert}.
+
+The architecture of the transformer is shown in \cref{fig:transformer-architecture}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.38\textwidth]{transformer-architecture}
+  \caption[The transformer -- model architecture]{The transformer -- model architecture~\autocite{vaswani2017attention}}
+  \label{fig:transformer-architecture}
+\end{figure}
+
+All self-attention layers (the orange boxes) output (for each input token) a relevance score for every other input token in the context.
+This mechanism allows each token to learn which other tokens are important to attend to (therefore to listen to).
+For example, in the sentence: ``the animal didn't cross the street because it was tired'', the model could learn, that the word ``it'' attends to the word ``animal''~\autocite{vaswani2017attention}.
+In practice, the transformer architecture utilizes a multi-head attention layer, where several attentions run in parallel, each capturing a different kind of relation.
+The attention mechanism is order-agnostic on its own, so a positional encoding is added to the input token embeddings to inject that order explicitly (the positional encoding in the figure).
+In the transformer architecture, the multi-head attention is followed by a position-wise \gls{ffn} (the blue boxes), which is in practice usually just a two-linear-layer \gls{mlp}.
+Those pairs are stacked multiple times (denoted by Nx) to form encoder and decoder halves (shown in the figure via the gray background box).
+
+Originally, the transformer was introduced for language translation.
+The left part is the encoder and produces one contextual vector per token in a single forward pass.
+Each vector holds the semantic meaning of its input token.
+Because the encoder half sees the whole context at once, it's called bidirectional.
+The right part, is the decoder.
+It sees the shifted output of the last iteration as its input to generate the next token for the next iteration.
+For the generation of the token, it also gets the vector from the encoder, which holds the context of the text in the other language.
+The decoder generates one token at a time, each token is conditioned on the ones before; it's therefore called autoregressive.
+
+The left part (the encoder) is used to generate the dense vectors for \gls{ir} tasks.
+As a sidenote, the right part in isolation, is called a \gls{gpt}, and is the building block for state-of-the-art \glspl{llm}.
+
+Other architectures before the transformer like the \gls{rnn} were also able to learn patterns and use context; however, the token-to-token interactions were inherently sequential and therefore the bottleneck.
+The self-attention computes all token-to-token interactions at once and is parallelizable on the \gls{gpu}.
+This parallelism made training practical at scale.
+
+The next subsection shows how those token vectors are collapsed into one dense vector.
+
+\subsection{Contextual Embeddings with BERT}
+\label{subsec:bert}
+
+The transformer architecture utilizes the encoder half to contextualize each input token into a context-aware vector.
+\glsxtrshort{bert} (\glsxtrlong{bert}) utilizes this mechanism to build one token embedding per input token.
+The \gls{bert} architecture is trained in two steps.
+It is first pre-trained on large often unlabeled datasets, such that the model can pick up a general understanding of language and tokens.
+Training on unlabeled datasets is called self-supervised learning.
+After that step, it gets fine-tuned on small labeled datasets to adapt to a specific \gls{nlp} downstream task, like classification.
+For the second step, an additional layer is often added, for example to compact the encoded token embeddings into one output.
+
+The pattern the model picks up, is directed during the training of the model.
+During pre-training, \gls{bert} for example, shows the model one sentence, but randomly masks one token, and replaces it with a \glsxtrshort{mask} token.
+The model uses the whole context (left and right of the \glsxtrshort{mask} token, therefore the name Bidirectional Encoder) to predict the original token~\autocite{devlin2019bert}.
+That predicted token is compared against the real original token, and the difference is fed back into the model as a training-loss to improve its prediction for the next iteration with a new sentence.
+Other pre-training objectives like \gls{nsp}, where two sentences (A and B) are fed into the input, separated by a special \glsxtrshort{sep} separator token, are used such that the model predicts if B followed A or if both are unrelated.
+This mechanism is meant to teach the model inter-sentence relationships, but later updated training recipes for other models dropped that (e.g.\ \glsxtrshort{roberta}).
+
+During fine-tuning, often an \gls{mlp} layer is added to the output to adapt to a specific downstream task.
+The same weights from pre-training are used and now fine-tuned.
+Such tasks can be classification for example.
+The model could be trained to classify if a sentence is positive or negative.
+
+\cref{fig:attention-heatmap} shows one attention heatmap of one layer of a sentiment classification model.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{attention-heatmap}
+\caption[Attention heatmap for sentiment classification]{Attention heatmap for sentiment classification\protect\footnotemark}
+\label{fig:attention-heatmap}
+\end{figure}
+\footnotetext{Core idea adapted from the Deep Learning~2 module at TU~Berlin and
+adopted for this thesis.}
+
+The \glsxtrshort{cls} and \glsxtrshort{sep} are special tokens.
+Each row holds the attention distribution (normalized by a softmax) of one input token, such that each row adds up to 100\%.
+The special tokens often hold a large share of that distribution, without holding real meaning, so they are ignored for this heatmap example.
+In the heatmap we can see, that most input tokens (each row) listen (therefore attend) to the token ``best''.
+In this example each word happens to be exactly one token (which often is not the case).
+We can see, that this model has learned to attend to the token ``best'' to decide, if the sentence is positive or negative.
+
+Depending on the downstream tasks, different mechanics are used to condense the token embeddings.
+For dense retrieval for example, one embedding vector for the whole input capturing the semantic meaning is desired.
+Some train the model to use the \glsxtrshort{cls} token to aggregate the whole sequence, while others average all token embeddings (mean pooling).
+
+The training objectives are selected, such that the model learns to encode meaning.
+The model learns whatever helps fill the blank, and it achieves that by learning the meaning of the surrounding context, not surface features like which language the input is written in.
+In the example, ``The [\glsxtrshort{mask}] barked at the stranger'', to fill the blank, it helps to understand the surrounding context, not surface features.
+
+The \gls{bert} architecture has stayed essentially stable and descendants like \glsxtrshort{roberta} or multilingual \glsxtrshort{xlmr} (itself a \glsxtrshort{roberta} variant) have only selectively changed some training recipes, not the architecture.
+The general idea for the training recipe for query and document vectors, that are made for \gls{ir} tasks such as searching, is laid out in the next \cref{subsec:sbert}.
+
+\subsection{Bi-Encoders and Sentence-BERT}
+\label{subsec:sbert}
+
+For the dense retriever, the goal is to produce vectors pointing in the same direction when their semantic meanings match.
+The bi-encoder approach for the \gls{bert} architecture was popularized by the \gls{sbert} paper~\autocite{reimers2019sentence} and is now widely used for retrieval and related tasks.
+Many state-of-the-art models use the \gls{sbert} training recipe under the hood (see \cref{subsec:recipe}).
+
+\cref{fig:sbert-architecture} shows the mechanism behind the training goal.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.35\textwidth]{sbert-architecture}
+\caption[The Sentence-BERT bi-encoder]{The Sentence-BERT bi-encoder~\autocite{reimers2019sentence}}
+\label{fig:sbert-architecture}
+\end{figure}
+
+The mechanism uses the output of the pre-trained \gls{bert} model and adds a pooling layer (which e.g.\ averages all token vector outputs) into one vector.
+The same \gls{bert} model is used twice to embed two sentences, whose embeddings are then compared by the cosine-sim (cosine similarity, e.g.\ the angle between both vectors).
+The training data provides, if those sentences are semantically related or not, and the model gets fine-tuned (from understanding semantics) to produce vectors pointing into similar directions for similar inputs.
+
+In training the same \gls{bert} encoder is used twice, it is therefore called a bi-encoder / siamese arrangement.
+This usage-and-training scheme, applied to \gls{bert}, is therefore called Sentence-BERT (\glsxtrshort{sbert}).
+
+This \glsxtrshort{sbert} training recipe enables the corpus documents to get precomputed and stored in an efficiently searchable vector database.
+The query vector can then be searched at runtime via \gls{ann}.
+This enables an $O(\log n)$ search time in comparison to the document corpus size, as introduced in \cref{subsec:spectrum}.
+
+The training mechanism that leverages this arrangement is described in the next \cref{subsec:objectives}.
+
+\subsection{Training Objectives for Dense Retrieval}
+\label{subsec:objectives}
+
+The goal is to pull the direction of embedding vectors of similar semantic meaning close together and to push vectors that share no related meaning far apart.
+One training objective, the model optimizes in fine-tuning, is called triplet loss~\autocite{reimers2019sentence, ngo2022semantic}.
+Loss functions in general are also often called objective functions.
+The triplet loss uses a triple (not a pair, but three) of examples.
+The first element of the three is the anchor.
+This could be ``Herzinfarkt'' for example.\footnote{From the \gls{icd10gm} 2026 terminology: in the \gls{bfarm} Alpha-ID index ``Herzinfarkt'' maps to code I21.9 and ``Femurfraktur'' belongs to the unrelated code group S72.}
+The anchor is followed by a positive example that's closely related e.g.\ ``Myokardinfarkt'' and a negative example that's less related like ``Femurfraktur''.
+This is the main idea, while leaving out some details for simplicity.
+
+\gls{infonce}~\autocite{oord2018cpc} uses the same core idea as the triplet loss, but simply uses every other document of the batch, that's not the positive example, as the negative examples.
+These negative examples require no manual labeling, they come for free from the batch.
+Other objective functions like the multi-similarity loss weight the training pairs depending on how close they are~\autocite{liu2021sapbert}.
+
+Another training strategy is called hard-negative mining~\autocite{karpukhin2020dpr}.
+A hard-negative is a deceptively-similar wrong candidate.
+In medical coding, the words often overlap closely, but still represent different concepts.
+For example the concept I21.0 (``Akuter transmuraler Myokardinfarkt der Vorderwand'') and the neighboring concept I21.1 (``\ldots der Hinterwand'') differ in only a single word, but describe an infarct at a different location.\footnote{Titles verbatim from the \gls{icd10gm} 2026 systematic file; I21.0 and I21.1 are sibling concepts under I21.}
+When one of them is the correct answer, the other is a deceptively close, but wrong, candidate.
+The medical terminology even labels such near-misses directly.
+For example the concept J02 (``Akute Pharyngitis'') lists ``Akute Halsentzündung'' as a synonym, while it explicitly excludes the near-identical ``Chronische Pharyngitis'', which is a separate concept (J31.2).\footnote{In the \gls{icd10gm} 2026 source data, a concept's inclusion terms are its synonyms and its exclusion terms redirect similar terms to other concepts.}
+The model can be fine-tuned with hard-negative mining, to sensitize it to those close concepts.
+The future work in \cref{sec:future-work} shows how the benchmark can be used to fine-tune models further.
+
+\subsection{From Architecture to Training Recipe}
+\label{subsec:recipe}
+
+The already introduced training objectives are used by many embedding models.
+However, the state-of-the-art models separate themselves not by different architectures or by different loss functions, but rather by their specific training recipe as a whole.
+This includes their training data, their choice of better-tuned hyperparameters, and their overall training regime.
+
+\gls{bert} has established the general encoder idea~\autocite{devlin2019bert}.
+And \gls{roberta} has shown, that the base performance can be greatly improved by streamlining and improving the training recipe~\autocite{liu2019roberta}.
+\gls{roberta} for example evaluated different training objectives, and measured, which helped the model, and which didn't contribute to the overall performance.
+\gls{roberta} has dropped the \gls{nsp} goal and has instead introduced a more dynamic masking scheme and also trained the model longer with a larger data set.
+The results improved significantly over the base \gls{bert} model~\autocite{liu2019roberta}.
+
+\gls{xlmr} took \gls{roberta} as its base, and changed its recipe to also include multilingual data at scale.
+It trains the model to understand 100 languages in total~\autocite{conneau2020xlmr}.
+Basically, most modern off-the-shelf multilingual models, now use \gls{xlmr} as their backbone to build upon.
+The transformer~\autocite{vaswani2017attention}, \gls{bert}~\autocite{devlin2019bert} and \gls{sbert}~\autocite{reimers2019sentence} papers give the deeper grounding for this whole line.
+
+Several key innovations that substantially improved the embedders' performance are outlined next:
+\begin{description}[nosep]
+  \item[Large-scale contrastive pre-training] For example to improve the embedder for general-purpose tasks, the large-scale contrastive pre-training approach is used.
+It avoids the need to label huge datasets, and instead, uses the \gls{infonce} objective (from \cref{subsec:objectives}) on hundreds of millions of weakly-supervised query-passage pairs~\autocite{wang2022e5}.
+  \item[Query and passage prefixes] To further improve the performance for queries matching relevant documents, the model is trained with prepended role marks like query: / passage:, so the model encodes the two asymmetric roles differently~\autocite{wang2022e5}.
+  \item[RetroMAE] \gls{retromae}~\autocite{xiao2022retromae} is another pre-training method and the \gls{arctic} model for example, starts from a checkpoint pre-trained with it~\autocite{merrick2024arctic}.
+The raw \gls{bert} model only learns to predict masked tokens, which is a weak starting point for contrastive training.
+\gls{retromae} fixes this: its decoder must reconstruct an aggressively-masked sentence while relying mainly on the encoder's single embedding, which forces that embedding to capture the sentence's meaning more fully.
+This is a stronger starting point before contrastive training.
+  \item[Cross-lingual distillation] Another idea is to use cross-lingual distillation.
+Often one language (e.g.\ English) is more represented in the general data that's available.
+A model, trained in such an overrepresented language, e.g.\ English, tends to be stronger than other models in other languages.
+For multilingual models, the output of a strong (usually English) teacher is used to align the multilingual student model, so semantically-equal sentences across languages land on the same vector~\autocite{reimers2020multilingual}.
+  \item[Instruction tuning] Some models are trained to follow a short task instruction that is prepended to the \emph{query} at inference (the document is embedded without one)~\autocite{wang2024e5multilingual}.
+By changing that instruction, a single model can serve many tasks without further training.
+\end{description}
+Usually the embedding dimensions, are not set by anyone, but simply learned by the model during training and are unstructured/entangled.
+No single dimension ``means'' anything on its own, so you cannot just remove a single dimension from it.
+However, the \gls{mrl}~\autocite{kusupati2022matryoshka}, which \gls{arctic} uses in its training process, pulls the most relevant dimensions into the early dimensions~\autocite{merrick2024arctic}.
+This way, the early dimension prefixes themselves hold a majority of the embedding information, such that the vector is able to be truncated with a graceful degradation.
+This allows to easily do a memory \& compute vs.\ an accuracy trade-off.
+Some other recipes, are to focus on one general domain, on themselves, like training more on medical datasets~\autocite{remy2024biolord}.
+
+In all these examples, the backbone remains essentially the same transformer (often \gls{xlmr}). The only difference is the recipe.
+Modern embedders' performance depends far more on the training recipe than on the architecture.
+
+Directly comparing, which recipe strategy is better over the other, for one specific domain is often hard to quantify.
+Especially because, the models present benchmarks, where they often look very promising~\autocite{muennighoff2023mteb}.
+But depending on the specific use-case it is hard to compare the strengths like general retrieval vs.\ medical knowledge vs.\ multilingual/instruction for each model.
+
+\section{Evaluating Retrieval}
+\label{sec:evaluating-retrieval}
+
+Trained models in general can only be compared, once a consistent way to measure their performance is chosen.
+Depending on the chosen approach to measure the performance, different results can be expected~\autocite{thakur2021beir}.
+This section lays out that yardstick, such that \chapref{ch:methodology} can build upon it.
+The zero-shot and other evaluations are first introduced (\cref{subsec:zeroshot}).
+This section then explains the general \gls{beir} format the benchmark is built in (\cref{subsec:beir-format}) and common metrics the benchmark reports (\cref{subsec:metrics}).
+
+\subsection{Zero-Shot, Few-Shot, and Fine-Tuned Evaluation}
+\label{subsec:zeroshot}
+
+As laid out before, those models are trained with datasets and objectives to achieve a desired behavior.
+However, when the context they were trained in differs from the context the model is used in, the performance can greatly differ.
+Sometimes, the model overfits the training data, and learns the dataset itself, rather than generalizing the abstracted core principles.
+When such an overfitted model is evaluated on new data, or even on another domain, it's expected to perform poorly.
+But even a model, that has learned a generalized abstraction of those core concepts, may still perform poorly on out-of-domain evaluation~\autocite{thakur2021beir}.
+For example, a model that is trained to embed well across different languages, across many different topics and fields, might still struggle to embed well in a medical context only.
+Multiple embeddings (all belonging to the medical context in general) could be grouped too close in one general direction inside the embedding space, making \gls{ir} tasks for this domain insensitive and not accurate enough.
+
+The three evaluation regimes lie on the same axis.
+The axis is about how much supervision the model saw on the target task itself (the evaluated dataset) before the evaluation.
+It is not about how much general domain knowledge the model already has.
+
+\begin{description}[nosep]
+  \item[Zero-shot] The model has not been trained on the target task itself (the evaluated dataset), and is evaluated on it directly (cf.\ the bike$\rightarrow$car analogy in \cref{sec:the-problem}).
+  \item[Few-shot] Similar to zero-shot, the model was not trained on the target task.
+However, when the model is used during inference, it gets a handful of examples included in its input.
+This is a concept that applies to generative, in-context \gls{llm} tasks and does not apply to embedding retrieval.
+Furthermore, it should not be confused with instruction tuning (\cref{subsec:recipe}).
+There is also an instruction added at inference, but this is an ability, that has been trained into the model itself (not from examples placed in the input).
+  \item[Fine-tuned] A base model is chosen and then further fine-tuned for the specific in-domain task (e.g.\ German medical query--code pairs).
+This thesis evaluates zero-shot and does not fine-tune.
+\end{description}
+
+Prior work has fine-tuned models on German medical terminology, but either on private clinical data~\autocite{kreuzthaler2024icd10}, or for generating a code as text instead of ranking it~\autocite{lenz2025unlocking}.
+No public dataset exists yet, that is laid out to fine-tune a retriever on the German \gls{bfarm} terminologies.
+This thesis therefore does a zero-shot evaluation, meaning that the model was not trained on the target task or on this benchmark specifically.
+Some of the compared models, might have seen some of the German medical terminology during training.
+
+The benchmark, that this thesis introduces, is specifically laid out, to be able to be used as a dataset, to fine-tune the models further on this specific \gls{ir} task.
+The results of the evaluated models, can therefore be seen as a lower bound or as a baseline comparison, that can be further improved upon.
+Further details are laid out in \chapref{sec:future-work}.
+
+Retrieval models are often evaluated in a zero-shot fashion on unseen domains~\autocite{thakur2021beir}.
+For constructing benchmarks that are comparable, the \gls{beir} format is often used.
+It is described in the next subsection.
+
+\subsection{The BEIR Format}
+\label{subsec:beir-format}
+
+The \gls{beir} benchmark introduced one common format for publishing datasets, which is built from three files:
+\begin{description}[nosep]
+  \item[corpus.jsonl] The whole document corpus, in this thesis one document per concept.
+  All documents can be found listed by their \texttt{\_id} (here the concept's code), the title and the text
+  \item[queries.jsonl] All example queries that the benchmark uses to evaluate the performance of the examined models.
+  \item[qrels.tsv] A link between a given query and its corpus-id.
+  The \gls{beir} benchmark supports an n-n connection.
+  E.g.\ one query could have multiple relevant documents.
+  Their order of relevance can be expressed by the score.
+\end{description}
+
+The next listing (\cref{lst:beir-example}) shows an example for the medical terminology domain:
+
+\begin{datalisting}
+\begin{lstlisting}[style=beir, caption={[BEIR format example]A BEIR format example with graded relevance for the ICD-10-GM coding system}, label={lst:beir-example}]
+corpus.jsonl
+  { "_id":   "@I10@",
+    "title": "Essentielle (primäre) Hypertonie",
+    "text":  "" }
+  { "_id":   "@I10.0@",
+    "title": "Benigne essentielle Hypertonie",
+    "text":  "" }
+  ...
+
+queries.jsonl
+  { "_id":  "|q1|",
+    "text": "Bluthochdruck" }
+  ...
+
+qrels.tsv
+  query-id   corpus-id   score
+  |q1|         @I10@         2
+  |q1|         @I10.0@       1
+  ...
+\end{lstlisting}
+\end{datalisting}
+
+The examples are from the \gls{icd10gm} coding system.
+The listing highlights how the format can express graded relevance, I10.0 is a subcategory of I10 and in this case too narrow and only partly relevant.
+The format can also be set up to only include binary relationships (e.g.\ all scores are equal to 1).
+
+The shared format allows the same tooling to be used across multiple different benchmarks, making the comparison of a model in different environments easy~\autocite{thakur2021beir}.
+The benchmark of this thesis is built into exactly these three files.
+
+\subsection{Metrics: Precision, Recall, and Ranking Quality}
+\label{subsec:metrics}
+
+For \gls{ir} tasks, the retriever returns a list of potentially relevant documents.
+For metrics, often the top $k$ ($k \in \mathbb{N}$) are inspected only.
+
+The next formula shows the definitions for precision and recall~\autocite{manning2008ir}:
+\[
+  \mathrm{Precision}@k = \frac{|R_q \cap \mathrm{top}_k(q)|}{k},
+  \qquad
+  \mathrm{Recall}@k = \frac{|R_q \cap \mathrm{top}_k(q)|}{|R_q|}
+\]
+
+Precision focuses on the quality of returned results.
+It penalizes returning irrelevant results or ``junk'' results.
+Therefore, it measures how many of the top $k$ results are relevant.
+Recall, on the other hand, evaluates how many of the total relevant documents are found by the query.
+It penalizes missing relevant ones.
+Both metrics are binary: documents are either relevant or not.
+The order is irrelevant.
+
+The definition for Hits@$k$ is shown next:
+
+\[ \mathrm{Hits}@k = \frac{1}{|Q|} \sum_{q \in Q} \mathbf{1}\!\left[\, R_q \cap \mathrm{top}_k(q) \neq \emptyset \,\right] \]
+
+Hits@$k$ is a binary measurement per query.
+If in the top $k$, at least one relevant document is returned, a 1 is returned, else a 0.
+This binary measurement gets averaged over all queries $Q$.
+
+Next, the \gls{mrr} is defined below:
+\[ \mathrm{MRR}@k = \frac{1}{|Q|} \sum_{q \in Q} \frac{1}{\mathrm{rank}_q} \]
+
+\gls{mrr} measures how high up the first relevant result sits in the ranked list.
+It takes the rank (the position of the first relevant result), takes the inverse and then averages this measurement across all queries.
+
+Last but not least, the \gls{dcg} and \gls{ndcg}~\autocite{jarvelin2002ndcg} are introduced next:
+\[
+  \mathrm{DCG}_q@k = \sum_{i=1}^{k} \frac{2^{\mathrm{rel}_i} - 1}{\log_2(i + 1)},
+  \qquad
+  \mathrm{nDCG}@k = \frac{1}{|Q|} \sum_{q \in Q} \frac{\mathrm{DCG}_q@k}{\mathrm{IDCG}_q@k}
+\]
+
+Unlike the others, \gls{dcg} does not treat relevance as binary, but actually takes the relevance score into account.
+Given a query, each result is measured by its relevance and a gain is calculated from that.
+It prioritizes a highly relevant one disproportionately more than a marginal one.
+And the further down the rank is, the less it is worth.
+To make the \gls{dcg} comparable, it is normalized by the ideal \gls{dcg} ($\mathrm{IDCG}_q@k$), the best possible \gls{dcg} for that query.
+Like the previous metrics, this per-query score is then averaged across all queries $Q$ to obtain the reported \gls{ndcg}@$k$.
+
+Recall is of particular interest whenever a reranker is appended to the found results.
+For the reranker to filter relevant documents, it is important to first find all relevant results.
+The order is irrelevant for this step of the process.
+
+\section{Medical Coding Systems and FHIR}
+\label{sec:coding-systems}
+
+This section covers the domain, that this benchmark is built for.
+
+\subsection{Classification Systems and Ontologies}
+\label{subsec:classification}
+
+Classification systems such as \gls{icd10gm} and \gls{ops} are lists of concepts that are ordered strictly as a tree along fixed axes.
+Each concept, for example one diagnosis, is identified by a code (e.g.\ ``I10'') and described by a title.
+Their purpose can be for example billing, statistics or documentation.
+Ontologies, such as \gls{snomedct}, are built upon a poly-hierarchy (one concept can have several parents), and are defined via relations (like the ``is-a'' relation).
+Their purpose is to capture clinical meaning.
+
+Each of those systems covers a different part of the clinical domain.
+For example, \gls{icd10gm} covers diagnoses and \gls{ops} covers surgical and therapeutic procedures.
+\gls{snomedct} on the other hand is a broad and comprehensive clinical terminology with over 350\,000 concepts.
+
+Both are grouped under the umbrella term Terminology, which covers all curated or standardized terms and names for concepts in a domain.
+
+The tree structure, such as sibling concepts, could even be leveraged for building the benchmark (\cref{sec:signals}).
+
+\subsection{FHIR Terminology Packages and ClaML}
+\label{subsec:fhir-claml}
+
+\gls{bfarm} publishes its classification systems as both \gls{fhir} packages and as \gls{claml} files.
+The \gls{fhir} packages provide the classifications in a standardized, machine-readable format~\autocite{hl7fhir2023terminology}.
+A CodeSystem holds each concept with its code and display name, its place in the hierarchy through parent and child properties.
+It also holds further attributes like the age or sex range a code is valid for and also translations as designations.
+A designation is another name of a concept (e.g.\ in another language).
+It can also record its language and its use, e.g.\ whether it is a synonym.\footnote{In \gls{fhir}, the title and a designation of a concept are not the same. The designation is used as a synonym or alternative to the official title. This thesis counts the display name, i.e.\ the title of a concept, as one of its designations as well.}
+\gls{bfarm} hosts servers for its packages\footnote{\url{https://terminologien.bfarm.de} (accessed 19~July~2026).} for code systems such as \gls{icd10gm}, \gls{ops}, \glsxtrshort{icdo3}, \glsxtrshort{icf} and \gls{loinc}~(de).
+
+The \gls{claml} releases~\autocite{iso13120} represent the hierarchical ordering and also include inclusion and exclusion examples.
+Each concept often includes examples like the following (\cref{lst:claml-example}):
+
+\begin{datalisting}
+\begin{lstlisting}[style=beir, caption={[ClaML source excerpt]A ClaML source excerpt for the ICD-10-GM code I10}, label={lst:claml-example}]
+<Class code="@I10@" kind="category">
+  <SuperClass code="@I10-I15@"/>
+  <SubClass code="@I10.0@"/>
+  <SubClass code="@I10.1@"/>
+  <SubClass code="@I10.9@"/>
+
+  <Rubric kind="preferred">
+    <Label>Essentielle (primäre) Hypertonie</Label>
+  </Rubric>
+
+  <Rubric kind="inclusion">
+    <Label>Bluthochdruck</Label>
+  </Rubric>
+  <Rubric kind="inclusion">
+    <Label>Hypertonie (arteriell) (essentiell) (primär) (systemisch)</Label>
+  </Rubric>
+
+  <Rubric kind="exclusion">
+    <Label>Mit Beteiligung von Gefäßen des Auges <Reference>@H35.0@</Reference></Label>
+  </Rubric>
+</Class>
+\end{lstlisting}
+\end{datalisting}
+
+\subsection{Mappings Between Terminologies}
+\label{subsec:mappings}
+
+The concepts of one terminology often need to be related to the concepts of another terminology.
+\gls{fhir} expresses such relations in a ConceptMap, which lists for each source concept the matching target concepts.
+This ConceptMap also stores the kind of the relation, like whether both are equivalent or whether one is defined narrower than the other.
+
+\gls{bfarm} publishes such maps together with its classifications.
+The \gls{icd10gm} and \gls{ops} packages ship the yearly transition tables as ConceptMaps, which relate each concept of the previous version to its counterpart in the current one.
+
+\gls{bfarm} also publishes Alpha-ID codes, which are a mapping as well.
+The Alpha-ID is a diagnosis coding, that assigns stable Alpha-IDs to German diagnosis phrasings, which are linked to their counterparts such as \gls{icd10gm} concepts.
+Its Alpha-ID-SE variant additionally carries the Orpha number of the rare disease, and therefore links the \gls{icd10gm} concepts to the Orphanet terminology.
+Some of those mappings and terminologies, for example Orphanet, are also multilingual to close the language gap and to link terminologies between different countries.
+\chapref{ch:methodology} shows which of those mappings the benchmark uses.

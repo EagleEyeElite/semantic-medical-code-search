@@ -1,0 +1,26 @@
+# Self-hosted mermaid.ink — pinned by tag for reproducible renders.
+#
+#   cd thesis/figures/src/mermaid_to_pdf && docker compose up -d
+#   # then render figures, e.g.:  uv run python system-architecture/render.py
+#
+# Notes:
+#  - The image is amd64-only; on Apple Silicon it runs under emulation (slower,
+#    fine for occasional figure builds).
+#  - fonts/ must be filled BEFORE `up` (Chrome reads the font list at start):
+#      direnv exec <thesis repo> uv run python -m mermaid_to_pdf.install_fonts
+#  - cap_add SYS_ADMIN lets the bundled Chromium start its sandbox inside the
+#    container (otherwise it crashes with "No usable sandbox!").
+services:
+  mermaid-ink:
+    image: ghcr.io/jihchi/mermaid.ink:v15.0.0
+    container_name: mermaid-ink
+    ports:
+      - "3000:3000"
+    cap_add:
+      - SYS_ADMIN
+    # The thesis font, so Chrome measures and draws the labels in TeX Gyre Pagella
+    # (the diagrams set fontFamily to it). fonts/ is filled from TeX Live, not
+    # committed: see install_fonts.py.
+    volumes:
+      - ./fonts:/usr/share/fonts/thesis:ro
+    restart: unless-stopped
